@@ -190,6 +190,10 @@
                 <input type="email" id="c-email" class="contact-input" placeholder="you@example.com" required />
               </div>
               <div>
+                <label class="label mb-2 block" style="font-size:9px;">Phone Number</label>
+                <input type="tel" id="c-phone" class="contact-input" placeholder="(555) 000-0000" />
+              </div>
+              <div>
                 <label class="label mb-2 block" style="font-size:9px;">Message</label>
                 <textarea id="c-message" class="contact-input" rows="6" placeholder="Tell us about your event, question, or anything else — date, number of guests, dietary needs..." required></textarea>
               </div>
@@ -261,6 +265,7 @@
       e.preventDefault();
       const name = document.getElementById('c-name');
       const email = document.getElementById('c-email');
+      const phone = document.getElementById('c-phone');
       const message = document.getElementById('c-message');
       let valid = true;
       [name, email, message].forEach(el => {
@@ -272,6 +277,7 @@
       const data = new FormData();
       data.append('name', name.value);
       data.append('email', email.value);
+      if (phone.value.trim()) data.append('phone', phone.value);
       data.append('message', message.value);
 
       fetch('https://formsubmit.co/ajax/bayobowls@gmail.com', {
@@ -295,6 +301,7 @@
     function resetForm() {
       document.getElementById('c-name').value = '';
       document.getElementById('c-email').value = '';
+      document.getElementById('c-phone').value = '';
       document.getElementById('c-message').value = '';
       document.getElementById('contact-success').style.display = 'none';
       document.getElementById('contact-form-view').style.display = 'block';
