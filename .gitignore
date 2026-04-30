@@ -1,0 +1,33 @@
+# Dev/build tools
+node_modules/
+package.json
+package-lock.json
+
+# Scripts
+generate-pdf.js
+scrape.js
+scrape2.js
+screenshot.js
+screenshot_contact.js
+screenshot_mobile.js
+screenshot_sections.js
+
+# Logo/PDF files
+bayo-bowls-logo.html
+bayo-bowls-logo.png
+farmers-market-preview.html
+farmers-market-preview.pdf
+logo.html
+logo_options.png
+logo_v1.png
+logo_v2.png
+
+# Screenshots & misc
+*.png
+*.zip
+menu.docx
+~$menu.docx
+menu-images-reference.html
+upload_url_*.txt
+CLAUDE.md
+index2.html
