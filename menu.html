@@ -64,9 +64,11 @@
         <a href="index.html#about" class="nav-link">About Us</a>
       </nav>
 
-      <div class="md:absolute md:left-1/2 md:-translate-x-1/2 text-center">
-        <a href="index.html" class="display text-[22px] md:text-[28px] tracking-[4px] md:tracking-[6px] uppercase text-[#212121]">Bayo Bowls</a>
-        <div class="label hidden md:block" style="letter-spacing:4px; font-size:8px; margin-top:2px;">Fresh · Vibrant · Delivered</div>
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div class="text-center pointer-events-auto">
+          <a href="index.html" class="display text-[22px] md:text-[28px] tracking-[4px] md:tracking-[6px] uppercase text-[#212121]">Bayo Bowls</a>
+          <div class="label hidden md:block" style="letter-spacing:4px; font-size:8px; margin-top:2px;">Fresh · Vibrant · Delivered</div>
+        </div>
       </div>
 
       <nav class="hidden md:flex items-center gap-6">
@@ -221,7 +223,7 @@
 
         <div class="dish-card">
           <div class="overflow-hidden mb-4">
-            <img src="menu_img_honey.jpeg"
+            <img src="honeyglazedchicken.jpeg"
               alt="Honey Glazed Chicken &amp; Veggies" class="w-full object-cover" style="height:200px;" />
           </div>
           <div class="label mb-2" style="color:#29925a;">Fresh · Colorful</div>
@@ -230,7 +232,7 @@
           <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Chicken, honey, garlic, soy sauce, seasonal vegetables, olive oil, herbs</p>
           <div class="flex items-center justify-between">
             <span class="text-[13px] font-semibold">$15.99</span>
-            <button data-item-id="honey-glazed" onclick="addToCart('honey-glazed','Honey Glazed Chicken &amp; Veggies',15.99,'menu_img_honey.jpeg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
+            <button data-item-id="honey-glazed" onclick="addToCart('honey-glazed','Honey Glazed Chicken &amp; Veggies',15.99,'honeyglazedchicken.jpeg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
           </div>
         </div>
 
@@ -399,7 +401,7 @@
         </div>
       </div>
       <div class="border-t border-[#29925a] border-opacity-20 pt-5 text-center">
-        <p class="text-[10px] uppercase tracking-widest text-[#8b8b8b]">© 2024 Bayo Bowls. All rights reserved.</p>
+        <p class="text-[10px] uppercase tracking-widest text-[#8b8b8b]">© 2026 Bayo Bowls. All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -458,7 +460,7 @@
           </div>
           <div class="flex justify-between">
             <span class="text-[11px] text-white opacity-60 uppercase tracking-widest">Delivery</span>
-            <span class="text-[12px] text-[#bee8b1] font-semibold">Free</span>
+            <span id="checkout-delivery" class="text-[12px] text-[#bee8b1] font-semibold">Free</span>
           </div>
           <div class="flex justify-between pt-3 border-t border-white border-opacity-10">
             <span class="text-[12px] text-white uppercase tracking-widest font-semibold">Total</span>
@@ -467,8 +469,8 @@
         </div>
 
         <div style="background:rgba(190,232,177,0.1);border:1px solid rgba(190,232,177,0.2);" class="mt-6 p-4">
-          <div class="text-[10px] text-[#bee8b1] uppercase tracking-widest font-semibold mb-1">Free delivery</div>
-          <div class="text-[11px] text-white opacity-60">All orders include free delivery to your door.</div>
+          <div class="text-[10px] text-[#bee8b1] uppercase tracking-widest font-semibold mb-1">Free Delivery</div>
+          <div class="text-[11px] text-white opacity-60">Free delivery on all orders $40 and over.</div>
         </div>
       </div>
 
@@ -551,24 +553,40 @@
 
             <!-- Payment Method -->
             <div class="mb-8">
-              <div class="label mb-5" style="color:#29925a; font-size:9px; letter-spacing:3px;">Payment Method</div>
-              <div class="space-y-4">
-                <div>
-                  <label class="form-label">How would you like to pay?</label>
-                  <select name="payment_method" class="form-input" required style="cursor:pointer;">
-                    <option value="" disabled selected>Select a payment method</option>
-                    <option value="Zelle">Zelle</option>
-                    <option value="Venmo">Venmo</option>
-                    <option value="Cash App">Cash App</option>
-                    <option value="PayPal">PayPal</option>
-                  </select>
+              <div class="label mb-4" style="color:#29925a; font-size:9px; letter-spacing:3px;">How would you like to pay?</div>
+              <input type="hidden" name="payment_method" id="selected-payment-input" />
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+
+                <div onclick="selectPayment('cashapp')" id="pay-cashapp" style="border:2px solid #e5e5e5; padding:14px 10px; text-align:center; cursor:pointer; background:#fff; transition:border-color 0.2s;">
+                  <div style="width:36px;height:36px;background:#00D64F;border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13.5 6.5c-.8-.3-1.6-.5-2.5-.5C8.5 6 6.5 7.8 6.5 10s2 3.5 5 4c3 .5 5 2 5 4.5C16.5 21 14 23 11 23c-1.5 0-2.8-.4-3.8-1" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="3" x2="12" y2="6.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="23" x2="12" y2="21" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+                  </div>
+                  <div style="font-size:11px;font-weight:700;color:#212121;">Cash App</div>
                 </div>
-                <div style="background:#f9f9f9; border:1px solid #e5e5e5; padding:14px 16px;">
-                  <p class="text-[11px] text-[#8b8b8b] leading-relaxed">
-                    After placing your order you will receive a confirmation email with payment instructions. Your food will be prepared once payment is received.
-                  </p>
+
+                <div onclick="selectPayment('venmo')" id="pay-venmo" style="border:2px solid #e5e5e5; padding:14px 10px; text-align:center; cursor:pointer; background:#fff; transition:border-color 0.2s;">
+                  <div style="width:36px;height:36px;background:#008CFF;border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;">
+                    <svg width="18" height="15" viewBox="0 0 24 20" fill="none"><path d="M20.5 1c.8 1.3 1.2 2.7 1.2 4.4 0 5.5-4.7 12.6-8.5 17.6H4.5L1 2.2l7.2-.7 1.8 14.2C11.8 12.5 14 6.7 14 3.2c0-1.8-.3-3-.8-3.8L20.5 1z" fill="#fff"/></svg>
+                  </div>
+                  <div style="font-size:11px;font-weight:700;color:#212121;">Venmo</div>
                 </div>
+
+                <div onclick="selectPayment('paypal')" id="pay-paypal" style="border:2px solid #e5e5e5; padding:14px 10px; text-align:center; cursor:pointer; background:#fff; transition:border-color 0.2s;">
+                  <div style="width:36px;height:36px;background:#003087;border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 21l1.5-9.5h4.5c3.5 0 5.5-1.5 6-4.5.4-2.2-.5-4-2.5-4.5C15.5 2 14 2 12 2H6L3 21h4zm2-12h3.5c1.5 0 2.5.8 2.2 2.3C14.5 12.5 13.5 13 12 13H9l.7-4.5z" fill="#009CDE"/></svg>
+                  </div>
+                  <div style="font-size:11px;font-weight:700;color:#212121;">PayPal</div>
+                </div>
+
+                <div onclick="selectPayment('zelle')" id="pay-zelle" style="border:2px solid #e5e5e5; padding:14px 10px; text-align:center; cursor:pointer; background:#fff; transition:border-color 0.2s;">
+                  <div style="width:36px;height:36px;background:#6D1ED4;border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6h16L8 18h12" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div style="font-size:11px;font-weight:700;color:#212121;">Zelle</div>
+                </div>
+
               </div>
+              <div id="payment-select-error" style="display:none; font-size:11px; color:#e53e3e; margin-top:8px; text-align:center;">Please select a payment method to continue.</div>
             </div>
 
             <button type="submit" class="btn btn-green w-full block" style="padding:15px; font-size:10px; letter-spacing:2px;">Place Order</button>
@@ -576,34 +594,14 @@
         </div>
 
         <!-- Success view -->
-        <div id="checkout-success" style="display:none;" class="flex flex-col items-center justify-center h-full text-center py-16">
-          <div style="width:64px;height:64px;background:#bee8b1;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:24px;color:#29925a;">✓</div>
-          <h3 class="display text-[32px] text-[#212121] mb-3">Order Received!</h3>
-          <p class="text-[13px] text-[#8b8b8b] leading-relaxed mb-2 max-w-xs">Thank you for your order! To confirm your order please send your payment using one of the methods below.</p>
+        <div id="checkout-success" style="display:none;" class="flex flex-col items-center justify-center h-full text-center py-10 px-4">
+          <div style="width:64px;height:64px;background:#bee8b1;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;color:#29925a;">✓</div>
+          <h3 class="display text-[30px] text-[#212121] mb-2">Order Received!</h3>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-6 max-w-xs">Complete your payment below to confirm your order. Your meals will be prepared once payment is received.</p>
 
-          <div style="background:#f9f9f9; border:1px solid #e5e5e5; padding:20px 24px; width:100%; max-width:320px; margin:16px auto; text-align:left;">
-            <div class="label mb-4" style="color:#29925a; font-size:8px; letter-spacing:3px;">Send Payment To</div>
-            <div style="display:flex; flex-direction:column; gap:12px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid #e5e5e5;">
-                <span style="font-size:11px; font-weight:600; color:#212121;">Zelle</span>
-                <span style="font-size:11px; color:#8b8b8b;">YOUR_ZELLE_HERE</span>
-              </div>
-              <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid #e5e5e5;">
-                <span style="font-size:11px; font-weight:600; color:#212121;">Venmo</span>
-                <span style="font-size:11px; color:#8b8b8b;">YOUR_VENMO_HERE</span>
-              </div>
-              <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid #e5e5e5;">
-                <span style="font-size:11px; font-weight:600; color:#212121;">Cash App</span>
-                <span style="font-size:11px; color:#8b8b8b;">YOUR_CASHAPP_HERE</span>
-              </div>
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:11px; font-weight:600; color:#212121;">PayPal</span>
-                <span style="font-size:11px; color:#8b8b8b;">YOUR_PAYPAL_HERE</span>
-              </div>
-            </div>
-          </div>
+          <div id="payment-result-card" style="width:100%; max-width:300px; margin:0 auto 16px;"></div>
 
-          <p class="text-[11px] text-[#8b8b8b] max-w-xs mb-8">Once payment is confirmed we'll get your order prepared and reach out with your delivery time.</p>
+          <p class="text-[11px] text-[#8b8b8b] max-w-xs mb-6">Include your name in the payment note. Once received we'll confirm your delivery time.</p>
           <button onclick="closeCheckout()" class="btn btn-dark" style="padding:12px 28px; font-size:10px;">Back to Menu</button>
         </div>
       </div>
@@ -804,6 +802,59 @@
       document.body.style.overflow = 'hidden';
     }
 
+    var selectedPayment = '';
+
+    var paymentMethods = {
+      cashapp: {
+        name: 'Cash App', handle: '$bayobowlsCA',
+        link: 'https://cash.app/$bayobowlsCA', color: '#00D64F', btnText: 'Open Cash App &rarr;',
+        icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13.5 6.5c-.8-.3-1.6-.5-2.5-.5C8.5 6 6.5 7.8 6.5 10s2 3.5 5 4c3 .5 5 2 5 4.5C16.5 21 14 23 11 23c-1.5 0-2.8-.4-3.8-1" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="3" x2="12" y2="6.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="23" x2="12" y2="21" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'
+      },
+      venmo: {
+        name: 'Venmo', handle: '@bayobowls',
+        link: 'https://venmo.com/bayobowls', color: '#008CFF', btnText: 'Open Venmo &rarr;',
+        icon: '<svg width="18" height="15" viewBox="0 0 24 20" fill="none"><path d="M20.5 1c.8 1.3 1.2 2.7 1.2 4.4 0 5.5-4.7 12.6-8.5 17.6H4.5L1 2.2l7.2-.7 1.8 14.2C11.8 12.5 14 6.7 14 3.2c0-1.8-.3-3-.8-3.8L20.5 1z" fill="#fff"/></svg>'
+      },
+      paypal: {
+        name: 'PayPal', handle: 'paypal.me/bayobowls',
+        link: 'https://paypal.me/bayobowls', color: '#003087', btnText: 'Open PayPal &rarr;',
+        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 21l1.5-9.5h4.5c3.5 0 5.5-1.5 6-4.5.4-2.2-.5-4-2.5-4.5C15.5 2 14 2 12 2H6L3 21h4zm2-12h3.5c1.5 0 2.5.8 2.2 2.3C14.5 12.5 13.5 13 12 13H9l.7-4.5z" fill="#009CDE"/></svg>'
+      },
+      zelle: {
+        name: 'Zelle', handle: '(925) 307-4390',
+        link: null, color: '#6D1ED4', btnText: 'Send via Zelle',
+        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6h16L8 18h12" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      }
+    };
+
+    function selectPayment(method) {
+      selectedPayment = method;
+      document.getElementById('selected-payment-input').value = method;
+      ['cashapp','venmo','paypal','zelle'].forEach(function(id) {
+        document.getElementById('pay-' + id).style.border = '2px solid #e5e5e5';
+      });
+      document.getElementById('pay-' + method).style.border = '2px solid #29925a';
+      document.getElementById('payment-select-error').style.display = 'none';
+    }
+
+    function renderPaymentCard() {
+      var m = paymentMethods[selectedPayment];
+      if (!m) return;
+      var inner = m.link
+        ? '<a href="' + m.link + '" target="_blank" style="display:block;text-decoration:none;">'
+        : '<div>';
+      var end = m.link ? '</a>' : '</div>';
+      document.getElementById('payment-result-card').innerHTML =
+        inner +
+        '<div style="border:2px solid ' + m.color + ';padding:24px 20px;text-align:center;background:#fff;">' +
+          '<div style="width:52px;height:52px;background:' + m.color + ';border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">' + m.icon + '</div>' +
+          '<div style="font-size:12px;font-weight:700;color:#212121;margin-bottom:4px;">' + m.name + '</div>' +
+          '<div style="font-size:15px;font-weight:700;color:' + m.color + ';margin-bottom:16px;">' + m.handle + '</div>' +
+          '<div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#fff;background:' + m.color + ';padding:10px 20px;display:inline-block;font-weight:700;">' + m.btnText + '</div>' +
+        '</div>' +
+        end;
+    }
+
     function closeCheckout() {
       document.getElementById('checkout-modal').classList.remove('active');
       document.body.style.overflow = '';
@@ -821,7 +872,10 @@
       }).join('');
 
       var subtotal = cart.reduce(function(s, i) { return s + i.price * i.qty; }, 0);
+      var freeDelivery = subtotal >= 40;
       document.getElementById('checkout-subtotal').textContent = '$' + subtotal.toFixed(2);
+      document.getElementById('checkout-delivery').textContent = freeDelivery ? 'Free' : 'See note';
+      document.getElementById('checkout-delivery').style.color = freeDelivery ? '#bee8b1' : '#f0c040';
       document.getElementById('checkout-total').textContent = '$' + subtotal.toFixed(2);
     }
 
@@ -834,6 +888,12 @@
         else { input.classList.remove('error'); }
       });
       if (!valid) return;
+
+      if (!selectedPayment) {
+        document.getElementById('payment-select-error').style.display = 'block';
+        document.getElementById('pay-cashapp').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
 
       var itemLines = cart.map(function(i) {
         var line = i.name + ' x' + i.qty + ' @ $' + i.price.toFixed(2) + ' = $' + (i.price * i.qty).toFixed(2);
@@ -856,6 +916,7 @@
         if (response.ok) {
           document.getElementById('checkout-form-view').style.display = 'none';
           document.getElementById('checkout-success').style.display = 'flex';
+          renderPaymentCard();
           cart = [];
           updateCartUI();
         } else {

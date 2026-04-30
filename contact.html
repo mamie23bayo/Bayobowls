@@ -32,7 +32,7 @@
   <!-- Announcement Bar -->
   <div style="background:#bee8b1;" class="text-center py-2 px-4">
     <p class="uppercase font-semibold text-[#212121]" style="font-size:9px; letter-spacing:2px;">
-      Free delivery on your first order &nbsp;·&nbsp; West African &amp; American Cooking
+      Free delivery on orders $40+ &nbsp;·&nbsp; West African &amp; American Cooking
     </p>
   </div>
 
@@ -42,29 +42,31 @@
 
       <!-- Desktop left nav -->
       <nav class="hidden md:flex items-center gap-8">
-        <a href="index.html#menu" class="nav-link">Menu</a>
-        <a href="index.html#plan" class="nav-link">Meal Plan</a>
-        <a href="index.html#about" class="nav-link">About Us</a>
+        <a href="menu.html" class="nav-link">This Week's Menu</a>
+        <a href="how-it-works.html" class="nav-link">How It Works</a>
+        <a href="index.html#plan" class="nav-link">Meal Plans</a>
       </nav>
 
       <!-- Logo -->
-      <div class="md:absolute md:left-1/2 md:-translate-x-1/2 text-center">
-        <a href="index.html">
-          <div class="display text-[22px] md:text-[28px] tracking-[4px] md:tracking-[6px] uppercase text-[#212121]">Bayo Bowls</div>
-          <div class="label hidden md:block" style="letter-spacing:4px; font-size:8px; margin-top:2px;">Fresh · Vibrant · Delivered</div>
-        </a>
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div class="text-center pointer-events-auto">
+          <a href="index.html">
+            <div class="display text-[22px] md:text-[28px] tracking-[4px] md:tracking-[6px] uppercase text-[#212121]">Bayo Bowls</div>
+            <div class="label hidden md:block" style="letter-spacing:4px; font-size:8px; margin-top:2px;">Fresh · Vibrant · Delivered</div>
+          </a>
+        </div>
       </div>
 
       <!-- Desktop right nav -->
       <nav class="hidden md:flex items-center gap-6">
+        <a href="index.html#about" class="nav-link">About</a>
         <a href="index.html#reviews" class="nav-link">Reviews</a>
-        <a href="contact.html" class="nav-link active">Contact Us</a>
-        <a href="index.html#menu" class="btn btn-dark" style="padding:10px 22px;">Order Now</a>
+        <a href="menu.html" class="btn btn-dark" style="padding:10px 22px;">Order Now</a>
       </nav>
 
       <!-- Mobile: hamburger -->
       <div class="flex md:hidden items-center gap-3">
-        <a href="index.html#menu" class="btn btn-dark" style="padding:8px 16px; font-size:9px; letter-spacing:1.5px;">Order</a>
+        <a href="menu.html" class="btn btn-dark" style="padding:8px 16px; font-size:9px; letter-spacing:1.5px;">Order</a>
         <button id="hamburger" onclick="toggleMenu()" class="flex flex-col gap-1.5 p-1" aria-label="Menu">
           <span class="block w-5 h-px bg-[#212121]"></span>
           <span class="block w-5 h-px bg-[#212121]"></span>
@@ -75,11 +77,11 @@
 
     <!-- Mobile dropdown -->
     <div id="mobile-menu" class="flex-col bg-white border-t border-gray-100 px-6 py-4 gap-4 md:hidden">
-      <a href="index.html#menu" onclick="toggleMenu()" class="nav-link py-2 border-b border-gray-50 block">Menu</a>
-      <a href="index.html#plan" onclick="toggleMenu()" class="nav-link py-2 border-b border-gray-50 block">Meal Plan</a>
+      <a href="menu.html" onclick="toggleMenu()" class="nav-link py-2 border-b border-gray-50 block">This Week's Menu</a>
+      <a href="how-it-works.html" onclick="toggleMenu()" class="nav-link py-2 border-b border-gray-50 block">How It Works</a>
+      <a href="index.html#plan" onclick="toggleMenu()" class="nav-link py-2 border-b border-gray-50 block">Meal Plans</a>
       <a href="index.html#about" onclick="toggleMenu()" class="nav-link py-2 border-b border-gray-50 block">About Us</a>
-      <a href="index.html#reviews" onclick="toggleMenu()" class="nav-link py-2 border-b border-gray-50 block">Reviews</a>
-      <a href="contact.html" onclick="toggleMenu()" class="nav-link py-2 block" style="color:#29925a;">Contact Us</a>
+      <a href="index.html#reviews" onclick="toggleMenu()" class="nav-link py-2 block">Reviews</a>
     </div>
   </header>
 
@@ -221,9 +223,9 @@
           <div class="display text-[20px] md:text-[22px] tracking-[4px] uppercase text-[#212121] mb-3">Bayo Bowls</div>
           <p class="text-[11px] text-[#555] leading-relaxed mb-4">West African tradition meets healthy American cooking. Made fresh, delivered to you.</p>
           <div class="flex gap-4">
-            <a href="#" class="text-[10px] uppercase tracking-widest text-[#555] hover:text-[#29925a]">IG</a>
-            <a href="#" class="text-[10px] uppercase tracking-widests text-[#555] hover:text-[#29925a]">FB</a>
-            <a href="#" class="text-[10px] uppercase tracking-widest text-[#555] hover:text-[#29925a]">TK</a>
+            <a href="https://www.instagram.com/bayobowls" target="_blank" class="text-[10px] uppercase tracking-widest text-[#555] hover:text-[#29925a]">IG</a>
+            <a href="https://www.facebook.com/bayobowls" target="_blank" class="text-[10px] uppercase tracking-widest text-[#555] hover:text-[#29925a]">FB</a>
+            <a href="https://www.tiktok.com/@bayobowls" target="_blank" class="text-[10px] uppercase tracking-widest text-[#555] hover:text-[#29925a]">TK</a>
           </div>
         </div>
         <div>
@@ -244,17 +246,14 @@
         <div>
           <div class="label mb-4" style="font-size:9px;">Help</div>
           <ul class="space-y-2">
-            <li><a href="#" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">FAQ</a></li>
-            <li><a href="#" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Delivery Info</a></li>
-            <li><a href="#" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Privacy Policy</a></li>
+            <li><a href="how-it-works.html" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">How It Works</a></li>
+            <li><a href="delivery.html" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Delivery Info</a></li>
           </ul>
         </div>
       </div>
       <div class="border-t border-[#29925a] border-opacity-20 pt-5 flex flex-col sm:flex-row justify-between items-center gap-3">
-        <p class="text-[10px] uppercase tracking-widest text-[#8b8b8b]">© 2024 Bayo Bowls. All rights reserved.</p>
+        <p class="text-[10px] uppercase tracking-widest text-[#8b8b8b]">© 2026 Bayo Bowls. All rights reserved.</p>
         <div class="flex gap-5">
-          <a href="#" class="text-[10px] uppercase tracking-widest text-[#8b8b8b] hover:text-[#29925a]">Privacy</a>
-          <a href="#" class="text-[10px] uppercase tracking-widest text-[#8b8b8b] hover:text-[#29925a]">Terms</a>
         </div>
       </div>
     </div>
