@@ -1,0 +1,937 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>This Week's Menu — Bayo Bowls</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Open Sans', sans-serif; color: #212121; background: #fff; -webkit-font-smoothing: antialiased; }
+    .display { font-family: 'Cormorant Garamond', serif; font-weight: 300; letter-spacing: -0.02em; }
+    .label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; color: #8b8b8b; }
+    .nav-link { font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; color: #212121; font-weight: 400; transition: color 0.2s; }
+    .nav-link:hover { color: #29925a; }
+    .btn { display: inline-block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; padding: 13px 28px; border-radius: 0; transition: all 0.25s; cursor: pointer; text-align: center; border: none; font-family: 'Open Sans', sans-serif; }
+    .btn-dark { background: #212121; color: #fff; }
+    .btn-dark:hover { background: #29925a; }
+    .btn-green { background: #29925a; color: #fff; }
+    .btn-green:hover { background: #1f7347; }
+    .btn-outline { border: 1px solid #212121; color: #212121; background: transparent; }
+    .btn-outline:hover { background: #212121; color: #fff; }
+    .divider { width: 40px; height: 2px; background: #29925a; margin: 0 auto; }
+    .divider-left { width: 40px; height: 2px; background: #29925a; flex-shrink: 0; }
+    .dish-card img { transition: transform 0.5s ease; }
+    .dish-card:hover img { transform: scale(1.04); }
+    .ingr { font-size: 10px; color: #8b8b8b; font-family: 'Open Sans', sans-serif; line-height: 1.6; margin-bottom: 12px; }
+    .ingr-label { font-size: 8px; font-weight: 700; color: #555; text-transform: uppercase; letter-spacing: 1.5px; margin-right: 3px; }
+
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: flex; }
+
+    #cart-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 199; }
+    #cart-drawer { position: fixed; top: 0; right: 0; height: 100vh; width: 100%; max-width: 420px; background: #fff; z-index: 200; transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); display: flex; flex-direction: column; box-shadow: -4px 0 40px rgba(0,0,0,0.14); }
+    #cart-drawer.open { transform: translateX(0); }
+
+    #checkout-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 300; overflow-y: auto; padding: 16px; align-items: flex-start; justify-content: center; }
+    #checkout-modal.active { display: flex; }
+    .checkout-inner { background: #fff; width: 100%; max-width: 880px; margin: auto; display: grid; grid-template-columns: 1fr 1.2fr; min-height: 560px; }
+    @media (max-width: 640px) { .checkout-inner { grid-template-columns: 1fr; } }
+
+    .form-input { border: 1px solid #e5e5e5; padding: 12px 14px; font-size: 13px; width: 100%; outline: none; font-family: 'Open Sans', sans-serif; transition: border-color 0.2s; color: #212121; background: #fff; }
+    .form-input:focus { border-color: #29925a; }
+    .form-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; color: #8b8b8b; display: block; margin-bottom: 6px; }
+    .form-input.error { border-color: #e53e3e; }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div style="background:#bee8b1;" class="text-center py-2 px-4">
+    <p class="uppercase font-semibold text-[#212121]" style="font-size:9px; letter-spacing:2px;">
+      Preorders close Sunday at midnight &nbsp;·&nbsp; Delivery Wednesday &amp; Thursday &nbsp;·&nbsp; (925) 307-4390
+    </p>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-white border-b border-gray-100 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-4 md:py-5 flex items-center justify-between relative">
+
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="how-it-works.html" class="nav-link">How It Works</a>
+        <a href="index.html#about" class="nav-link">About Us</a>
+      </nav>
+
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div class="text-center pointer-events-auto">
+          <a href="index.html" class="display text-[22px] md:text-[28px] tracking-[4px] md:tracking-[6px] uppercase text-[#212121]">Bayo Bowls</a>
+          <div class="label hidden md:block" style="letter-spacing:4px; font-size:8px; margin-top:2px;">Fresh · Vibrant · Delivered</div>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="index.html#reviews" class="nav-link">Reviews</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <button onclick="openCart()" class="relative p-1" aria-label="View cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="cart-count-badge" style="display:none;position:absolute;top:-6px;right:-6px;background:#29925a;color:#fff;font-size:9px;width:16px;height:16px;border-radius:50%;align-items:center;justify-content:center;font-weight:700;font-family:'Open Sans',sans-serif;">0</span>
+        </button>
+        <a href="#menu" class="btn btn-dark" style="padding:10px 22px;">Order Now</a>
+      </nav>
+
+      <div class="flex md:hidden items-center gap-3">
+        <button onclick="openCart()" class="relative p-1" aria-label="View cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="cart-count-badge" style="display:none;position:absolute;top:-6px;right:-6px;background:#29925a;color:#fff;font-size:9px;width:16px;height:16px;border-radius:50%;align-items:center;justify-content:center;font-weight:700;font-family:'Open Sans',sans-serif;">0</span>
+        </button>
+        <a href="#menu" class="btn btn-dark" style="padding:8px 16px; font-size:9px; letter-spacing:1.5px;">Order</a>
+        <button id="hamburger" onclick="toggleMenu()" class="flex flex-col gap-1.5 p-1" aria-label="Open menu">
+          <span class="block w-5 h-px bg-[#212121]"></span>
+          <span class="block w-5 h-px bg-[#212121]"></span>
+          <span class="block w-5 h-px bg-[#212121]"></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="flex-col bg-white border-t border-gray-100 px-6 py-4 gap-4 md:hidden">
+      <a href="index.html" onclick="toggleMenu()" class="nav-link py-2 border-b border-gray-50 block">Home</a>
+      <a href="how-it-works.html" onclick="toggleMenu()" class="nav-link py-2 border-b border-gray-50 block">How It Works</a>
+      <a href="index.html#about" onclick="toggleMenu()" class="nav-link py-2 border-b border-gray-50 block">About Us</a>
+      <a href="index.html#reviews" onclick="toggleMenu()" class="nav-link py-2 border-b border-gray-50 block">Reviews</a>
+      <a href="contact.html" class="nav-link py-2 block" style="color:#29925a;">Contact Us</a>
+    </div>
+  </header>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    }
+  </script>
+
+  <!-- Plan Builder Bar -->
+  <div id="plan-builder-bar" style="display:none;position:sticky;top:65px;z-index:45;background:#1c4a08;box-shadow:0 2px 12px rgba(0,0,0,0.18);">
+    <div style="max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div>
+        <div id="plan-bar-title" style="font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#bee8b1;font-family:'Open Sans',sans-serif;">3-Meal Plan</div>
+        <div id="plan-bar-progress" style="font-size:13px;color:#fff;font-family:'Open Sans',sans-serif;margin-top:2px;">Select 3 meals from the menu below</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button onclick="cancelPlan()" style="font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,0.6);background:none;border:1px solid rgba(255,255,255,0.3);padding:9px 18px;cursor:pointer;font-family:'Open Sans',sans-serif;">Cancel</button>
+        <button id="confirm-plan-btn" onclick="confirmPlan()" disabled style="font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:#1c4a08;background:#f0c040;border:none;padding:9px 22px;cursor:pointer;font-family:'Open Sans',sans-serif;opacity:0.4;transition:opacity 0.2s;">Confirm Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Section -->
+  <section id="menu" class="py-10 md:py-16 px-4 md:px-8 bg-white">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-center mb-8 md:mb-12">
+        <div class="label mb-4">Preorders Close Sunday at Midnight</div>
+        <div class="divider mb-5"></div>
+        <h2 class="display text-[32px] md:text-[42px] text-[#212121]">This Week's Menu</h2>
+        <p class="text-[13px] text-[#8b8b8b] mt-3 max-w-md mx-auto leading-relaxed">
+          Order individually or choose a meal plan. Select delivery on Wednesday or Thursday at checkout.
+        </p>
+      </div>
+
+      <!-- Mains label -->
+      <div class="flex items-center gap-4 mb-8">
+        <div class="divider-left"></div>
+        <span class="label">Main Dishes</span>
+      </div>
+
+      <!-- Mains grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-8">
+
+        <div class="dish-card">
+          <div class="overflow-hidden mb-4">
+            <img src="https://cdn.t.shef.com/unsafe/600x400/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/bfd5048b-d43c-4258-af15-6c17eaa57f70_4067270b-60d4-4531-bc94-f413a173c6fe.jpg"
+              alt="Jollof Rice With Beef" class="w-full object-cover" style="height:200px;" />
+          </div>
+          <div class="label mb-2" style="color:#29925a;">West African · Signature</div>
+          <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Jollof Rice With Beef</h4>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">A West African staple slow-cooked in a rich tomato base with aromatic spices. Tender seasoned beef over perfectly spiced Jollof rice.</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Jasmine rice, seasoned beef, tomatoes, onions, scotch bonnet pepper, bay leaves, spices</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-semibold">$16.99</span>
+            <button data-item-id="jollof-beef" onclick="addToCart('jollof-beef','Jollof Rice With Beef',16.99,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/bfd5048b-d43c-4258-af15-6c17eaa57f70_4067270b-60d4-4531-bc94-f413a173c6fe.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="overflow-hidden mb-4">
+            <img src="https://cdn.t.shef.com/unsafe/600x400/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/f752f618-41c4-4f52-ae18-3f6f6abdccde_d52b9de4-5da0-48f1-974e-a2e52786cf77.jpg"
+              alt="Jollof Rice With Bone-In Chicken" class="w-full object-cover" style="height:200px;" />
+          </div>
+          <div class="label mb-2" style="color:#29925a;">West African · Classic</div>
+          <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Jollof Rice With Bone-In Chicken</h4>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Classic Jollof rice paired with fall-off-the-bone chicken, slow-cooked in tomato and spices.</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Jasmine rice, bone-in chicken, tomatoes, onions, scotch bonnet pepper, spices</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-semibold">$15.99</span>
+            <button data-item-id="jollof-chicken" onclick="addToCart('jollof-chicken','Jollof Rice With Bone-In Chicken',15.99,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/f752f618-41c4-4f52-ae18-3f6f6abdccde_d52b9de4-5da0-48f1-974e-a2e52786cf77.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="overflow-hidden mb-4">
+            <img src="https://cdn.t.shef.com/unsafe/600x400/center/middle/https://shef-general.s3.amazonaws.com/uploads/d310347e-f0a9-4049-a01e-e9dbfbde02d7_24ad1856-021d-4761-b3ea-bf348cac6176.jpg"
+              alt="Peanut Stew With Bone-in Chicken" class="w-full object-cover" style="height:200px;" />
+          </div>
+          <div class="label mb-2" style="color:#29925a;">West African · Traditional</div>
+          <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Peanut Stew With Bone-in Chicken</h4>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Traditional Gambian Domoda — creamy groundnut stew with tender chicken, tomatoes, and warming spices.</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Bone-in chicken, groundnut paste, tomatoes, onions, sweet potato, spices</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-semibold">$15.99</span>
+            <button data-item-id="peanut-stew" onclick="addToCart('peanut-stew','Peanut Stew With Bone-in Chicken',15.99,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.amazonaws.com/uploads/d310347e-f0a9-4049-a01e-e9dbfbde02d7_24ad1856-021d-4761-b3ea-bf348cac6176.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="overflow-hidden mb-4">
+            <img src="https://cdn.t.shef.com/unsafe/600x400/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/e6768df8-cdc7-4852-bc6b-6fcc5b1f6037_9e06ff97-4e74-4696-a365-75574874e5d9.jpg"
+              alt="Lemon Garlic Chicken" class="w-full object-cover" style="height:200px;" />
+          </div>
+          <div class="label mb-2" style="color:#29925a;">Fresh · Healthy</div>
+          <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Lemon Garlic Chicken With Veggies &amp; Rice</h4>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Bright, zesty chicken marinated in lemon and garlic, served with seasonal vegetables and fluffy rice.</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Chicken, lemon, garlic, seasonal vegetables, rice, olive oil, herbs</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-semibold">$15.99</span>
+            <button data-item-id="lemon-garlic" onclick="addToCart('lemon-garlic','Lemon Garlic Chicken With Veggies &amp; Rice',15.99,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/e6768df8-cdc7-4852-bc6b-6fcc5b1f6037_9e06ff97-4e74-4696-a365-75574874e5d9.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="overflow-hidden mb-4">
+            <img src="https://cdn.t.shef.com/unsafe/600x400/center/middle/https://shef-general.s3.amazonaws.com/uploads/c29eb384-c142-4673-9639-82489968c78b_898911b1-3f2e-4c56-b625-17d2001ff82e.jpg"
+              alt="Shawarma Chicken" class="w-full object-cover" style="height:200px;" />
+          </div>
+          <div class="label mb-2" style="color:#29925a;">Middle Eastern · Bold</div>
+          <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Shawarma Chicken</h4>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Tender marinated chicken wrapped in warming Middle Eastern spices — smoky, savory, and satisfying.</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Chicken, cumin, paprika, turmeric, garlic, lemon, yogurt marinade, rice</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-semibold">$15.99</span>
+            <button data-item-id="shawarma" onclick="addToCart('shawarma','Shawarma Chicken',15.99,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.amazonaws.com/uploads/c29eb384-c142-4673-9639-82489968c78b_898911b1-3f2e-4c56-b625-17d2001ff82e.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="overflow-hidden mb-4">
+            <img src="honeyglazedchicken.jpeg"
+              alt="Honey Glazed Chicken &amp; Veggies" class="w-full object-cover" style="height:200px;" />
+          </div>
+          <div class="label mb-2" style="color:#29925a;">Fresh · Colorful</div>
+          <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Honey Glazed Chicken &amp; Veggies</h4>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Sweet, sticky honey-glazed chicken with roasted seasonal vegetables — clean, vibrant, and full of color.</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Chicken, honey, garlic, soy sauce, seasonal vegetables, olive oil, herbs</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-semibold">$15.99</span>
+            <button data-item-id="honey-glazed" onclick="addToCart('honey-glazed','Honey Glazed Chicken &amp; Veggies',15.99,'honeyglazedchicken.jpeg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="overflow-hidden mb-4">
+            <img src="https://cdn.t.shef.com/unsafe/600x400/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/aeb815ee-0ac5-4c37-b154-87c6c77a2240_2b41f3ed-4b53-44c1-87ed-42dbd79b29a7.jpg"
+              alt="Fried Spinach Stew With Beef" class="w-full object-cover" style="height:200px;" />
+          </div>
+          <div class="label mb-2" style="color:#29925a;">West African · Comfort</div>
+          <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Fried Spinach Stew With Beef</h4>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Rich, savory spinach stew with tender beef — a West African comfort classic packed with nutrients.</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Beef, fresh spinach, tomatoes, onions, palm oil, crayfish, spices</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-semibold">$16.99</span>
+            <button data-item-id="fried-spinach" onclick="addToCart('fried-spinach','Fried Spinach Stew With Beef',16.99,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/aeb815ee-0ac5-4c37-b154-87c6c77a2240_2b41f3ed-4b53-44c1-87ed-42dbd79b29a7.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="overflow-hidden mb-4">
+            <img src="https://cdn.t.shef.com/unsafe/600x400/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/3c40651d-557b-4440-b61c-3e27da151108_e5bd4026-edf6-4756-b34a-d620f56f6d74.jpg"
+              alt="Spinach Fried Rice" class="w-full object-cover" style="height:200px;" />
+          </div>
+          <div class="label mb-2" style="color:#29925a;">Fresh · Vibrant</div>
+          <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Spinach Fried Rice</h4>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Vibrant fried rice tossed with fresh spinach and aromatic seasonings — colorful, nutritious, and satisfying.</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Rice, fresh spinach, eggs, garlic, ginger, soy sauce, sesame oil, green onions</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-semibold">$15.99</span>
+            <button data-item-id="spinach-rice" onclick="addToCart('spinach-rice','Spinach Fried Rice',15.99,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/3c40651d-557b-4440-b61c-3e27da151108_e5bd4026-edf6-4756-b34a-d620f56f6d74.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="overflow-hidden mb-4">
+            <img src="menu_img_3.jpeg" alt="Egusi Stew" class="w-full object-cover" style="height:200px;" />
+          </div>
+          <div class="label mb-2" style="color:#29925a;">West African Classic</div>
+          <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Egusi Stew</h4>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">A West African favorite — savory, rich stew made of blended Egusi melon seeds, tender beef, and steamed spinach. Served with rice or fufu.</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Egusi melon seeds, beef, spinach, tomatoes, onions, palm oil, crayfish, spices</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-semibold">$16.99</span>
+            <button data-item-id="egusi-stew" onclick="addToCart('egusi-stew','Egusi Stew',16.99,'menu_img_3.jpeg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sides label -->
+      <div class="flex items-center gap-4 mb-8 mt-6">
+        <div class="divider-left"></div>
+        <span class="label">Sides &amp; Add-ons</span>
+      </div>
+
+      <!-- Sides grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+
+        <div class="dish-card">
+          <div class="overflow-hidden mb-3">
+            <img src="https://cdn.t.shef.com/unsafe/600x400/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/67b639a9-1ae2-430d-a691-902919e61e67_1640f8b1-283c-441c-a895-bfd03842dba9.jpg"
+              alt="Salmon Empanadas" class="w-full object-cover" style="height:150px;" />
+          </div>
+          <div class="label mb-1" style="color:#29925a; font-size:9px;">Fan Favorite</div>
+          <h4 class="display text-[17px] text-[#212121]" style="text-transform:none;">Salmon Empanadas</h4>
+          <p class="ingr mt-1 mb-2"><span class="ingr-label">Ingredients:</span> Salmon, pastry dough, onions, bell peppers, spices</p>
+          <div class="flex items-center justify-between mt-1">
+            <span class="text-[12px] font-semibold">$9.99 · 4pc</span>
+            <button data-item-id="salmon-empanadas" onclick="addToCart('salmon-empanadas','Salmon Empanadas (4pc)',9.99,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/67b639a9-1ae2-430d-a691-902919e61e67_1640f8b1-283c-441c-a895-bfd03842dba9.jpg')" class="btn btn-outline" style="padding:5px 10px; font-size:9px;">Add</button>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="overflow-hidden mb-3">
+            <img src="https://cdn.t.shef.com/unsafe/600x400/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/67b639a9-1ae2-430d-a691-902919e61e67_1640f8b1-283c-441c-a895-bfd03842dba9.jpg"
+              alt="Beef Empanadas" class="w-full object-cover" style="height:150px;" />
+          </div>
+          <div class="label mb-1" style="color:#29925a; font-size:9px;">West African · Savory</div>
+          <h4 class="display text-[17px] text-[#212121]" style="text-transform:none;">Beef Empanadas</h4>
+          <p class="ingr mt-1 mb-2"><span class="ingr-label">Ingredients:</span> Ground beef, pastry dough, onions, bell peppers, spices</p>
+          <div class="flex items-center justify-between mt-1">
+            <span class="text-[12px] font-semibold">$9.99 · 4pc</span>
+            <button data-item-id="beef-empanadas" onclick="addToCart('beef-empanadas','Beef Empanadas (4pc)',9.99,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/67b639a9-1ae2-430d-a691-902919e61e67_1640f8b1-283c-441c-a895-bfd03842dba9.jpg')" class="btn btn-outline" style="padding:5px 10px; font-size:9px;">Add</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Drinks label -->
+      <div class="flex items-center gap-4 mb-8 mt-10">
+        <div class="divider-left"></div>
+        <span class="label">Drinks</span>
+      </div>
+
+      <!-- Drinks grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8 max-w-2xl">
+
+        <div class="dish-card">
+          <div class="overflow-hidden mb-4">
+            <img src="menu_img_1.jpeg" alt="Baobab Juice" class="w-full object-cover" style="height:200px;" />
+          </div>
+          <div class="label mb-2" style="color:#29925a;">West African · Refreshing</div>
+          <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Baobab Juice</h4>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Made from the fruit of the baobab tree, native to Africa. Naturally tangy, creamy, and packed with Vitamin C — a taste of home.</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Baobab fruit, water, natural sweetener, lemon</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-semibold">$5.99</span>
+            <button disabled class="btn btn-outline" style="padding:8px 16px; font-size:9px; opacity:0.45; cursor:not-allowed;">Coming Soon</button>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="overflow-hidden mb-4">
+            <img src="menu_img_2.jpeg" alt="Bissap Drink" class="w-full object-cover" style="height:200px;" />
+          </div>
+          <div class="label mb-2" style="color:#29925a;">West African · Bold</div>
+          <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Bissap (Hibiscus) Drink</h4>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">A beloved staple across West Africa. Deep ruby hibiscus flowers steeped with ginger and a touch of sweetness — vibrant, bold, and refreshing.</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Dried hibiscus flowers, fresh ginger, natural sweetener, water, mint</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-semibold">$5.99</span>
+            <button disabled class="btn btn-outline" style="padding:8px 16px; font-size:9px; opacity:0.45; cursor:not-allowed;">Coming Soon</button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background:#bee8b1;" class="py-12 md:py-14 px-4 md:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-10 mb-10">
+        <div class="col-span-2 md:col-span-1">
+          <div class="display text-[20px] md:text-[22px] tracking-[4px] uppercase text-[#212121] mb-3">Bayo Bowls</div>
+          <p class="text-[11px] text-[#555] leading-relaxed mb-4">West African tradition meets healthy American cooking. Made fresh, delivered to you.</p>
+          <p class="text-[11px] text-[#555] mt-1">📞 (925) 307-4390</p>
+          <div class="flex gap-4 mt-2">
+            <a href="https://www.instagram.com/bayobowls" target="_blank" class="text-[10px] uppercase tracking-widest text-[#555] hover:text-[#29925a]">IG</a>
+            <a href="https://www.facebook.com/bayobowls" target="_blank" class="text-[10px] uppercase tracking-widest text-[#555] hover:text-[#29925a]">FB</a>
+            <a href="https://www.tiktok.com/@bayobowls" target="_blank" class="text-[10px] uppercase tracking-widest text-[#555] hover:text-[#29925a]">TK</a>
+          </div>
+        </div>
+        <div>
+          <div class="label mb-4" style="font-size:9px;">Order</div>
+          <ul class="space-y-2">
+            <li><a href="menu.html" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">This Week's Menu</a></li>
+            <li><a href="index.html#plan" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Meal Plans</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="label mb-4" style="font-size:9px;">Company</div>
+          <ul class="space-y-2">
+            <li><a href="index.html#about" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">About Us</a></li>
+            <li><a href="index.html#reviews" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Reviews</a></li>
+            <li><a href="contact.html" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="label mb-4" style="font-size:9px;">Help</div>
+          <ul class="space-y-2">
+            <li><a href="how-it-works.html" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">How It Works</a></li>
+            <li><a href="delivery.html" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Delivery Info</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-[#29925a] border-opacity-20 pt-5 text-center">
+        <p class="text-[10px] uppercase tracking-widest text-[#8b8b8b]">© 2026 Bayo Bowls. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cart-overlay" onclick="closeCart()"></div>
+  <div id="cart-drawer">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-gray-100">
+      <div>
+        <div class="display text-[20px] text-[#212121]">Your Cart</div>
+        <div class="label mt-0.5" style="font-size:9px;">Bayo Bowls</div>
+      </div>
+      <button onclick="closeCart()" class="text-[#8b8b8b] hover:text-[#212121] transition-colors text-xl leading-none" aria-label="Close cart">✕</button>
+    </div>
+
+    <div id="cart-empty" style="display:flex;" class="flex-col items-center justify-center flex-1 text-center px-6 py-12">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#e5e5e5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="mb-4"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <div class="text-[13px] text-[#8b8b8b] mb-1">Your cart is empty</div>
+      <div class="text-[11px] text-[#c0c0c0]">Add a dish from the menu to get started</div>
+      <button onclick="closeCart()" class="btn btn-dark mt-6" style="padding:11px 24px; font-size:9px;">Browse Menu</button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto px-6"></div>
+
+    <div id="cart-footer" style="display:none;" class="px-6 py-5 border-t border-gray-100">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-[11px] uppercase tracking-widest text-[#8b8b8b]">Subtotal</span>
+        <span id="cart-subtotal" class="text-[14px] font-semibold text-[#212121]">$0.00</span>
+      </div>
+      <div class="flex justify-between items-center mb-5">
+        <span class="text-[11px] uppercase tracking-widest text-[#8b8b8b]">Delivery</span>
+        <span class="text-[12px] text-[#29925a] font-semibold">Free</span>
+      </div>
+      <button onclick="openCheckout()" class="btn btn-green w-full block" style="padding:14px; font-size:10px; letter-spacing:2px;">Proceed to Checkout</button>
+      <button onclick="closeCart()" class="btn btn-outline w-full block mt-3" style="padding:11px; font-size:9px; letter-spacing:1.5px;">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal">
+    <div class="checkout-inner" style="position:relative;">
+
+      <button onclick="closeCheckout()" style="position:absolute;top:16px;right:16px;z-index:10;background:rgba(255,255,255,0.15);border:none;cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;" aria-label="Close checkout">✕</button>
+
+      <!-- LEFT: Order Summary -->
+      <div style="background:#212121;" class="p-8 md:p-10 flex flex-col">
+        <div class="display text-white text-[22px] mb-1">Order Summary</div>
+        <div class="label text-white opacity-40 mb-6" style="font-size:9px;">Bayo Bowls</div>
+
+        <div id="checkout-items" class="flex-1 overflow-y-auto space-y-0"></div>
+
+        <div class="border-t border-white border-opacity-10 mt-6 pt-5 space-y-2">
+          <div class="flex justify-between">
+            <span class="text-[11px] text-white opacity-60 uppercase tracking-widest">Subtotal</span>
+            <span id="checkout-subtotal" class="text-[12px] text-white font-semibold">$0.00</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[11px] text-white opacity-60 uppercase tracking-widest">Delivery</span>
+            <span id="checkout-delivery" class="text-[12px] text-[#bee8b1] font-semibold">Free</span>
+          </div>
+          <div class="flex justify-between pt-3 border-t border-white border-opacity-10">
+            <span class="text-[12px] text-white uppercase tracking-widest font-semibold">Total</span>
+            <span id="checkout-total" class="text-[16px] text-white font-bold">$0.00</span>
+          </div>
+        </div>
+
+        <div style="background:rgba(190,232,177,0.1);border:1px solid rgba(190,232,177,0.2);" class="mt-6 p-4">
+          <div class="text-[10px] text-[#bee8b1] uppercase tracking-widest font-semibold mb-1">Free Delivery</div>
+          <div class="text-[11px] text-white opacity-60">Free delivery on all orders $40 and over.</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Checkout Form -->
+      <div class="p-8 md:p-10 overflow-y-auto">
+
+        <div id="checkout-form-view">
+          <form id="checkout-form" onsubmit="placeOrder(event)" novalidate>
+
+            <input type="hidden" name="order_items" id="field-order-items" />
+            <input type="hidden" name="order_total" id="field-order-total" />
+
+            <!-- Contact Info -->
+            <div class="mb-7">
+              <div class="label mb-5" style="color:#29925a; font-size:9px; letter-spacing:3px;">Contact Information</div>
+              <div class="space-y-4">
+                <div>
+                  <label class="form-label">Full Name</label>
+                  <input type="text" name="full_name" class="form-input" placeholder="Jane Smith" required />
+                </div>
+                <div>
+                  <label class="form-label">Email Address</label>
+                  <input type="email" name="email" class="form-input" placeholder="you@example.com" required />
+                </div>
+                <div>
+                  <label class="form-label">Phone Number</label>
+                  <input type="tel" name="phone" class="form-input" placeholder="(555) 000-0000" required />
+                </div>
+              </div>
+            </div>
+
+            <!-- Delivery Address -->
+            <div class="mb-7">
+              <div class="label mb-5" style="color:#29925a; font-size:9px; letter-spacing:3px;">Delivery Address</div>
+              <div class="space-y-4">
+                <div>
+                  <label class="form-label">Street Address</label>
+                  <input type="text" name="street_address" class="form-input" placeholder="123 Main St" required />
+                </div>
+                <div>
+                  <label class="form-label">Apt / Suite <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:10px;color:#c0c0c0;">(optional)</span></label>
+                  <input type="text" name="apt_suite" class="form-input" placeholder="Apt 4B" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="form-label">City</label>
+                    <input type="text" name="city" class="form-input" placeholder="Dublin" required />
+                  </div>
+                  <div>
+                    <label class="form-label">ZIP Code</label>
+                    <input type="text" name="zip_code" class="form-input" placeholder="94568" required />
+                  </div>
+                </div>
+                <div>
+                  <label class="form-label">Delivery Notes <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:10px;color:#c0c0c0;">(optional)</span></label>
+                  <input type="text" name="delivery_notes" class="form-input" placeholder="Leave at door, ring buzzer, etc." />
+                </div>
+              </div>
+            </div>
+
+            <!-- Delivery Day -->
+            <div class="mb-7">
+              <div class="label mb-5" style="color:#29925a; font-size:9px; letter-spacing:3px;">Delivery Day</div>
+              <div class="space-y-4">
+                <div>
+                  <label class="form-label">Choose Your Delivery Day</label>
+                  <select name="delivery_day" class="form-input" required style="cursor:pointer;">
+                    <option value="" disabled selected>Select a delivery day</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                  </select>
+                </div>
+                <div style="background:#f9f9f9; border:1px solid #e5e5e5; padding:14px 16px;">
+                  <p class="text-[11px] text-[#8b8b8b] leading-relaxed">
+                    Preorders close every Sunday at midnight. Orders placed after Sunday will be scheduled for the following week's delivery.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="mb-8">
+              <div class="label mb-4" style="color:#29925a; font-size:9px; letter-spacing:3px;">How would you like to pay?</div>
+              <input type="hidden" name="payment_method" id="selected-payment-input" />
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+
+                <div onclick="selectPayment('cashapp')" id="pay-cashapp" style="border:2px solid #e5e5e5; padding:14px 10px; text-align:center; cursor:pointer; background:#fff; transition:border-color 0.2s;">
+                  <div style="width:36px;height:36px;background:#00D64F;border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13.5 6.5c-.8-.3-1.6-.5-2.5-.5C8.5 6 6.5 7.8 6.5 10s2 3.5 5 4c3 .5 5 2 5 4.5C16.5 21 14 23 11 23c-1.5 0-2.8-.4-3.8-1" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="3" x2="12" y2="6.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="23" x2="12" y2="21" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+                  </div>
+                  <div style="font-size:11px;font-weight:700;color:#212121;">Cash App</div>
+                </div>
+
+                <div onclick="selectPayment('venmo')" id="pay-venmo" style="border:2px solid #e5e5e5; padding:14px 10px; text-align:center; cursor:pointer; background:#fff; transition:border-color 0.2s;">
+                  <div style="width:36px;height:36px;background:#008CFF;border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;">
+                    <svg width="18" height="15" viewBox="0 0 24 20" fill="none"><path d="M20.5 1c.8 1.3 1.2 2.7 1.2 4.4 0 5.5-4.7 12.6-8.5 17.6H4.5L1 2.2l7.2-.7 1.8 14.2C11.8 12.5 14 6.7 14 3.2c0-1.8-.3-3-.8-3.8L20.5 1z" fill="#fff"/></svg>
+                  </div>
+                  <div style="font-size:11px;font-weight:700;color:#212121;">Venmo</div>
+                </div>
+
+                <div onclick="selectPayment('paypal')" id="pay-paypal" style="border:2px solid #e5e5e5; padding:14px 10px; text-align:center; cursor:pointer; background:#fff; transition:border-color 0.2s;">
+                  <div style="width:36px;height:36px;background:#003087;border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 21l1.5-9.5h4.5c3.5 0 5.5-1.5 6-4.5.4-2.2-.5-4-2.5-4.5C15.5 2 14 2 12 2H6L3 21h4zm2-12h3.5c1.5 0 2.5.8 2.2 2.3C14.5 12.5 13.5 13 12 13H9l.7-4.5z" fill="#009CDE"/></svg>
+                  </div>
+                  <div style="font-size:11px;font-weight:700;color:#212121;">PayPal</div>
+                </div>
+
+                <div onclick="selectPayment('zelle')" id="pay-zelle" style="border:2px solid #e5e5e5; padding:14px 10px; text-align:center; cursor:pointer; background:#fff; transition:border-color 0.2s;">
+                  <div style="width:36px;height:36px;background:#6D1ED4;border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6h16L8 18h12" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div style="font-size:11px;font-weight:700;color:#212121;">Zelle</div>
+                </div>
+
+              </div>
+              <div id="payment-select-error" style="display:none; font-size:11px; color:#e53e3e; margin-top:8px; text-align:center;">Please select a payment method to continue.</div>
+            </div>
+
+            <button type="submit" class="btn btn-green w-full block" style="padding:15px; font-size:10px; letter-spacing:2px;">Place Order</button>
+          </form>
+        </div>
+
+        <!-- Success view -->
+        <div id="checkout-success" style="display:none;" class="flex flex-col items-center justify-center h-full text-center py-10 px-4">
+          <div style="width:64px;height:64px;background:#bee8b1;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;color:#29925a;">✓</div>
+          <h3 class="display text-[30px] text-[#212121] mb-2">Order Received!</h3>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-6 max-w-xs">Complete your payment below to confirm your order. Your meals will be prepared once payment is received.</p>
+
+          <div id="payment-result-card" style="width:100%; max-width:300px; margin:0 auto 16px;"></div>
+
+          <p class="text-[11px] text-[#8b8b8b] max-w-xs mb-6">Include your name in the payment note. Once received we'll confirm your delivery time.</p>
+          <button onclick="closeCheckout()" class="btn btn-dark" style="padding:12px 28px; font-size:10px;">Back to Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    let cart = [];
+    let planMode = null;
+
+    // Auto-start plan mode from URL param
+    window.addEventListener('DOMContentLoaded', function() {
+      var params = new URLSearchParams(window.location.search);
+      var plan = params.get('plan');
+      if (plan === 'starter') startPlanMode('plan-starter', '3-Meal Plan', 40.00, 3);
+      else if (plan === 'best') startPlanMode('plan-best', '5-Meal Plan', 60.00, 5);
+    });
+
+    function toggleMenu() {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    }
+
+    function startPlanMode(id, name, price, limit) {
+      if (planMode) cancelPlan();
+      planMode = { id: id, name: name, price: parseFloat(price), limit: limit, selections: [] };
+      updatePlanBar();
+      document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function togglePlanItem(itemId, itemName, itemImg) {
+      if (!planMode) return;
+      var idx = planMode.selections.findIndex(function(s) { return s.id === itemId; });
+      if (idx >= 0) {
+        planMode.selections.splice(idx, 1);
+      } else {
+        if (planMode.selections.length >= planMode.limit) return;
+        planMode.selections.push({ id: itemId, name: itemName, img: itemImg });
+      }
+      updatePlanBar();
+    }
+
+    function updatePlanBar() {
+      var bar = document.getElementById('plan-builder-bar');
+      if (!planMode) { bar.style.display = 'none'; refreshMealButtons(); return; }
+      bar.style.display = 'block';
+      var count = planMode.selections.length;
+      var limit = planMode.limit;
+      var remaining = limit - count;
+      document.getElementById('plan-bar-title').textContent = planMode.name;
+      document.getElementById('plan-bar-progress').textContent =
+        remaining > 0
+          ? 'Pick ' + remaining + ' more meal' + (remaining > 1 ? 's' : '') + ' — ' + count + ' of ' + limit + ' selected'
+          : 'All ' + limit + ' meals chosen — ready to confirm!';
+      var btn = document.getElementById('confirm-plan-btn');
+      btn.disabled = count < limit;
+      btn.style.opacity = count < limit ? '0.4' : '1';
+      btn.style.cursor = count < limit ? 'default' : 'pointer';
+      btn.textContent = 'Confirm Plan ($' + planMode.price.toFixed(2) + ')';
+      refreshMealButtons();
+    }
+
+    function refreshMealButtons() {
+      document.querySelectorAll('[data-item-id]').forEach(function(btn) {
+        var id = btn.dataset.itemId;
+        if (!planMode) {
+          btn.textContent = 'Add to Cart';
+          btn.style.background = ''; btn.style.color = ''; btn.style.border = ''; btn.style.opacity = '1';
+          return;
+        }
+        var selected = planMode.selections.some(function(s) { return s.id === id; });
+        var full = planMode.selections.length >= planMode.limit;
+        if (selected) {
+          btn.textContent = '✓ Added to Plan';
+          btn.style.background = '#29925a'; btn.style.color = '#fff'; btn.style.border = '1px solid #29925a'; btn.style.opacity = '1';
+        } else if (full) {
+          btn.textContent = 'Add to Plan';
+          btn.style.background = ''; btn.style.color = ''; btn.style.border = ''; btn.style.opacity = '0.35';
+        } else {
+          btn.textContent = 'Add to Plan';
+          btn.style.background = ''; btn.style.color = ''; btn.style.border = ''; btn.style.opacity = '1';
+        }
+      });
+    }
+
+    function confirmPlan() {
+      if (!planMode || planMode.selections.length < planMode.limit) return;
+      var meals = planMode.selections.map(function(s) { return s.name; });
+      var existing = cart.find(function(i) { return i.id === planMode.id; });
+      if (existing) {
+        existing.planMeals = meals;
+        existing.img = planMode.selections[0].img;
+      } else {
+        cart.push({ id: planMode.id, name: planMode.name, price: planMode.price, qty: 1, img: planMode.selections[0].img, planMeals: meals });
+      }
+      planMode = null;
+      updatePlanBar();
+      updateCartUI();
+      openCart();
+    }
+
+    function cancelPlan() { planMode = null; updatePlanBar(); }
+
+    function addToCart(id, name, price, img) {
+      if (planMode) { togglePlanItem(id, name, img); return; }
+      var existing = cart.find(function(item) { return item.id === id; });
+      if (existing) { existing.qty++; }
+      else { cart.push({ id: id, name: name, price: parseFloat(price), qty: 1, img: img }); }
+      updateCartUI();
+      openCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(function(item) { return item.id !== id; });
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      var item = cart.find(function(i) { return i.id === id; });
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(function(i) { return i.id !== id; });
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      var total = cart.reduce(function(s, i) { return s + i.qty; }, 0);
+      document.querySelectorAll('.cart-count-badge').forEach(function(el) {
+        el.textContent = total;
+        el.style.display = total > 0 ? 'flex' : 'none';
+      });
+
+      var itemsEl = document.getElementById('cart-items');
+      var emptyEl = document.getElementById('cart-empty');
+      var footerEl = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        emptyEl.style.display = 'flex';
+        itemsEl.innerHTML = '';
+        footerEl.style.display = 'none';
+      } else {
+        emptyEl.style.display = 'none';
+        footerEl.style.display = 'block';
+        itemsEl.innerHTML = cart.map(function(item) {
+          var mealsHtml = '';
+          if (item.planMeals && item.planMeals.length) {
+            mealsHtml = '<div style="margin-top:6px;padding:8px 10px;background:#f0faf4;border:1px solid #bee8b1;border-radius:2px;">'
+              + '<div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#1f7347;margin-bottom:4px;">Meals Included</div>'
+              + item.planMeals.map(function(m) { return '<div style="font-size:11px;color:#212121;line-height:1.6;">&middot; ' + m + '</div>'; }).join('')
+              + '</div>';
+          }
+          var qtyHtml = '';
+          if (!item.planMeals) {
+            qtyHtml = '<div style="display:flex;align-items:center;gap:8px;margin-top:8px;">'
+              + '<button onclick="changeQty(\'' + item.id + '\',-1)" style="width:24px;height:24px;border:1px solid #e5e5e5;background:#fff;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;color:#212121;">&#8722;</button>'
+              + '<span style="font-size:12px;font-weight:600;min-width:16px;text-align:center;">' + item.qty + '</span>'
+              + '<button onclick="changeQty(\'' + item.id + '\',1)" style="width:24px;height:24px;border:1px solid #e5e5e5;background:#fff;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;color:#212121;">+</button>'
+              + '</div>';
+          }
+          return '<div style="display:flex;gap:12px;padding:16px 0;border-bottom:1px solid #f3f3f3;">'
+            + '<img src="' + item.img + '" style="width:60px;height:60px;object-fit:cover;flex-shrink:0;" alt="' + item.name + '" />'
+            + '<div style="flex:1;min-width:0;">'
+            + '<div style="font-size:12px;font-weight:600;color:#212121;line-height:1.4;margin-bottom:4px;">' + item.name + '</div>'
+            + '<div style="font-size:11px;color:#8b8b8b;margin-bottom:8px;">$' + item.price.toFixed(2) + '</div>'
+            + mealsHtml + qtyHtml
+            + '</div>'
+            + '<div style="display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;padding-left:8px;">'
+            + '<button onclick="removeFromCart(\'' + item.id + '\')" style="color:#c0c0c0;background:none;border:none;cursor:pointer;font-size:14px;line-height:1;">&#x2715;</button>'
+            + '<div style="font-size:13px;font-weight:600;color:#212121;">$' + (item.price * item.qty).toFixed(2) + '</div>'
+            + '</div></div>';
+        }).join('');
+      }
+
+      var subtotal = cart.reduce(function(s, i) { return s + i.price * i.qty; }, 0);
+      var subEl = document.getElementById('cart-subtotal');
+      if (subEl) subEl.textContent = '$' + subtotal.toFixed(2);
+    }
+
+    function openCart() {
+      document.getElementById('cart-drawer').classList.add('open');
+      document.getElementById('cart-overlay').style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      document.getElementById('cart-drawer').classList.remove('open');
+      document.getElementById('cart-overlay').style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    function openCheckout() {
+      if (cart.length === 0) return;
+      closeCart();
+      updateCheckoutSummary();
+      document.getElementById('checkout-form-view').style.display = 'block';
+      document.getElementById('checkout-success').style.display = 'none';
+      document.getElementById('checkout-modal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    var selectedPayment = '';
+
+    var paymentMethods = {
+      cashapp: {
+        name: 'Cash App', handle: '$bayobowlsCA',
+        link: 'https://cash.app/$bayobowlsCA', color: '#00D64F', btnText: 'Open Cash App &rarr;',
+        icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13.5 6.5c-.8-.3-1.6-.5-2.5-.5C8.5 6 6.5 7.8 6.5 10s2 3.5 5 4c3 .5 5 2 5 4.5C16.5 21 14 23 11 23c-1.5 0-2.8-.4-3.8-1" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="3" x2="12" y2="6.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="23" x2="12" y2="21" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'
+      },
+      venmo: {
+        name: 'Venmo', handle: '@bayobowls',
+        link: 'https://venmo.com/bayobowls', color: '#008CFF', btnText: 'Open Venmo &rarr;',
+        icon: '<svg width="18" height="15" viewBox="0 0 24 20" fill="none"><path d="M20.5 1c.8 1.3 1.2 2.7 1.2 4.4 0 5.5-4.7 12.6-8.5 17.6H4.5L1 2.2l7.2-.7 1.8 14.2C11.8 12.5 14 6.7 14 3.2c0-1.8-.3-3-.8-3.8L20.5 1z" fill="#fff"/></svg>'
+      },
+      paypal: {
+        name: 'PayPal', handle: 'paypal.me/bayobowls',
+        link: 'https://paypal.me/bayobowls', color: '#003087', btnText: 'Open PayPal &rarr;',
+        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 21l1.5-9.5h4.5c3.5 0 5.5-1.5 6-4.5.4-2.2-.5-4-2.5-4.5C15.5 2 14 2 12 2H6L3 21h4zm2-12h3.5c1.5 0 2.5.8 2.2 2.3C14.5 12.5 13.5 13 12 13H9l.7-4.5z" fill="#009CDE"/></svg>'
+      },
+      zelle: {
+        name: 'Zelle', handle: '(925) 307-4390',
+        link: null, color: '#6D1ED4', btnText: 'Send via Zelle',
+        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6h16L8 18h12" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      }
+    };
+
+    function selectPayment(method) {
+      selectedPayment = method;
+      document.getElementById('selected-payment-input').value = method;
+      ['cashapp','venmo','paypal','zelle'].forEach(function(id) {
+        document.getElementById('pay-' + id).style.border = '2px solid #e5e5e5';
+      });
+      document.getElementById('pay-' + method).style.border = '2px solid #29925a';
+      document.getElementById('payment-select-error').style.display = 'none';
+    }
+
+    function renderPaymentCard() {
+      var m = paymentMethods[selectedPayment];
+      if (!m) return;
+      var inner = m.link
+        ? '<a href="' + m.link + '" target="_blank" style="display:block;text-decoration:none;">'
+        : '<div>';
+      var end = m.link ? '</a>' : '</div>';
+      document.getElementById('payment-result-card').innerHTML =
+        inner +
+        '<div style="border:2px solid ' + m.color + ';padding:24px 20px;text-align:center;background:#fff;">' +
+          '<div style="width:52px;height:52px;background:' + m.color + ';border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">' + m.icon + '</div>' +
+          '<div style="font-size:12px;font-weight:700;color:#212121;margin-bottom:4px;">' + m.name + '</div>' +
+          '<div style="font-size:15px;font-weight:700;color:' + m.color + ';margin-bottom:16px;">' + m.handle + '</div>' +
+          '<div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#fff;background:' + m.color + ';padding:10px 20px;display:inline-block;font-weight:700;">' + m.btnText + '</div>' +
+        '</div>' +
+        end;
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkout-modal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function updateCheckoutSummary() {
+      document.getElementById('checkout-items').innerHTML = cart.map(function(item) {
+        return '<div style="display:flex;justify-content:space-between;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.08);">'
+          + '<div style="display:flex;gap:10px;flex:1;min-width:0;">'
+          + '<img src="' + item.img + '" style="width:44px;height:44px;object-fit:cover;flex-shrink:0;" />'
+          + '<div><div style="font-size:11px;font-weight:600;color:#fff;line-height:1.4;">' + item.name + '</div>'
+          + '<div style="font-size:10px;color:rgba(255,255,255,0.45);margin-top:2px;">Qty: ' + item.qty + '</div></div></div>'
+          + '<div style="font-size:12px;font-weight:600;color:#fff;margin-left:12px;flex-shrink:0;">$' + (item.price * item.qty).toFixed(2) + '</div>'
+          + '</div>';
+      }).join('');
+
+      var subtotal = cart.reduce(function(s, i) { return s + i.price * i.qty; }, 0);
+      var freeDelivery = subtotal >= 40;
+      document.getElementById('checkout-subtotal').textContent = '$' + subtotal.toFixed(2);
+      document.getElementById('checkout-delivery').textContent = freeDelivery ? 'Free' : 'See note';
+      document.getElementById('checkout-delivery').style.color = freeDelivery ? '#bee8b1' : '#f0c040';
+      document.getElementById('checkout-total').textContent = '$' + subtotal.toFixed(2);
+    }
+
+    function placeOrder(e) {
+      e.preventDefault();
+      var inputs = document.querySelectorAll('#checkout-form [required]');
+      var valid = true;
+      inputs.forEach(function(input) {
+        if (!input.value.trim()) { input.classList.add('error'); valid = false; }
+        else { input.classList.remove('error'); }
+      });
+      if (!valid) return;
+
+      if (!selectedPayment) {
+        document.getElementById('payment-select-error').style.display = 'block';
+        document.getElementById('pay-cashapp').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      var itemLines = cart.map(function(i) {
+        var line = i.name + ' x' + i.qty + ' @ $' + i.price.toFixed(2) + ' = $' + (i.price * i.qty).toFixed(2);
+        if (i.planMeals) line += ' [Meals: ' + i.planMeals.join(', ') + ']';
+        return line;
+      }).join(' | ');
+      var subtotal = cart.reduce(function(s, i) { return s + i.price * i.qty; }, 0);
+      document.getElementById('field-order-items').value = itemLines;
+      document.getElementById('field-order-total').value = '$' + subtotal.toFixed(2);
+
+      var form = document.getElementById('checkout-form');
+      var data = new FormData(form);
+
+      fetch('https://formsubmit.co/ajax/bayobowls@gmail.com', {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      })
+      .then(function(response) {
+        if (response.ok) {
+          document.getElementById('checkout-form-view').style.display = 'none';
+          document.getElementById('checkout-success').style.display = 'flex';
+          renderPaymentCard();
+          cart = [];
+          updateCartUI();
+        } else {
+          alert('Something went wrong. Please try again or contact us directly.');
+        }
+      })
+      .catch(function() {
+        alert('Network error. Please check your connection and try again.');
+      });
+    }
+
+    document.getElementById('checkout-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeCheckout();
+    });
+  </script>
+
+</body>
+</html>

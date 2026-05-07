@@ -1,0 +1,353 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works — Bayo Bowls</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Open Sans', sans-serif; color: #212121; background: #fff; -webkit-font-smoothing: antialiased; }
+    .display { font-family: 'Cormorant Garamond', serif; font-weight: 300; }
+    .label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; color: #8b8b8b; }
+    .nav-link { font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; color: #212121; font-weight: 400; transition: color 0.2s; }
+    .nav-link:hover { color: #29925a; }
+    .btn { display: inline-block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; padding: 13px 28px; border-radius: 0; transition: all 0.25s; cursor: pointer; text-align: center; border: none; font-family: 'Open Sans', sans-serif; }
+    .btn-dark { background: #212121; color: #fff; }
+    .btn-dark:hover { background: #29925a; }
+    .btn-green { background: #29925a; color: #fff; }
+    .btn-green:hover { background: #1f7347; }
+    .btn-outline-white { border: 1px solid rgba(255,255,255,0.6); color: #fff; background: transparent; }
+    .btn-outline-white:hover { background: #fff; color: #212121; }
+    .divider { width: 40px; height: 2px; background: #29925a; margin: 0 auto; }
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: flex; }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div style="background:#bee8b1;" class="text-center py-2 px-4">
+    <p class="uppercase font-semibold text-[#212121]" style="font-size:9px; letter-spacing:2px;">
+      Preorders close Sunday at midnight &nbsp;·&nbsp; Delivery Wednesday &amp; Thursday &nbsp;·&nbsp; (925) 307-4390
+    </p>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-white border-b border-gray-100 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-4 md:py-5 flex items-center justify-between relative">
+
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">This Week's Menu</a>
+        <a href="index.html#plan" class="nav-link">Meal Plans</a>
+      </nav>
+
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div class="text-center pointer-events-auto">
+        <a href="index.html" class="display text-[22px] md:text-[28px] tracking-[4px] md:tracking-[6px] uppercase text-[#212121]">Bayo Bowls</a>
+        <div class="label hidden md:block" style="letter-spacing:4px; font-size:8px; margin-top:2px;">Fresh · Vibrant · Delivered</div>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="menu.html" class="btn btn-dark" style="padding:10px 22px;">Order Now</a>
+      </nav>
+
+      <div class="flex md:hidden items-center gap-3">
+        <a href="menu.html" class="btn btn-dark" style="padding:8px 16px; font-size:9px; letter-spacing:1.5px;">Order</a>
+        <button id="hamburger" onclick="toggleMenu()" class="flex flex-col gap-1.5 p-1" aria-label="Open menu">
+          <span class="block w-5 h-px bg-[#212121]"></span>
+          <span class="block w-5 h-px bg-[#212121]"></span>
+          <span class="block w-5 h-px bg-[#212121]"></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="flex-col bg-white border-t border-gray-100 px-6 py-4 gap-4 md:hidden">
+      <a href="index.html" onclick="toggleMenu()" class="nav-link py-2 border-b border-gray-50 block">Home</a>
+      <a href="menu.html" onclick="toggleMenu()" class="nav-link py-2 border-b border-gray-50 block">This Week's Menu</a>
+      <a href="index.html#plan" onclick="toggleMenu()" class="nav-link py-2 border-b border-gray-50 block">Meal Plans</a>
+      <a href="index.html#about" onclick="toggleMenu()" class="nav-link py-2 border-b border-gray-50 block">About Us</a>
+      <a href="contact.html" class="nav-link py-2 block" style="color:#29925a;">Contact Us</a>
+    </div>
+  </header>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    }
+  </script>
+
+  <!-- Hero -->
+  <section style="background:#f9f9f7;" class="py-16 md:py-24 px-4 text-center">
+    <div class="label mb-4">Fresh, Simple, Reliable</div>
+    <div class="divider mb-6"></div>
+    <h1 class="display text-[40px] md:text-[58px] text-[#212121] mb-4">How It Works</h1>
+    <p class="text-[13px] text-[#8b8b8b] max-w-md mx-auto leading-relaxed">
+      Bayo Bowls is a weekly preorder service. Here's everything you need to know to get started.
+    </p>
+  </section>
+
+  <!-- Steps -->
+  <section class="py-16 md:py-24 px-4 bg-white">
+    <div class="max-w-4xl mx-auto">
+
+      <!-- Step 1 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center mb-16 md:mb-20">
+        <div class="overflow-hidden" style="position:relative;">
+          <img src="hiw_img_1.jpeg" alt="Grilled chicken with broccoli" class="w-full object-cover" style="height:320px;" />
+          <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.45);padding:16px 20px;display:flex;align-items:center;gap:14px;">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:42px; font-weight:300; color:#bee8b1; line-height:1;">01</div>
+            <div style="width:1px;height:32px;background:rgba(255,255,255,0.3);"></div>
+            <div style="font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#fff;">Browse</div>
+          </div>
+        </div>
+        <div>
+          <div class="label mb-3">Step One</div>
+          <h2 class="display text-[30px] md:text-[38px] text-[#212121] mb-4" style="text-transform:none;">Browse This Week's Menu</h2>
+          <p class="text-[13px] text-[#555] leading-[1.9] mb-4">
+            Each week we offer a fresh selection of handcrafted West African and American dishes. Visit the menu page to see what's available — items rotate weekly so there's always something new to try.
+          </p>
+          <p class="text-[13px] text-[#555] leading-[1.9]">
+            You can order individual meals à la carte, or choose a meal plan to save — 3 meals for $40 or 5 meals for $60 per week.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center mb-16 md:mb-20">
+        <div class="md:order-2 overflow-hidden" style="position:relative;">
+          <img src="hiw_img_2.jpeg" alt="Jollof rice with chicken" class="w-full object-cover" style="height:320px;" />
+          <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.45);padding:16px 20px;display:flex;align-items:center;gap:14px;">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:42px; font-weight:300; color:#bee8b1; line-height:1;">02</div>
+            <div style="width:1px;height:32px;background:rgba(255,255,255,0.3);"></div>
+            <div style="font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#fff;">Preorder</div>
+          </div>
+        </div>
+        <div class="md:order-1">
+          <div class="label mb-3">Step Two</div>
+          <h2 class="display text-[30px] md:text-[38px] text-[#212121] mb-4" style="text-transform:none;">Place Your Preorder by Sunday</h2>
+          <p class="text-[13px] text-[#555] leading-[1.9] mb-4">
+            All orders must be placed by <strong>Sunday at midnight</strong>. This is the weekly cutoff — it gives us the time we need to source the freshest ingredients and prepare every meal with care.
+          </p>
+          <div style="background:#fff8e8; border-left:3px solid #f0c040; padding:14px 18px; margin-top:12px;">
+            <p class="text-[12px] text-[#555] leading-relaxed">
+              <strong>Orders placed after Sunday midnight</strong> will be scheduled for the following week's delivery.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center mb-16 md:mb-20">
+        <div class="overflow-hidden" style="position:relative;">
+          <img src="hiw_img_3.jpeg" alt="Bayo Bowls catering spread" class="w-full object-cover" style="height:320px;" />
+          <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.45);padding:16px 20px;display:flex;align-items:center;gap:14px;">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:42px; font-weight:300; color:#bee8b1; line-height:1;">03</div>
+            <div style="width:1px;height:32px;background:rgba(255,255,255,0.3);"></div>
+            <div style="font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#fff;">Choose</div>
+          </div>
+        </div>
+        <div>
+          <div class="label mb-3">Step Three</div>
+          <h2 class="display text-[30px] md:text-[38px] text-[#212121] mb-4" style="text-transform:none;">Pick Your Delivery Day</h2>
+          <p class="text-[13px] text-[#555] leading-[1.9] mb-5">
+            At checkout, simply select the day that works best for you. We deliver on <strong>Wednesdays</strong> and <strong>Thursdays</strong> each week.
+          </p>
+          <div class="grid grid-cols-2 gap-4">
+            <div style="border:1px solid #e5e5e5; padding:20px 16px; text-align:center;">
+              <div style="font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#29925a; margin-bottom:6px;">Wednesday</div>
+              <div style="font-size:12px; color:#8b8b8b;">Midweek delivery</div>
+            </div>
+            <div style="border:1px solid #29925a; padding:20px 16px; text-align:center;">
+              <div style="font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#29925a; margin-bottom:6px;">Thursday</div>
+              <div style="font-size:12px; color:#8b8b8b;">End-of-week delivery</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center">
+        <div class="md:order-2 overflow-hidden" style="position:relative;">
+          <img src="catering.jpg" alt="Fresh meals delivered" class="w-full object-cover" style="height:320px;" />
+          <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.45);padding:16px 20px;display:flex;align-items:center;gap:14px;">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:42px; font-weight:300; color:#bee8b1; line-height:1;">04</div>
+            <div style="width:1px;height:32px;background:rgba(255,255,255,0.3);"></div>
+            <div style="font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#fff;">Enjoy</div>
+          </div>
+        </div>
+        <div class="md:order-1">
+          <div class="label mb-3">Step Four</div>
+          <h2 class="display text-[30px] md:text-[38px] text-[#212121] mb-4" style="text-transform:none;">Fresh Meals at Your Door</h2>
+          <p class="text-[13px] text-[#555] leading-[1.9] mb-4">
+            After placing your order, you'll receive a confirmation with payment instructions. Once payment is received, we get to work preparing your meals fresh for delivery day.
+          </p>
+          <p class="text-[13px] text-[#555] leading-[1.9]">
+            No reheating surprises — our meals are crafted to be enjoyed as delivered, packed to stay fresh and flavorful.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Weekly Timeline -->
+  <section style="background:#212121;" class="py-14 md:py-20 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="label text-white opacity-50 mb-4">The Weekly Schedule</div>
+      <div style="width:40px; height:2px; background:#29925a; margin:0 auto 20px;"></div>
+      <h2 class="display text-white text-[32px] md:text-[42px] mb-12">At a Glance</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-0">
+        <div style="border:1px solid rgba(255,255,255,0.08); padding:28px 20px;">
+          <div style="font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#bee8b1; margin-bottom:10px;">Monday</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:20px; color:#fff; margin-bottom:8px;">Menu Opens</div>
+          <div style="font-size:11px; color:rgba(255,255,255,0.45); line-height:1.6;">Browse this week's dishes and place your order</div>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,0.08); padding:28px 20px;">
+          <div style="font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#bee8b1; margin-bottom:10px;">Sunday</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:20px; color:#fff; margin-bottom:8px;">Cutoff at Midnight</div>
+          <div style="font-size:11px; color:rgba(255,255,255,0.45); line-height:1.6;">All preorders must be submitted before midnight</div>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,0.08); border-left:2px solid #29925a; padding:28px 20px;">
+          <div style="font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#bee8b1; margin-bottom:10px;">Wednesday</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:20px; color:#fff; margin-bottom:8px;">Delivery Day</div>
+          <div style="font-size:11px; color:rgba(255,255,255,0.45); line-height:1.6;">Midweek delivery option</div>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,0.08); border-left:2px solid #29925a; padding:28px 20px;">
+          <div style="font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#bee8b1; margin-bottom:10px;">Thursday</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:20px; color:#fff; margin-bottom:8px;">Delivery Day</div>
+          <div style="font-size:11px; color:rgba(255,255,255,0.45); line-height:1.6;">End-of-week delivery option</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Delivery Areas -->
+  <section class="py-14 md:py-20 px-4" style="background:#f9f9f7;">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-10 md:mb-14">
+        <div class="label mb-4">Where We Deliver</div>
+        <div class="divider mb-5"></div>
+        <h2 class="display text-[32px] md:text-[42px] text-[#212121]">Delivery Areas</h2>
+        <p class="text-[13px] text-[#8b8b8b] mt-3 max-w-md mx-auto leading-relaxed">
+          We currently deliver to the following cities in the East Bay.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+        <div style="border:1px solid #e5e5e5; padding:24px 16px;" class="text-center bg-white">
+          <div style="width:40px;height:40px;background:#bee8b1;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#29925a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="display text-[20px] text-[#212121] mb-1">Dublin</div>
+          <div style="font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#1f7347; background:#bee8b1; padding:3px 10px; display:inline-block;">Available</div>
+        </div>
+        <div style="border:1px solid #e5e5e5; padding:24px 16px;" class="text-center bg-white">
+          <div style="width:40px;height:40px;background:#bee8b1;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#29925a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="display text-[20px] text-[#212121] mb-1">Pleasanton</div>
+          <div style="font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#1f7347; background:#bee8b1; padding:3px 10px; display:inline-block;">Available</div>
+        </div>
+        <div style="border:1px solid #e5e5e5; padding:24px 16px;" class="text-center bg-white">
+          <div style="width:40px;height:40px;background:#bee8b1;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#29925a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="display text-[20px] text-[#212121] mb-1">San Ramon</div>
+          <div style="font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#1f7347; background:#bee8b1; padding:3px 10px; display:inline-block;">Available</div>
+        </div>
+        <div style="border:1px solid #e5e5e5; padding:24px 16px;" class="text-center bg-white">
+          <div style="width:40px;height:40px;background:#bee8b1;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#29925a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="display text-[20px] text-[#212121] mb-1">Livermore</div>
+          <div style="font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#1f7347; background:#bee8b1; padding:3px 10px; display:inline-block;">Available</div>
+        </div>
+      </div>
+
+      <!-- Outside delivery area -->
+      <div style="background:#fff; border:1px solid #e5e5e5; padding:32px 36px;" class="text-center">
+        <div class="label mb-3">Outside Our Delivery Zone?</div>
+        <h3 class="display text-[26px] text-[#212121] mb-3" style="text-transform:none;">We May Still Be Able to Help</h3>
+        <p class="text-[13px] text-[#555] leading-relaxed mb-6 max-w-lg mx-auto">
+          If you're located outside our current delivery area, we encourage you to reach out. Depending on your location, we may be able to accommodate your order — we're always looking for ways to bring Bayo Bowls to more households.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="tel:9253074390" style="background:#29925a;color:#fff;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600;padding:13px 28px;font-family:'Open Sans',sans-serif;display:inline-block;">
+            Call (925) 307-4390
+          </a>
+          <a href="contact.html" style="border:1px solid #212121;color:#212121;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600;padding:13px 28px;font-family:'Open Sans',sans-serif;display:inline-block;">
+            Contact Us
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background:#212121;" class="py-14 md:py-20 px-4 text-center">
+    <div class="max-w-2xl mx-auto">
+      <div class="label text-white opacity-50 mb-4">Ready to Get Started?</div>
+      <div style="width:40px; height:2px; background:#29925a; margin:0 auto 20px;"></div>
+      <h2 class="display text-white text-[34px] md:text-[46px] mb-5">Place Your Preorder Today</h2>
+      <p class="text-white text-[13px] leading-relaxed mb-8" style="opacity:0.6; max-width:420px; margin:0 auto 32px;">
+        Browse this week's menu and secure your delivery for Wednesday or Thursday. Remember — preorders close Sunday at midnight.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a href="menu.html" class="btn btn-green" style="padding:14px 32px; font-size:10px;">Browse This Week's Menu</a>
+        <a href="index.html#plan" class="btn btn-outline-white" style="padding:14px 32px; font-size:10px;">View Meal Plans</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background:#bee8b1;" class="py-12 md:py-14 px-4 md:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-10 mb-10">
+        <div class="col-span-2 md:col-span-1">
+          <div class="display text-[20px] md:text-[22px] tracking-[4px] uppercase text-[#212121] mb-3">Bayo Bowls</div>
+          <p class="text-[11px] text-[#555] leading-relaxed mb-4">West African tradition meets healthy American cooking. Made fresh, delivered to you.</p>
+          <p class="text-[11px] text-[#555] mt-1">📞 (925) 307-4390</p>
+          <div class="flex gap-4 mt-2">
+            <a href="https://www.instagram.com/bayobowls" target="_blank" class="text-[10px] uppercase tracking-widest text-[#555] hover:text-[#29925a]">IG</a>
+            <a href="https://www.facebook.com/bayobowls" target="_blank" class="text-[10px] uppercase tracking-widest text-[#555] hover:text-[#29925a]">FB</a>
+            <a href="https://www.tiktok.com/@bayobowls" target="_blank" class="text-[10px] uppercase tracking-widest text-[#555] hover:text-[#29925a]">TK</a>
+          </div>
+        </div>
+        <div>
+          <div class="label mb-4" style="font-size:9px;">Order</div>
+          <ul class="space-y-2">
+            <li><a href="menu.html" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">This Week's Menu</a></li>
+            <li><a href="index.html#plan" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Meal Plans</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="label mb-4" style="font-size:9px;">Company</div>
+          <ul class="space-y-2">
+            <li><a href="index.html#about" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">About Us</a></li>
+            <li><a href="index.html#reviews" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Reviews</a></li>
+            <li><a href="contact.html" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="label mb-4" style="font-size:9px;">Help</div>
+          <ul class="space-y-2">
+            <li><a href="how-it-works.html" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">How It Works</a></li>
+            <li><a href="delivery.html" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Delivery Info</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-[#29925a] border-opacity-20 pt-5 text-center">
+        <p class="text-[10px] uppercase tracking-widest text-[#8b8b8b]">© 2026 Bayo Bowls. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
