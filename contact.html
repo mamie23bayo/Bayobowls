@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact Us — Bayo Bowls</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
   <style>
@@ -248,6 +250,7 @@
           <ul class="space-y-2">
             <li><a href="how-it-works.html" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">How It Works</a></li>
             <li><a href="delivery.html" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Delivery Info</a></li>
+            <li><a href="https://shef.com/order/shef/aji-b" target="_blank" rel="noopener" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Also on Shef.com</a></li>
           </ul>
         </div>
       </div>
@@ -279,7 +282,7 @@
       if (phone.value.trim()) data.append('phone', phone.value);
       data.append('message', message.value);
 
-      fetch('https://formsubmit.co/ajax/bayobowls@gmail.com', {
+      fetch('https://formsubmit.co/ajax/6794ac5f3741fc831e4ba24576a94078', {
         method: 'POST',
         body: data,
         headers: { 'Accept': 'application/json' }

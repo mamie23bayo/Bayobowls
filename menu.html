@@ -4,8 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>This Week's Menu — Bayo Bowls</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon.svg" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+  <script src="https://js.stripe.com/v3/"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Open Sans', sans-serif; color: #212121; background: #fff; -webkit-font-smoothing: antialiased; }
@@ -153,11 +156,11 @@
           </div>
           <div class="label mb-2" style="color:#29925a;">West African · Signature</div>
           <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Jollof Rice With Beef</h4>
-          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">A West African staple slow-cooked in a rich tomato base with aromatic spices. Tender seasoned beef over perfectly spiced Jollof rice.</p>
-          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Jasmine rice, seasoned beef, tomatoes, onions, scotch bonnet pepper, bay leaves, spices</p>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">This is rice cooked in a savory sauce made with tomatoes, onions, garlic, curry, and spices. Halal beef is then seasoned and cooked in the sauce with the rice. It is rich and aromatic. You can find jollof rice across many West African countries.</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> garlic, onion, tomatoes, water, vegetable oil, beef, bell peppers, carrots, cabbage, cassava, rice, curry</p>
           <div class="flex items-center justify-between">
-            <span class="text-[13px] font-semibold">$16.99</span>
-            <button data-item-id="jollof-beef" onclick="addToCart('jollof-beef','Jollof Rice With Beef',16.99,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/bfd5048b-d43c-4258-af15-6c17eaa57f70_4067270b-60d4-4531-bc94-f413a173c6fe.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
+            <span class="text-[13px] font-semibold">$20.00</span>
+            <button data-item-id="jollof-beef" onclick="addToCart('jollof-beef','Jollof Rice With Beef',20.00,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/bfd5048b-d43c-4258-af15-6c17eaa57f70_4067270b-60d4-4531-bc94-f413a173c6fe.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
           </div>
         </div>
 
@@ -168,11 +171,11 @@
           </div>
           <div class="label mb-2" style="color:#29925a;">West African · Classic</div>
           <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Jollof Rice With Bone-In Chicken</h4>
-          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Classic Jollof rice paired with fall-off-the-bone chicken, slow-cooked in tomato and spices.</p>
-          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Jasmine rice, bone-in chicken, tomatoes, onions, scotch bonnet pepper, spices</p>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Gambian jollof rice is a traditional West African dish that is popular in Gambia. It is a one-pot dish made with rice, tomatoes, onions, and a variety of spices and seasonings. The rice is cooked in a tomato-based sauce.</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Jasmine rice, bone-in chicken, tomatoes, onions, scotch bonnet pepper, carrots, cabbage, spices</p>
           <div class="flex items-center justify-between">
-            <span class="text-[13px] font-semibold">$15.99</span>
-            <button data-item-id="jollof-chicken" onclick="addToCart('jollof-chicken','Jollof Rice With Bone-In Chicken',15.99,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/f752f618-41c4-4f52-ae18-3f6f6abdccde_d52b9de4-5da0-48f1-974e-a2e52786cf77.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
+            <span class="text-[13px] font-semibold">$18.00</span>
+            <button data-item-id="jollof-chicken" onclick="addToCart('jollof-chicken','Jollof Rice With Bone-In Chicken',18.00,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/f752f618-41c4-4f52-ae18-3f6f6abdccde_d52b9de4-5da0-48f1-974e-a2e52786cf77.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
           </div>
         </div>
 
@@ -183,11 +186,11 @@
           </div>
           <div class="label mb-2" style="color:#29925a;">West African · Traditional</div>
           <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Peanut Stew With Bone-in Chicken</h4>
-          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Traditional Gambian Domoda — creamy groundnut stew with tender chicken, tomatoes, and warming spices.</p>
-          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Bone-in chicken, groundnut paste, tomatoes, onions, sweet potato, spices</p>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Gambian domoda is a traditional West African dish that is popular in Gambia. It is a hearty stew made with ground peanuts, tomato paste, and a variety of vegetables. Best served with rice.</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> onions, tomatoes, peppers, chicken seasoning, peanut butter, water, halal chicken, potatoes</p>
           <div class="flex items-center justify-between">
-            <span class="text-[13px] font-semibold">$15.99</span>
-            <button data-item-id="peanut-stew" onclick="addToCart('peanut-stew','Peanut Stew With Bone-in Chicken',15.99,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.amazonaws.com/uploads/d310347e-f0a9-4049-a01e-e9dbfbde02d7_24ad1856-021d-4761-b3ea-bf348cac6176.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
+            <span class="text-[13px] font-semibold">$18.00</span>
+            <button data-item-id="peanut-stew" onclick="addToCart('peanut-stew','Peanut Stew With Bone-in Chicken',18.00,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.amazonaws.com/uploads/d310347e-f0a9-4049-a01e-e9dbfbde02d7_24ad1856-021d-4761-b3ea-bf348cac6176.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
           </div>
         </div>
 
@@ -198,11 +201,11 @@
           </div>
           <div class="label mb-2" style="color:#29925a;">Fresh · Healthy</div>
           <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Lemon Garlic Chicken With Veggies &amp; Rice</h4>
-          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Bright, zesty chicken marinated in lemon and garlic, served with seasonal vegetables and fluffy rice.</p>
-          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Chicken, lemon, garlic, seasonal vegetables, rice, olive oil, herbs</p>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Juicy lemon-garlic chicken cooked in a tangy sauce, paired with rice, carrots, broccolini and potatoes. A homage to classic Gambian Yassa flavors.</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Chicken, lemon, garlic, seasonal vegetables, rice, olive oil, herbs, mustard</p>
           <div class="flex items-center justify-between">
-            <span class="text-[13px] font-semibold">$15.99</span>
-            <button data-item-id="lemon-garlic" onclick="addToCart('lemon-garlic','Lemon Garlic Chicken With Veggies &amp; Rice',15.99,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/e6768df8-cdc7-4852-bc6b-6fcc5b1f6037_9e06ff97-4e74-4696-a365-75574874e5d9.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
+            <span class="text-[13px] font-semibold">$18.00</span>
+            <button data-item-id="lemon-garlic" onclick="addToCart('lemon-garlic','Lemon Garlic Chicken With Veggies &amp; Rice',18.00,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/e6768df8-cdc7-4852-bc6b-6fcc5b1f6037_9e06ff97-4e74-4696-a365-75574874e5d9.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
           </div>
         </div>
 
@@ -213,11 +216,11 @@
           </div>
           <div class="label mb-2" style="color:#29925a;">Middle Eastern · Bold</div>
           <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Shawarma Chicken</h4>
-          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Tender marinated chicken wrapped in warming Middle Eastern spices — smoky, savory, and satisfying.</p>
-          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Chicken, cumin, paprika, turmeric, garlic, lemon, yogurt marinade, rice</p>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Shawarma is a popular street food in Gambia. It is made with marinated meat wrapped in a tortilla with vegetables and sauces.</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> salt, black pepper, mayonnaise, garlic, fries, grilled chicken, tortillas, parsley, onion, shredded cabbage and carrots</p>
           <div class="flex items-center justify-between">
-            <span class="text-[13px] font-semibold">$15.99</span>
-            <button data-item-id="shawarma" onclick="addToCart('shawarma','Shawarma Chicken',15.99,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.amazonaws.com/uploads/c29eb384-c142-4673-9639-82489968c78b_898911b1-3f2e-4c56-b625-17d2001ff82e.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
+            <span class="text-[13px] font-semibold">$18.00</span>
+            <button data-item-id="shawarma" onclick="addToCart('shawarma','Shawarma Chicken',18.00,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.amazonaws.com/uploads/c29eb384-c142-4673-9639-82489968c78b_898911b1-3f2e-4c56-b625-17d2001ff82e.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
           </div>
         </div>
 
@@ -231,8 +234,8 @@
           <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Sweet, sticky honey-glazed chicken with roasted seasonal vegetables — clean, vibrant, and full of color.</p>
           <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Chicken, honey, garlic, soy sauce, seasonal vegetables, olive oil, herbs</p>
           <div class="flex items-center justify-between">
-            <span class="text-[13px] font-semibold">$15.99</span>
-            <button data-item-id="honey-glazed" onclick="addToCart('honey-glazed','Honey Glazed Chicken &amp; Veggies',15.99,'honeyglazedchicken.jpeg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
+            <span class="text-[13px] font-semibold">$18.00</span>
+            <button data-item-id="honey-glazed" onclick="addToCart('honey-glazed','Honey Glazed Chicken &amp; Veggies',18.00,'honeyglazedchicken.jpeg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
           </div>
         </div>
 
@@ -246,8 +249,8 @@
           <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Rich, savory spinach stew with tender beef — a West African comfort classic packed with nutrients.</p>
           <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Beef, fresh spinach, tomatoes, onions, palm oil, crayfish, spices</p>
           <div class="flex items-center justify-between">
-            <span class="text-[13px] font-semibold">$16.99</span>
-            <button data-item-id="fried-spinach" onclick="addToCart('fried-spinach','Fried Spinach Stew With Beef',16.99,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/aeb815ee-0ac5-4c37-b154-87c6c77a2240_2b41f3ed-4b53-44c1-87ed-42dbd79b29a7.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
+            <span class="text-[13px] font-semibold">$20.00</span>
+            <button data-item-id="fried-spinach" onclick="addToCart('fried-spinach','Fried Spinach Stew With Beef',20.00,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/aeb815ee-0ac5-4c37-b154-87c6c77a2240_2b41f3ed-4b53-44c1-87ed-42dbd79b29a7.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
           </div>
         </div>
 
@@ -259,10 +262,24 @@
           <div class="label mb-2" style="color:#29925a;">Fresh · Vibrant</div>
           <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Spinach Fried Rice</h4>
           <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Vibrant fried rice tossed with fresh spinach and aromatic seasonings — colorful, nutritious, and satisfying.</p>
-          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Rice, fresh spinach, eggs, garlic, ginger, soy sauce, sesame oil, green onions</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Rice, spinach, garlic, ginger, green onions, turkey, onion</p>
           <div class="flex items-center justify-between">
             <span class="text-[13px] font-semibold">$15.99</span>
             <button data-item-id="spinach-rice" onclick="addToCart('spinach-rice','Spinach Fried Rice',15.99,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/3c40651d-557b-4440-b61c-3e27da151108_e5bd4026-edf6-4756-b34a-d620f56f6d74.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="overflow-hidden mb-4">
+            <img src="salmon-bowl.jpeg" alt="Fresh Garden Salmon Bowl" class="w-full object-cover" style="height:200px;" />
+          </div>
+          <div class="label mb-2" style="color:#29925a;">Fresh · Healthy</div>
+          <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Fresh Garden Salmon Bowl</h4>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Tender, herb-marinated salmon, perfectly seared and served over a bed of fluffy rice. Paired with cucumbers, house-pickled onions, shredded carrots, and vibrant red cabbage slaw for a fresh, balanced bowl.</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Herb-marinated salmon, rice, cucumbers, pickled onions, shredded carrots, red cabbage slaw</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-semibold">$20.00</span>
+            <button data-item-id="salmon-bowl" onclick="addToCart('salmon-bowl','Fresh Garden Salmon Bowl',20.00,'salmon-bowl.jpeg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
           </div>
         </div>
 
@@ -273,10 +290,25 @@
           <div class="label mb-2" style="color:#29925a;">West African Classic</div>
           <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Egusi Stew</h4>
           <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">A West African favorite — savory, rich stew made of blended Egusi melon seeds, tender beef, and steamed spinach. Served with rice or fufu.</p>
-          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Egusi melon seeds, beef, spinach, tomatoes, onions, palm oil, crayfish, spices</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Egusi melon seeds, beef, spinach, onions, palm oil, crayfish, spices</p>
           <div class="flex items-center justify-between">
-            <span class="text-[13px] font-semibold">$16.99</span>
-            <button data-item-id="egusi-stew" onclick="addToCart('egusi-stew','Egusi Stew',16.99,'menu_img_3.jpeg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
+            <span class="text-[13px] font-semibold">$20.00</span>
+            <button data-item-id="egusi-stew" onclick="addToCart('egusi-stew','Egusi Stew',20.00,'menu_img_3.jpeg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="overflow-hidden mb-4">
+            <img src="https://cdn.t.shef.com/unsafe/600x400/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/e6768df8-cdc7-4852-bc6b-6fcc5b1f6037_9e06ff97-4e74-4696-a365-75574874e5d9.jpg"
+              alt="Yassa Chicken" class="w-full object-cover" style="height:200px;" />
+          </div>
+          <div class="label mb-2" style="color:#29925a;">West African · Senegalese</div>
+          <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Yassa Chicken</h4>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Chicken marinated in onion and lemon and roasted to create a juicy dish. This recipe is specifically from Senegal. Senegambian chicken yassa is a famous recipe throughout West Africa — one of those simply delicious dishes.</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> chicken, onions, black pepper, lemon juice, salt, vegetable oil, garlic, mixed spices, dijon mustard, pepper, water, potato, carrots</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-semibold">$18.00</span>
+            <button data-item-id="yassa-chicken" onclick="addToCart('yassa-chicken','Yassa Chicken',18.00,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/e6768df8-cdc7-4852-bc6b-6fcc5b1f6037_9e06ff97-4e74-4696-a365-75574874e5d9.jpg')" class="btn btn-outline" style="padding:8px 16px; font-size:9px;">Add to Cart</button>
           </div>
         </div>
 
@@ -298,7 +330,7 @@
           </div>
           <div class="label mb-1" style="color:#29925a; font-size:9px;">Fan Favorite</div>
           <h4 class="display text-[17px] text-[#212121]" style="text-transform:none;">Salmon Empanadas</h4>
-          <p class="ingr mt-1 mb-2"><span class="ingr-label">Ingredients:</span> Salmon, pastry dough, onions, bell peppers, spices</p>
+          <p class="ingr mt-1 mb-2"><span class="ingr-label">Ingredients:</span> Salmon, pastry dough, onions, bell peppers, spices, carrots, potatoes, peas</p>
           <div class="flex items-center justify-between mt-1">
             <span class="text-[12px] font-semibold">$9.99 · 4pc</span>
             <button data-item-id="salmon-empanadas" onclick="addToCart('salmon-empanadas','Salmon Empanadas (4pc)',9.99,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/67b639a9-1ae2-430d-a691-902919e61e67_1640f8b1-283c-441c-a895-bfd03842dba9.jpg')" class="btn btn-outline" style="padding:5px 10px; font-size:9px;">Add</button>
@@ -312,7 +344,7 @@
           </div>
           <div class="label mb-1" style="color:#29925a; font-size:9px;">West African · Savory</div>
           <h4 class="display text-[17px] text-[#212121]" style="text-transform:none;">Beef Empanadas</h4>
-          <p class="ingr mt-1 mb-2"><span class="ingr-label">Ingredients:</span> Ground beef, pastry dough, onions, bell peppers, spices</p>
+          <p class="ingr mt-1 mb-2"><span class="ingr-label">Ingredients:</span> Ground beef, pastry dough, onions, bell peppers, spices, carrots, potatoes, peas</p>
           <div class="flex items-center justify-between mt-1">
             <span class="text-[12px] font-semibold">$9.99 · 4pc</span>
             <button data-item-id="beef-empanadas" onclick="addToCart('beef-empanadas','Beef Empanadas (4pc)',9.99,'https://cdn.t.shef.com/unsafe/200x200/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/67b639a9-1ae2-430d-a691-902919e61e67_1640f8b1-283c-441c-a895-bfd03842dba9.jpg')" class="btn btn-outline" style="padding:5px 10px; font-size:9px;">Add</button>
@@ -337,7 +369,7 @@
           <div class="label mb-2" style="color:#29925a;">West African · Refreshing</div>
           <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Baobab Juice</h4>
           <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">Made from the fruit of the baobab tree, native to Africa. Naturally tangy, creamy, and packed with Vitamin C — a taste of home.</p>
-          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Baobab fruit, water, natural sweetener, lemon</p>
+          <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Baobab fruit, water, natural sweetener, lemon, carnation milk</p>
           <div class="flex items-center justify-between">
             <span class="text-[13px] font-semibold">$5.99</span>
             <button disabled class="btn btn-outline" style="padding:8px 16px; font-size:9px; opacity:0.45; cursor:not-allowed;">Coming Soon</button>
@@ -350,7 +382,7 @@
           </div>
           <div class="label mb-2" style="color:#29925a;">West African · Bold</div>
           <h4 class="display text-[20px] text-[#212121] mb-2" style="text-transform:none;">Bissap (Hibiscus) Drink</h4>
-          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">A beloved staple across West Africa. Deep ruby hibiscus flowers steeped with ginger and a touch of sweetness — vibrant, bold, and refreshing.</p>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-2">A beloved staple across West Africa. Deep ruby hibiscus flowers steeped with oranges and a touch of sweetness — vibrant, bold, and refreshing.</p>
           <p class="ingr mb-4"><span class="ingr-label">Ingredients:</span> Dried hibiscus flowers, fresh ginger, natural sweetener, water, mint</p>
           <div class="flex items-center justify-between">
             <span class="text-[13px] font-semibold">$5.99</span>
@@ -397,6 +429,7 @@
           <ul class="space-y-2">
             <li><a href="how-it-works.html" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">How It Works</a></li>
             <li><a href="delivery.html" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Delivery Info</a></li>
+            <li><a href="https://shef.com/order/shef/aji-b" target="_blank" rel="noopener" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Also on Shef.com</a></li>
           </ul>
         </div>
       </div>
@@ -470,7 +503,7 @@
 
         <div style="background:rgba(190,232,177,0.1);border:1px solid rgba(190,232,177,0.2);" class="mt-6 p-4">
           <div class="text-[10px] text-[#bee8b1] uppercase tracking-widest font-semibold mb-1">Free Delivery</div>
-          <div class="text-[11px] text-white opacity-60">Free delivery on all orders $40 and over.</div>
+          <div class="text-[11px] text-white opacity-60">Free delivery on all orders $60 and over.</div>
         </div>
       </div>
 
@@ -482,6 +515,8 @@
 
             <input type="hidden" name="order_items" id="field-order-items" />
             <input type="hidden" name="order_total" id="field-order-total" />
+            <input type="hidden" name="_replyto" id="field-replyto" />
+            <input type="hidden" name="_subject" value="New Order — Bayo Bowls" />
 
             <!-- Contact Info -->
             <div class="mb-7">
@@ -489,15 +524,15 @@
               <div class="space-y-4">
                 <div>
                   <label class="form-label">Full Name</label>
-                  <input type="text" name="full_name" class="form-input" placeholder="Jane Smith" required />
+                  <input type="text" name="full_name" class="form-input" required />
                 </div>
                 <div>
                   <label class="form-label">Email Address</label>
-                  <input type="email" name="email" class="form-input" placeholder="you@example.com" required />
+                  <input type="email" name="email" class="form-input" required />
                 </div>
                 <div>
                   <label class="form-label">Phone Number</label>
-                  <input type="tel" name="phone" class="form-input" placeholder="(555) 000-0000" required />
+                  <input type="tel" name="phone" class="form-input" required />
                 </div>
               </div>
             </div>
@@ -508,25 +543,25 @@
               <div class="space-y-4">
                 <div>
                   <label class="form-label">Street Address</label>
-                  <input type="text" name="street_address" class="form-input" placeholder="123 Main St" required />
+                  <input type="text" name="street_address" class="form-input" required />
                 </div>
                 <div>
                   <label class="form-label">Apt / Suite <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:10px;color:#c0c0c0;">(optional)</span></label>
-                  <input type="text" name="apt_suite" class="form-input" placeholder="Apt 4B" />
+                  <input type="text" name="apt_suite" class="form-input" />
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                   <div>
                     <label class="form-label">City</label>
-                    <input type="text" name="city" class="form-input" placeholder="Dublin" required />
+                    <input type="text" name="city" class="form-input" required />
                   </div>
                   <div>
                     <label class="form-label">ZIP Code</label>
-                    <input type="text" name="zip_code" class="form-input" placeholder="94568" required />
+                    <input type="text" name="zip_code" class="form-input" required />
                   </div>
                 </div>
                 <div>
                   <label class="form-label">Delivery Notes <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:10px;color:#c0c0c0;">(optional)</span></label>
-                  <input type="text" name="delivery_notes" class="form-input" placeholder="Leave at door, ring buzzer, etc." />
+                  <input type="text" name="delivery_notes" class="form-input" />
                 </div>
               </div>
             </div>
@@ -551,57 +586,29 @@
               </div>
             </div>
 
-            <!-- Payment Method -->
-            <div class="mb-8">
-              <div class="label mb-4" style="color:#29925a; font-size:9px; letter-spacing:3px;">How would you like to pay?</div>
-              <input type="hidden" name="payment_method" id="selected-payment-input" />
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-
-                <div onclick="selectPayment('cashapp')" id="pay-cashapp" style="border:2px solid #e5e5e5; padding:14px 10px; text-align:center; cursor:pointer; background:#fff; transition:border-color 0.2s;">
-                  <div style="width:36px;height:36px;background:#00D64F;border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13.5 6.5c-.8-.3-1.6-.5-2.5-.5C8.5 6 6.5 7.8 6.5 10s2 3.5 5 4c3 .5 5 2 5 4.5C16.5 21 14 23 11 23c-1.5 0-2.8-.4-3.8-1" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="3" x2="12" y2="6.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="23" x2="12" y2="21" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
-                  </div>
-                  <div style="font-size:11px;font-weight:700;color:#212121;">Cash App</div>
-                </div>
-
-                <div onclick="selectPayment('venmo')" id="pay-venmo" style="border:2px solid #e5e5e5; padding:14px 10px; text-align:center; cursor:pointer; background:#fff; transition:border-color 0.2s;">
-                  <div style="width:36px;height:36px;background:#008CFF;border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;">
-                    <svg width="18" height="15" viewBox="0 0 24 20" fill="none"><path d="M20.5 1c.8 1.3 1.2 2.7 1.2 4.4 0 5.5-4.7 12.6-8.5 17.6H4.5L1 2.2l7.2-.7 1.8 14.2C11.8 12.5 14 6.7 14 3.2c0-1.8-.3-3-.8-3.8L20.5 1z" fill="#fff"/></svg>
-                  </div>
-                  <div style="font-size:11px;font-weight:700;color:#212121;">Venmo</div>
-                </div>
-
-                <div onclick="selectPayment('paypal')" id="pay-paypal" style="border:2px solid #e5e5e5; padding:14px 10px; text-align:center; cursor:pointer; background:#fff; transition:border-color 0.2s;">
-                  <div style="width:36px;height:36px;background:#003087;border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 21l1.5-9.5h4.5c3.5 0 5.5-1.5 6-4.5.4-2.2-.5-4-2.5-4.5C15.5 2 14 2 12 2H6L3 21h4zm2-12h3.5c1.5 0 2.5.8 2.2 2.3C14.5 12.5 13.5 13 12 13H9l.7-4.5z" fill="#009CDE"/></svg>
-                  </div>
-                  <div style="font-size:11px;font-weight:700;color:#212121;">PayPal</div>
-                </div>
-
-                <div onclick="selectPayment('zelle')" id="pay-zelle" style="border:2px solid #e5e5e5; padding:14px 10px; text-align:center; cursor:pointer; background:#fff; transition:border-color 0.2s;">
-                  <div style="width:36px;height:36px;background:#6D1ED4;border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6h16L8 18h12" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </div>
-                  <div style="font-size:11px;font-weight:700;color:#212121;">Zelle</div>
-                </div>
-
-              </div>
-              <div id="payment-select-error" style="display:none; font-size:11px; color:#e53e3e; margin-top:8px; text-align:center;">Please select a payment method to continue.</div>
-            </div>
-
-            <button type="submit" class="btn btn-green w-full block" style="padding:15px; font-size:10px; letter-spacing:2px;">Place Order</button>
+            <button type="submit" class="btn btn-green w-full block" style="padding:15px; font-size:10px; letter-spacing:2px;">Continue to Payment</button>
           </form>
+        </div>
+
+        <!-- Stripe Payment View -->
+        <div id="stripe-payment-view" style="display:none;" class="p-8 md:p-10 overflow-y-auto">
+          <div class="label mb-2" style="color:#29925a; font-size:9px; letter-spacing:3px;">Secure Payment</div>
+          <h4 class="display text-[22px] text-[#212121] mb-6" style="text-transform:none;">Complete Your Order</h4>
+          <div id="stripe-payment-element" style="margin-bottom:16px;"></div>
+          <div id="stripe-error" style="display:none; font-size:12px; color:#e53e3e; margin-bottom:12px; padding:10px 14px; background:#fff5f5; border:1px solid #fed7d7;"></div>
+          <button onclick="handleStripePayment()" id="stripe-pay-btn" class="btn btn-green w-full block" style="padding:15px; font-size:10px; letter-spacing:2px;">Pay Now</button>
+          <button onclick="backToForm()" style="width:100%;margin-top:10px;background:none;border:none;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#8b8b8b;cursor:pointer;padding:10px;font-family:'Open Sans',sans-serif;">← Back</button>
+          <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:16px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c0c0c0" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            <span style="font-size:10px;color:#c0c0c0;letter-spacing:1px;text-transform:uppercase;">Secured by Stripe</span>
+          </div>
         </div>
 
         <!-- Success view -->
         <div id="checkout-success" style="display:none;" class="flex flex-col items-center justify-center h-full text-center py-10 px-4">
           <div style="width:64px;height:64px;background:#bee8b1;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;color:#29925a;">✓</div>
-          <h3 class="display text-[30px] text-[#212121] mb-2">Order Received!</h3>
-          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-6 max-w-xs">Complete your payment below to confirm your order. Your meals will be prepared once payment is received.</p>
-
-          <div id="payment-result-card" style="width:100%; max-width:300px; margin:0 auto 16px;"></div>
-
-          <p class="text-[11px] text-[#8b8b8b] max-w-xs mb-6">Include your name in the payment note. Once received we'll confirm your delivery time.</p>
+          <h3 class="display text-[30px] text-[#212121] mb-2">Order Confirmed!</h3>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-6 max-w-xs">Your payment went through and your order is confirmed. We'll be in touch about your delivery.</p>
           <button onclick="closeCheckout()" class="btn btn-dark" style="padding:12px 28px; font-size:10px;">Back to Menu</button>
         </div>
       </div>
@@ -617,8 +624,8 @@
     window.addEventListener('DOMContentLoaded', function() {
       var params = new URLSearchParams(window.location.search);
       var plan = params.get('plan');
-      if (plan === 'starter') startPlanMode('plan-starter', '3-Meal Plan', 40.00, 3);
-      else if (plan === 'best') startPlanMode('plan-best', '5-Meal Plan', 60.00, 5);
+      if (plan === 'starter') startPlanMode('plan-starter', '3-Meal Plan', 60.00, 3);
+      else if (plan === 'best') startPlanMode('plan-best', '5-Meal Plan', 90.00, 5);
     });
 
     function toggleMenu() {
@@ -797,63 +804,18 @@
       closeCart();
       updateCheckoutSummary();
       document.getElementById('checkout-form-view').style.display = 'block';
+      document.getElementById('stripe-payment-view').style.display = 'none';
       document.getElementById('checkout-success').style.display = 'none';
+      var btn = document.querySelector('#checkout-form button[type="submit"]');
+      if (btn) { btn.disabled = false; btn.textContent = 'Continue to Payment'; }
       document.getElementById('checkout-modal').classList.add('active');
       document.body.style.overflow = 'hidden';
     }
 
-    var selectedPayment = '';
-
-    var paymentMethods = {
-      cashapp: {
-        name: 'Cash App', handle: '$bayobowlsCA',
-        link: 'https://cash.app/$bayobowlsCA', color: '#00D64F', btnText: 'Open Cash App &rarr;',
-        icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13.5 6.5c-.8-.3-1.6-.5-2.5-.5C8.5 6 6.5 7.8 6.5 10s2 3.5 5 4c3 .5 5 2 5 4.5C16.5 21 14 23 11 23c-1.5 0-2.8-.4-3.8-1" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="3" x2="12" y2="6.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="23" x2="12" y2="21" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'
-      },
-      venmo: {
-        name: 'Venmo', handle: '@bayobowls',
-        link: 'https://venmo.com/bayobowls', color: '#008CFF', btnText: 'Open Venmo &rarr;',
-        icon: '<svg width="18" height="15" viewBox="0 0 24 20" fill="none"><path d="M20.5 1c.8 1.3 1.2 2.7 1.2 4.4 0 5.5-4.7 12.6-8.5 17.6H4.5L1 2.2l7.2-.7 1.8 14.2C11.8 12.5 14 6.7 14 3.2c0-1.8-.3-3-.8-3.8L20.5 1z" fill="#fff"/></svg>'
-      },
-      paypal: {
-        name: 'PayPal', handle: 'paypal.me/bayobowls',
-        link: 'https://paypal.me/bayobowls', color: '#003087', btnText: 'Open PayPal &rarr;',
-        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 21l1.5-9.5h4.5c3.5 0 5.5-1.5 6-4.5.4-2.2-.5-4-2.5-4.5C15.5 2 14 2 12 2H6L3 21h4zm2-12h3.5c1.5 0 2.5.8 2.2 2.3C14.5 12.5 13.5 13 12 13H9l.7-4.5z" fill="#009CDE"/></svg>'
-      },
-      zelle: {
-        name: 'Zelle', handle: '(925) 307-4390',
-        link: null, color: '#6D1ED4', btnText: 'Send via Zelle',
-        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6h16L8 18h12" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-      }
-    };
-
-    function selectPayment(method) {
-      selectedPayment = method;
-      document.getElementById('selected-payment-input').value = method;
-      ['cashapp','venmo','paypal','zelle'].forEach(function(id) {
-        document.getElementById('pay-' + id).style.border = '2px solid #e5e5e5';
-      });
-      document.getElementById('pay-' + method).style.border = '2px solid #29925a';
-      document.getElementById('payment-select-error').style.display = 'none';
-    }
-
-    function renderPaymentCard() {
-      var m = paymentMethods[selectedPayment];
-      if (!m) return;
-      var inner = m.link
-        ? '<a href="' + m.link + '" target="_blank" style="display:block;text-decoration:none;">'
-        : '<div>';
-      var end = m.link ? '</a>' : '</div>';
-      document.getElementById('payment-result-card').innerHTML =
-        inner +
-        '<div style="border:2px solid ' + m.color + ';padding:24px 20px;text-align:center;background:#fff;">' +
-          '<div style="width:52px;height:52px;background:' + m.color + ';border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">' + m.icon + '</div>' +
-          '<div style="font-size:12px;font-weight:700;color:#212121;margin-bottom:4px;">' + m.name + '</div>' +
-          '<div style="font-size:15px;font-weight:700;color:' + m.color + ';margin-bottom:16px;">' + m.handle + '</div>' +
-          '<div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#fff;background:' + m.color + ';padding:10px 20px;display:inline-block;font-weight:700;">' + m.btnText + '</div>' +
-        '</div>' +
-        end;
-    }
+    // Stripe
+    var stripeClient = Stripe('pk_test_51TWMrnA8ttShhvalqUUXu1uNXKuL014sF7p0s2sFT1iibiriSRm2Ygp0KAEoiWS3JO1OEqLlmZd6pn2G51MJvAlh00q9MaRlpi');
+    var stripeElements = null;
+    var stripePaymentElement = null;
 
     function closeCheckout() {
       document.getElementById('checkout-modal').classList.remove('active');
@@ -889,12 +851,82 @@
       });
       if (!valid) return;
 
-      if (!selectedPayment) {
-        document.getElementById('payment-select-error').style.display = 'block';
-        document.getElementById('pay-cashapp').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var subtotal = cart.reduce(function(s, i) { return s + i.price * i.qty; }, 0);
+      var itemLines = cart.map(function(i) { return i.name + ' x' + i.qty; }).join(', ');
+
+      var btn = document.querySelector('#checkout-form button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Loading...';
+
+      fetch('/.netlify/functions/create-payment-intent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: subtotal, orderSummary: itemLines })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (data.error) throw new Error(data.error);
+
+        stripeElements = stripeClient.elements({
+          clientSecret: data.clientSecret,
+          appearance: {
+            theme: 'stripe',
+            variables: {
+              colorPrimary: '#29925a',
+              colorBackground: '#ffffff',
+              colorText: '#212121',
+              colorDanger: '#e53e3e',
+              fontFamily: 'Open Sans, sans-serif',
+              borderRadius: '0px'
+            }
+          }
+        });
+
+        stripePaymentElement = stripeElements.create('payment');
+        stripePaymentElement.mount('#stripe-payment-element');
+
+        document.getElementById('stripe-pay-btn').textContent = 'Pay $' + subtotal.toFixed(2);
+        document.getElementById('checkout-form-view').style.display = 'none';
+        document.getElementById('stripe-payment-view').style.display = 'block';
+      })
+      .catch(function() {
+        alert('Could not initialize payment. Please try again.');
+        btn.disabled = false;
+        btn.textContent = 'Continue to Payment';
+      });
+    }
+
+    function backToForm() {
+      document.getElementById('stripe-payment-view').style.display = 'none';
+      document.getElementById('checkout-form-view').style.display = 'block';
+      var btn = document.querySelector('#checkout-form button[type="submit"]');
+      btn.disabled = false;
+      btn.textContent = 'Continue to Payment';
+      if (stripePaymentElement) { stripePaymentElement.unmount(); stripePaymentElement = null; }
+    }
+
+    async function handleStripePayment() {
+      var btn = document.getElementById('stripe-pay-btn');
+      var errEl = document.getElementById('stripe-error');
+      btn.disabled = true;
+      btn.textContent = 'Processing...';
+      errEl.style.display = 'none';
+
+      var result = await stripeClient.confirmPayment({
+        elements: stripeElements,
+        redirect: 'if_required'
+      });
+
+      if (result.error) {
+        errEl.textContent = result.error.message;
+        errEl.style.display = 'block';
+        btn.disabled = false;
+        var subtotal = cart.reduce(function(s, i) { return s + i.price * i.qty; }, 0);
+        btn.textContent = 'Pay $' + subtotal.toFixed(2);
         return;
       }
 
+      // Payment succeeded — send order notification email
       var itemLines = cart.map(function(i) {
         var line = i.name + ' x' + i.qty + ' @ $' + i.price.toFixed(2) + ' = $' + (i.price * i.qty).toFixed(2);
         if (i.planMeals) line += ' [Meals: ' + i.planMeals.join(', ') + ']';
@@ -903,29 +935,19 @@
       var subtotal = cart.reduce(function(s, i) { return s + i.price * i.qty; }, 0);
       document.getElementById('field-order-items').value = itemLines;
       document.getElementById('field-order-total').value = '$' + subtotal.toFixed(2);
+      var emailEl = document.querySelector('[name="email"]');
+      if (emailEl) document.getElementById('field-replyto').value = emailEl.value;
 
-      var form = document.getElementById('checkout-form');
-      var data = new FormData(form);
-
-      fetch('https://formsubmit.co/ajax/bayobowls@gmail.com', {
+      fetch('https://formsubmit.co/ajax/mamie23bayo@gmail.com', {
         method: 'POST',
-        body: data,
+        body: new FormData(document.getElementById('checkout-form')),
         headers: { 'Accept': 'application/json' }
-      })
-      .then(function(response) {
-        if (response.ok) {
-          document.getElementById('checkout-form-view').style.display = 'none';
-          document.getElementById('checkout-success').style.display = 'flex';
-          renderPaymentCard();
-          cart = [];
-          updateCartUI();
-        } else {
-          alert('Something went wrong. Please try again or contact us directly.');
-        }
-      })
-      .catch(function() {
-        alert('Network error. Please check your connection and try again.');
-      });
+      }).catch(function() {});
+
+      document.getElementById('stripe-payment-view').style.display = 'none';
+      document.getElementById('checkout-success').style.display = 'flex';
+      cart = [];
+      updateCartUI();
     }
 
     document.getElementById('checkout-modal').addEventListener('click', function(e) {

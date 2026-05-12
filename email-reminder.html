@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Reminder — Bayo Bowls</title>
+  <style>
+    body { margin: 0; padding: 0; background: #f5f5f3; font-family: 'Arial', sans-serif; -webkit-font-smoothing: antialiased; }
+    .wrapper { max-width: 560px; margin: 40px auto; background: #ffffff; }
+    .header { background: #212121; padding: 32px 40px; text-align: center; }
+    .header-logo { font-size: 22px; letter-spacing: 6px; text-transform: uppercase; color: #ffffff; font-weight: 300; }
+    .header-tagline { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #bee8b1; margin-top: 6px; }
+    .accent-bar { height: 3px; background: #f0c040; }
+    .body { padding: 40px; }
+    .greeting { font-size: 26px; color: #212121; font-weight: 300; margin-bottom: 6px; line-height: 1.3; }
+    .sub { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #f0c040; font-weight: 700; margin-bottom: 24px; }
+    p { font-size: 14px; color: #555555; line-height: 1.8; margin: 0 0 18px; }
+    .payment-box { background: #fff8e8; border-left: 3px solid #f0c040; padding: 20px 24px; margin: 28px 0; }
+    .payment-box p { margin: 0; font-size: 13px; color: #333; }
+    .payment-box strong { color: #212121; }
+    .payment-methods { margin: 24px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .method { border: 1px solid #e5e5e5; padding: 14px 16px; text-align: center; }
+    .method-name { font-size: 11px; font-weight: 700; color: #212121; letter-spacing: 1px; }
+    .method-handle { font-size: 12px; color: #29925a; margin-top: 4px; font-weight: 600; }
+    .divider { height: 1px; background: #eeeeee; margin: 32px 0; }
+    .footer { background: #bee8b1; padding: 28px 40px; text-align: center; }
+    .footer-logo { font-size: 14px; letter-spacing: 4px; text-transform: uppercase; color: #212121; margin-bottom: 8px; }
+    .footer-text { font-size: 10px; color: #555555; line-height: 1.6; }
+    .footer-text a { color: #29925a; text-decoration: none; }
+    .note { font-size: 11px; color: #8b8b8b; line-height: 1.7; margin-top: 10px; }
+
+    /* --- EDIT ZONES --- */
+    /* Replace [CUSTOMER_NAME] with the customer's first name  */
+    /* Replace [ORDER_TOTAL] with the dollar amount e.g. "$36" */
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="header-logo">Bayo Bowls</div>
+      <div class="header-tagline">Fresh · Vibrant · Delivered</div>
+    </div>
+    <div class="accent-bar"></div>
+
+    <!-- Body -->
+    <div class="body">
+
+      <div class="sub">Friendly Reminder</div>
+      <div class="greeting">Hi [CUSTOMER_NAME], just checking in!</div>
+
+      <p style="margin-top:18px;">
+        We noticed your order is still pending payment. We'd love to get your meals locked in — just send your payment when you get a chance and we'll take it from there!
+      </p>
+
+      <!-- Order Total Box -->
+      <div class="payment-box">
+        <p><strong>Order Total:</strong> [ORDER_TOTAL]</p>
+        <p style="margin-top:10px;">Please send the exact amount above to any of the payment methods below:</p>
+      </div>
+
+      <!-- Payment Methods -->
+      <div class="payment-methods">
+        <div class="method">
+          <div class="method-name">Cash App</div>
+          <div class="method-handle">$bayobowlsCA</div>
+        </div>
+        <div class="method">
+          <div class="method-name">Venmo</div>
+          <div class="method-handle">@bayobowls</div>
+        </div>
+        <div class="method">
+          <div class="method-name">PayPal</div>
+          <div class="method-handle">paypal.me/bayobowls</div>
+        </div>
+        <div class="method">
+          <div class="method-name">Zelle</div>
+          <div class="method-handle">(925) 307-4390</div>
+        </div>
+      </div>
+
+      <p>
+        Once payment is received, we'll send over your order confirmation. If you have any questions or ran into any issues, please don't hesitate to reply to this email or give us a call.
+      </p>
+
+      <div class="divider"></div>
+
+      <p class="note">
+        Thank you so much for your support — we truly appreciate every order!
+        <br /><br />
+        Warmly,<br />
+        <strong style="color:#212121;">Sarjo</strong><br />
+        Bayo Bowls · <a href="tel:9253074390" style="color:#29925a;">(925) 307-4390</a>
+      </p>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-logo">Bayo Bowls</div>
+      <div class="footer-text">
+        Dublin · Pleasanton · San Ramon · Livermore, CA<br />
+        <a href="tel:9253074390">(925) 307-4390</a> &nbsp;·&nbsp; <a href="mailto:bayobowls@gmail.com">bayobowls@gmail.com</a>
+      </div>
+      <div class="footer-text" style="margin-top:12px; font-size:9px; color:#8b8b8b;">
+        © 2026 Bayo Bowls. All rights reserved.
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

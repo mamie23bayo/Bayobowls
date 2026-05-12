@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bayo Bowls — Fresh. Vibrant. Delivered.</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon.svg" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
   <style>
@@ -187,16 +189,16 @@
           <div class="label mb-3">Starter</div>
           <h3 class="display text-[26px] md:text-[30px] text-[#212121] mb-1" style="text-transform:none;">3 Meals / Week</h3>
           <div class="flex items-baseline gap-1 my-5">
-            <span class="display text-[48px] md:text-[52px] text-[#212121]">$40</span>
+            <span class="display text-[48px] md:text-[52px] text-[#212121]">$60</span>
             <span class="text-[13px] text-[#8b8b8b]">/ week</span>
           </div>
           <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-6">Three handcrafted meals weekly. Perfect for individuals or light weeks.</p>
           <ul class="space-y-3 mb-8">
             <li class="flex items-start gap-3"><span class="text-[#29925a]">→</span><span class="text-[12px] text-[#555]">3 fresh meals per week</span></li>
             <li class="flex items-start gap-3"><span class="text-[#29925a]">→</span><span class="text-[12px] text-[#555]">Weekly rotating menu</span></li>
-            <li class="flex items-start gap-3"><span class="text-[#29925a]">→</span><span class="text-[12px] text-[#555]">Free delivery (orders $40+)</span></li>
+            <li class="flex items-start gap-3"><span class="text-[#29925a]">→</span><span class="text-[12px] text-[#555]">Free delivery (orders $60+)</span></li>
           </ul>
-          <a href="menu.html?plan=starter" class="btn btn-outline w-full block">Choose 3-Meal Plan — $40</a>
+          <a href="menu.html?plan=starter" class="btn btn-outline w-full block">Choose 3-Meal Plan — $60</a>
         </div>
 
         <!-- Plan 2 -->
@@ -205,17 +207,17 @@
           <div class="label mb-3" style="color:#29925a;">Best Value</div>
           <h3 class="display text-[26px] md:text-[30px] text-[#212121] mb-1" style="text-transform:none;">5 Meals / Week</h3>
           <div class="flex items-baseline gap-1 my-5">
-            <span class="display text-[48px] md:text-[52px] text-[#212121]">$60</span>
+            <span class="display text-[48px] md:text-[52px] text-[#212121]">$90</span>
             <span class="text-[13px] text-[#8b8b8b]">/ week</span>
           </div>
           <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-6">Five handcrafted meals weekly. Ideal for busy weeks when cooking isn't an option.</p>
           <ul class="space-y-3 mb-8">
             <li class="flex items-start gap-3"><span class="text-[#29925a]">→</span><span class="text-[12px] text-[#555]">5 fresh meals per week</span></li>
             <li class="flex items-start gap-3"><span class="text-[#29925a]">→</span><span class="text-[12px] text-[#555]">Weekly rotating menu</span></li>
-            <li class="flex items-start gap-3"><span class="text-[#29925a]">→</span><span class="text-[12px] text-[#555]">Free delivery (orders $40+)</span></li>
+            <li class="flex items-start gap-3"><span class="text-[#29925a]">→</span><span class="text-[12px] text-[#555]">Free delivery (orders $60+)</span></li>
             <li class="flex items-start gap-3"><span class="text-[#29925a]">→</span><span class="text-[12px] text-[#555]">Priority scheduling</span></li>
           </ul>
-          <a href="menu.html?plan=best" class="btn btn-green w-full block">Choose 5-Meal Plan — $60</a>
+          <a href="menu.html?plan=best" class="btn btn-green w-full block">Choose 5-Meal Plan — $90</a>
         </div>
       </div>
     </div>
@@ -270,7 +272,7 @@
         <div class="divider mb-5"></div>
         <h2 class="display text-[32px] md:text-[42px] text-[#212121]">Over 1,000 Happy Customers</h2>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
         <div class="p-6 md:p-8 bg-white" style="border:1px solid #e5e5e5;">
           <div class="stars mb-4">★★★★★</div>
           <p class="text-[13px] text-[#555] leading-relaxed mb-5 italic">"Great flavor! I had never tried a dish like this. Will be ordering again! Good balance of protein and delicious grain."</p>
@@ -305,8 +307,100 @@
           </div>
         </div>
       </div>
+
+      <!-- Leave a Review -->
+      <div style="background:#fff; border:1px solid #e5e5e5; max-width:640px; margin:0 auto; padding:36px 40px;">
+        <div id="review-form-view">
+          <div class="label mb-2" style="color:#29925a;">Share Your Experience</div>
+          <h3 class="display text-[26px] text-[#212121] mb-1" style="text-transform:none;">Leave a Review</h3>
+          <p class="text-[12px] text-[#8b8b8b] mb-6 leading-relaxed">Ordered from Bayo Bowls? We'd love to hear what you thought.</p>
+
+          <form id="review-form" onsubmit="submitReview(event)" novalidate>
+            <input type="hidden" name="_subject" value="New Customer Review — Bayo Bowls" />
+
+            <div class="space-y-4">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="form-label">Your Name</label>
+                  <input type="text" name="reviewer_name" class="form-input" required />
+                </div>
+                <div>
+                  <label class="form-label">Dish You Ordered <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:10px;color:#c0c0c0;">(optional)</span></label>
+                  <input type="text" name="dish_ordered" class="form-input" />
+                </div>
+              </div>
+
+              <div>
+                <label class="form-label">Rating</label>
+                <div id="star-selector" style="display:flex; gap:6px; margin-top:4px;">
+                  <span class="star-btn" data-val="1" onclick="setRating(1)" style="font-size:24px; cursor:pointer; color:#e5e5e5; transition:color 0.15s;">★</span>
+                  <span class="star-btn" data-val="2" onclick="setRating(2)" style="font-size:24px; cursor:pointer; color:#e5e5e5; transition:color 0.15s;">★</span>
+                  <span class="star-btn" data-val="3" onclick="setRating(3)" style="font-size:24px; cursor:pointer; color:#e5e5e5; transition:color 0.15s;">★</span>
+                  <span class="star-btn" data-val="4" onclick="setRating(4)" style="font-size:24px; cursor:pointer; color:#e5e5e5; transition:color 0.15s;">★</span>
+                  <span class="star-btn" data-val="5" onclick="setRating(5)" style="font-size:24px; cursor:pointer; color:#e5e5e5; transition:color 0.15s;">★</span>
+                </div>
+                <input type="hidden" name="rating" id="rating-input" />
+                <div id="rating-error" style="display:none; font-size:11px; color:#e53e3e; margin-top:4px;">Please select a star rating.</div>
+              </div>
+
+              <div>
+                <label class="form-label">Your Review</label>
+                <textarea name="review_text" class="form-input" rows="4" required style="resize:vertical;"></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-dark mt-6 w-full block" style="padding:13px; font-size:10px; letter-spacing:2px;">Submit Review</button>
+          </form>
+        </div>
+
+        <div id="review-success" style="display:none; text-align:center; padding:16px 0;">
+          <div style="width:52px;height:52px;background:#bee8b1;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:22px;color:#29925a;">✓</div>
+          <h3 class="display text-[24px] text-[#212121] mb-2">Thank You!</h3>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed">Your review has been submitted. We appreciate you taking the time to share your experience.</p>
+        </div>
+      </div>
+
     </div>
   </section>
+
+  <script>
+    var selectedRating = 0;
+    function setRating(val) {
+      selectedRating = val;
+      document.getElementById('rating-input').value = val;
+      document.querySelectorAll('.star-btn').forEach(function(s) {
+        s.style.color = parseInt(s.dataset.val) <= val ? '#f0c040' : '#e5e5e5';
+      });
+      document.getElementById('rating-error').style.display = 'none';
+    }
+    function submitReview(e) {
+      e.preventDefault();
+      var form = e.target;
+      var valid = true;
+      form.querySelectorAll('[required]').forEach(function(el) {
+        if (!el.value.trim()) { el.classList.add('error'); valid = false; }
+        else el.classList.remove('error');
+      });
+      if (!selectedRating) {
+        document.getElementById('rating-error').style.display = 'block';
+        valid = false;
+      }
+      if (!valid) return;
+      var data = new FormData(form);
+      fetch('https://formsubmit.co/ajax/mamie23bayo@gmail.com', {
+        method: 'POST', body: data, headers: { 'Accept': 'application/json' }
+      }).then(function(r) {
+        if (r.ok) {
+          document.getElementById('review-form-view').style.display = 'none';
+          document.getElementById('review-success').style.display = 'block';
+        } else {
+          alert('Something went wrong. Please try again.');
+        }
+      }).catch(function() {
+        alert('Network error. Please check your connection.');
+      });
+    }
+  </script>
 
   <!-- CTA Banner -->
   <section class="relative overflow-hidden" style="background:#212121;">
@@ -360,6 +454,7 @@
           <ul class="space-y-2">
             <li><a href="how-it-works.html" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">How It Works</a></li>
             <li><a href="delivery.html" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Delivery Info</a></li>
+            <li><a href="https://shef.com/order/shef/aji-b" target="_blank" rel="noopener" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Also on Shef.com</a></li>
           </ul>
         </div>
       </div>

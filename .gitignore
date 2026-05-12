@@ -1,6 +1,5 @@
 # Dev/build tools
 node_modules/
-package.json
 package-lock.json
 
 # Scripts
