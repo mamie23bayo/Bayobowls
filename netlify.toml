@@ -4,3 +4,16 @@
 
 [functions]
   node_bundler = "esbuild"
+  # prices are read from the menu page
+  included_files = ["menu.html"]
+
+[functions."send-missed-emails"]
+  schedule = "*/15 * * * *"
+
+# The orders page is private: keep it out of search engines and other sites
+[[headers]]
+  for = "/orders*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Cache-Control = "no-store"

@@ -600,6 +600,7 @@
             <input type="hidden" name="order_items" id="field-order-items" />
             <input type="hidden" name="delivery_fee" id="field-delivery-fee" />
             <input type="hidden" name="order_total" id="field-order-total" />
+            <input type="hidden" name="pickup_date" id="field-pickup-date" />
             <input type="hidden" name="_replyto" id="field-replyto" />
             <input type="hidden" name="_subject" value="New Order — Bayo Bowls" />
 
@@ -613,12 +614,17 @@
                 </div>
                 <div>
                   <label class="form-label">Email Address</label>
-                  <input type="email" name="email" class="form-input" required />
+                  <input type="email" name="email" class="form-input" required autocomplete="email" />
+                  <p class="text-[12px] text-[#6b6b6b]" style="margin-top:6px;">We'll email your order confirmation here.</p>
                 </div>
                 <div>
                   <label class="form-label">Phone Number</label>
-                  <input type="tel" name="phone" class="form-input" required />
+                  <input type="tel" name="phone" class="form-input" required autocomplete="tel" />
                 </div>
+                <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14px;line-height:1.45;color:#212121;">
+                  <input type="checkbox" name="promos" value="yes" style="width:20px;height:20px;flex:none;accent-color:#17390f;" />
+                  <span>Email me about new menus and specials</span>
+                </label>
               </div>
             </div>
 
@@ -708,6 +714,7 @@
           <div style="width:64px;height:64px;background:#dfe8cf;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;color:#17390f;">✓</div>
           <h3 class="display text-[30px] text-[#212121] mb-2">Order Confirmed!</h3>
           <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-6 max-w-xs">Your payment went through and your order is confirmed. <span id="success-note">We'll be in touch about your delivery.</span></p>
+          <p id="email-note" class="text-[14px] text-[#212121] leading-relaxed mb-6 max-w-xs" aria-live="polite"></p>
           <button onclick="closeCheckout()" class="btn btn-dark" style="padding:12px 28px; font-size:10px;">Back to Menu</button>
         </div>
       </div>
@@ -1089,7 +1096,7 @@
     }
 
     // Stripe
-    var stripeClient = Stripe('pk_live_51TWMrdAsfunmzdb5DJshWZ0ClGlN46vxCWpFq0Prigx4YDQMHStRM1Ycmc5ADxYRAG2JtjCerPvsw9MJqoMt02ut00TmgEx6Rb');
+    var stripeClient = window.Stripe ? Stripe('pk_live_51TWMrdAsfunmzdb5DJshWZ0ClGlN46vxCWpFq0Prigx4YDQMHStRM1Ycmc5ADxYRAG2JtjCerPvsw9MJqoMt02ut00TmgEx6Rb') : null;
     var stripeElements = null;
     var stripePaymentElement = null;
 
@@ -1109,6 +1116,14 @@
 
     // Days customers can choose
     var ORDER_DAYS = { Delivery: ['Monday', 'Tuesday'], Pickup: ['Saturday, 2 to 4 PM', 'Sunday, 2 to 4 PM', 'Sunday, 5 to 6 PM'] };
+    // The date of the next pickup for a time slot, e.g. "Saturday, January 9". Orders close Wednesday at midnight.
+    function pickupDay(slot) {
+      var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
+      var sunday = slot.indexOf('Sunday') === 0 ? 1 : 0;
+      var next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (3 - now.getDay() + 7) % 7 + 3 + sunday);
+      var first = new Date(2027, 0, 9 + sunday);
+      return (next < first ? first : next).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    }
     var daysShownFor = 'Delivery';
     function updateDayOptions(type) {
       if (daysShownFor === type) return;
@@ -1116,7 +1131,7 @@
       var select = document.querySelector('[name="order_day"]');
       var days = ORDER_DAYS[type];
       select.innerHTML = (days.length > 1 ? '<option value="" disabled selected>' + (type === 'Pickup' ? 'Select a time' : 'Select a day') + '</option>' : '')
-        + days.map(function(d) { return '<option value="' + d + '">' + d + '</option>'; }).join('');
+        + days.map(function(d) { return '<option value="' + d + '">' + (type === 'Pickup' ? pickupDay(d) + d.slice(d.indexOf(',')) : d) + '</option>'; }).join('');
       select.classList.remove('error');
     }
 
@@ -1165,7 +1180,7 @@
       var inputs = document.querySelectorAll('#checkout-form [required]:not(:disabled)');
       var valid = true;
       inputs.forEach(function(input) {
-        if (!input.value.trim()) { input.classList.add('error'); valid = false; }
+        if (!input.value.trim() || !input.checkValidity()) { input.classList.add('error'); valid = false; }
         else { input.classList.remove('error'); }
       });
       if (!valid) return;
@@ -1173,7 +1188,6 @@
 
       var total = getTotal();
       var day = document.querySelector('[name="order_day"]').value;
-      var itemLines = (isPickup() ? 'PICKUP ' : 'DELIVERY ') + day + ': ' + cart.map(function(i) { return i.name + ' x' + i.qty; }).join(', ');
 
       var btn = document.querySelector('#checkout-form button[type="submit"]');
       btn.disabled = true;
@@ -1182,11 +1196,21 @@
       fetch('/.netlify/functions/create-payment-intent', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ amount: total, orderSummary: itemLines })
+        body: JSON.stringify({
+          amount: total,
+          cart: cart.map(function(i) { return { id: i.id, qty: i.qty, dishIds: i.dishIds }; }),
+          name: document.querySelector('[name="full_name"]').value,
+          email: document.querySelector('[name="email"]').value,
+          phone: document.querySelector('[name="phone"]').value,
+          promos: document.querySelector('[name="promos"]').checked,
+          pickupSlot: day
+        })
       })
       .then(function(r) { return r.json(); })
       .then(function(data) {
         if (data.error) throw new Error(data.error);
+        if (!stripeClient) throw new Error('Please refresh the page. The payment form did not load.');
+        document.getElementById('field-pickup-date').value = data.pickup || '';
 
         stripeElements = stripeClient.elements({
           clientSecret: data.clientSecret,
@@ -1210,8 +1234,8 @@
         document.getElementById('checkout-form-view').style.display = 'none';
         document.getElementById('stripe-payment-view').style.display = 'block';
       })
-      .catch(function() {
-        alert('Could not initialize payment. Please try again.');
+      .catch(function(err) {
+        alert(/^(Our menu|Please)/.test(err.message) ? err.message : 'Could not start the payment. Please try again.');
         btn.disabled = false;
         btn.textContent = 'Continue to Payment';
       });
@@ -1265,11 +1289,24 @@
       }).catch(function() {});
 
       if (isPickup()) {
-        document.getElementById('success-note').textContent = 'Pick up your order ' + document.querySelector('[name="order_day"]').value
+        var slot = document.querySelector('[name="order_day"]').value;
+        var date = document.getElementById('field-pickup-date').value;
+        document.getElementById('success-note').textContent = 'Pick up your order ' + (date ? date + slot.slice(slot.indexOf(',')) : slot)
           + ', at Amuse Kitchen, 61 Rickenbacker Circle, Livermore, CA 94551.';
       }
       document.getElementById('stripe-payment-view').style.display = 'none';
       document.getElementById('checkout-success').style.display = 'flex';
+
+      // Send the customer their thank-you email
+      var sentNote = document.getElementById('email-note');
+      sentNote.textContent = '';
+      fetch('/.netlify/functions/confirm-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: result.paymentIntent && result.paymentIntent.id })
+      }).then(function(r) { return r.json(); }).then(function(d) {
+        if (d.emailed) sentNote.textContent = 'We sent your confirmation to ' + emailEl.value + '. If you don\'t see it, check your spam folder.';
+      }).catch(function() {});
       cart = [];
       updateCartUI();
     }

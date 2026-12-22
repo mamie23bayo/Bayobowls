@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Orders · Bayo Bowls</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root { --green:#17390f; --orange:#d9651a; --orange-dark:#b9520f; --cream:#fef6ed; --light:#dfe8cf; --line:#eadfce; --ink:#1c1c1c; --soft:#5c5c5c; }
+  * { box-sizing:border-box; margin:0; }
+  [hidden] { display:none !important; }
+  body { background:var(--cream); color:var(--ink); font:16px/1.45 'Fira Sans',Arial,sans-serif; -webkit-text-size-adjust:100%; }
+  button,input,select { font:inherit; color:inherit; }
+  button { cursor:pointer; }
+  :focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 16px; }
+  header { background:#fdf5eb; border-bottom:1px solid var(--line); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; height:68px; }
+  header img { height:34px; display:block; }
+  .link { background:none; border:0; padding:10px 0; color:var(--green); font-weight:500; text-decoration:underline; text-underline-offset:3px; }
+  h1 { font:600 32px/1.2 'Source Serif 4',Georgia,serif; color:var(--green); }
+  h2 { font:600 23px/1.25 'Source Serif 4',Georgia,serif; color:var(--green); }
+  .tabs { display:flex; gap:26px; border-bottom:1px solid var(--line); margin:22px 0 24px; }
+  .tabs button { background:none; border:0; border-bottom:4px solid transparent; padding:10px 0; font-size:19px; font-weight:600; color:var(--soft); }
+  .tabs [aria-selected=true] { color:var(--green); border-color:var(--orange); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:10px 20px; border-radius:12px; border:1.5px solid var(--green); background:transparent; color:var(--green); font-weight:600; text-decoration:none; white-space:nowrap; }
+  .btn:hover { background:var(--light); }
+  .btn.main { background:var(--orange); border-color:var(--orange); color:#fff; }
+  .btn.main:hover { background:var(--orange-dark); border-color:var(--orange-dark); }
+  .btn:disabled { opacity:.55; cursor:default; }
+  input[type=search],input[type=password],select { min-height:46px; padding:10px 14px; border:1.5px solid #b9ae9d; border-radius:12px; background:#fff; width:100%; }
+  .bar { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
+  .bar > * { flex:1 1 220px; }
+  .count { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px; margin-bottom:14px; }
+  .count p { font-size:18px; }
+  .pair { display:flex; flex-wrap:wrap; gap:10px; }
+  .slot { margin:30px 0 4px; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; }
+  .slot span { color:var(--soft); }
+  .order { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto; gap:10px 28px; padding:20px 0; border-bottom:1px solid var(--line); }
+  .order .name { font-size:20px; font-weight:600; overflow-wrap:anywhere; }
+  .order .meta { color:var(--soft); font-size:15px; }
+  .contact { display:flex; flex-wrap:wrap; gap:2px 18px; margin-top:4px; }
+  .contact a { color:var(--green); font-weight:500; padding:8px 0; text-underline-offset:3px; overflow-wrap:anywhere; }
+  .items { list-style:none; padding:0; }
+  .items li { padding-bottom:6px; } .items b { font-weight:600; } .items div { color:var(--soft); font-size:15px; padding-left:22px; }
+  .act { display:flex; flex-direction:column; align-items:stretch; gap:4px; width:176px; }
+  .got { font-weight:600; color:var(--green); background:var(--light); border-radius:12px; padding:11px 12px; text-align:center; }
+  .act .link { font-size:15px; padding:8px 0; }
+  .warn { color:#a03a0a; font-weight:500; font-size:15px; }
+  .note { background:var(--light); color:var(--green); padding:14px 18px; border-radius:12px; margin:18px 0 0; }
+  .note.alert { background:#fbe3d2; color:#7a2c05; }
+  .empty { padding:40px 0; color:var(--soft); font-size:18px; }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-weight:600; color:var(--soft); font-size:15px; padding:8px 14px 8px 0; border-bottom:1.5px solid var(--line); white-space:nowrap; }
+  td { padding:14px 14px 14px 0; border-bottom:1px solid var(--line); vertical-align:top; overflow-wrap:anywhere; }
+  td a { color:var(--green); text-underline-offset:3px; }
+  .num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  #signin { max-width:380px; margin:12vh auto 0; padding:0 16px; }
+  #signin form { display:grid; gap:14px; margin-top:20px; }
+  main { padding-bottom:80px; }
+  #toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--green); color:#fff; padding:14px 22px; border-radius:12px; font-weight:500; max-width:calc(100vw - 32px); text-align:center; }
+  @media (max-width:760px) {
+    .order { grid-template-columns:minmax(0,1fr); gap:10px; }
+    .act { width:100%; } .act .btn, .got { min-height:52px; }
+    .count .btn, .pair { width:100%; }
+    table,tbody,tr,td { display:block; } thead { display:none; }
+    tr { padding:16px 0; border-bottom:1px solid var(--line); } td { padding:3px 0; border:0; } td.num { text-align:left; }
+    td[data-l]::before { content:attr(data-l) ': '; color:var(--soft); }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="bayo-bowls-logo.png" alt="Bayo Bowls"><button class="link" id="signout" hidden>Sign out</button></div></header>
+
+<div id="signin" hidden>
+  <h1>Your orders</h1>
+  <form>
+    <label for="pw">Dashboard password</label>
+    <input type="password" id="pw" autocomplete="current-password" required>
+    <button class="btn main">Sign in</button>
+    <p class="warn" id="signin-msg" role="alert"></p>
+  </form>
+</div>
+
+<main class="wrap" id="app" hidden>
+  <div id="notices"></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-orders" aria-controls="orders">Orders</button>
+    <button role="tab" id="t-customers" aria-controls="customers">Customers</button>
+  </div>
+
+  <section id="orders" role="tabpanel" aria-labelledby="t-orders">
+    <div class="bar">
+      <select id="weekend" aria-label="Pickup weekend"></select>
+      <select id="status" aria-label="Which orders to show">
+        <option value="all">All orders</option>
+        <option value="waiting">Not picked up yet</option>
+        <option value="done">Picked up</option>
+      </select>
+      <input type="search" id="find" placeholder="Search name, phone or order" aria-label="Search orders">
+    </div>
+    <div class="count"><p id="summary" aria-live="polite"></p><a class="btn" id="remind">Email everyone not picked up</a></div>
+    <div id="list"></div>
+  </section>
+
+  <section id="customers" role="tabpanel" aria-labelledby="t-customers">
+    <div class="bar">
+      <select id="who" aria-label="Which customers to show">
+        <option value="promos">Said yes to promo emails</option>
+        <option value="all">All customers</option>
+      </select>
+      <input type="search" id="findc" placeholder="Search name, email or phone" aria-label="Search customers">
+    </div>
+    <div class="count"><p id="csummary" aria-live="polite"></p>
+      <span class="pair"><button class="btn main" id="copy">Copy emails</button><button class="btn" id="csv">Download list</button></span></div>
+    <div id="clist"></div>
+  </section>
+</main>
+<div id="toast" role="status" hidden></div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  // Names and emails are typed by customers, so everything is escaped before it goes on the page
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const money = c => '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  const day = (iso, o) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', Object.assign({ timeZone: 'UTC' }, o));
+  const shortStamp = d => new Date(d).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const saturday = iso => { const d = new Date(iso + 'T12:00:00Z'); if (d.getUTCDay() === 0) d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
+  const todayCA = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+  const live = o => o.refunded < o.total;          // fully refunded orders don't count
+  const digits = p => p.replace(/[^\d+]/g, '');
+  let orders = [];
+
+  async function api(body) {
+    const r = await fetch('/.netlify/functions/dashboard', body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+    const d = await r.json().catch(() => ({ error: 'failed' }));
+    if (!r.ok) throw new Error(d.error || 'failed');
+    return d;
+  }
+  function toast(t) { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').hidden = true, 4000); }
+
+  async function load() {
+    try {
+      const d = await api();
+      orders = d.orders;
+      $('signin').hidden = true; $('app').hidden = false; $('signout').hidden = false;
+      $('notices').innerHTML =
+        (d.testMode ? '<p class="note alert">Stripe is in test mode, so these are not real payments.</p>' : '') +
+        (d.emailReady ? '' : '<p class="note alert">Thank-you emails are off. Add your Gmail app password in Netlify to turn them on.</p>') +
+        (d.complete ? '' : '<p class="note alert">You have a lot of orders. Only the most recent ones are shown here. The rest are in Stripe.</p>');
+      fillWeekends(); draw();
+    } catch (e) {
+      if (!$('app').hidden && e.message !== 'signin') { toast('Could not refresh. Check your connection.'); return; }
+      $('app').hidden = true; $('signout').hidden = true; $('signin').hidden = false;
+      $('signin-msg').textContent = e.message === 'setup' ? 'The dashboard password is not set up in Netlify yet.' : e.message === 'signin' ? '' : 'Could not load your orders. Please try again.';
+    }
+  }
+
+  function fillWeekends() {
+    const keep = $('weekend').value, set = [...new Set(orders.map(o => saturday(o.pickupDate)))].sort().reverse();
+    const sunday = s => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
+    $('weekend').innerHTML = set.map(s => `<option value="${s}">Pickup ${day(s, { month: 'short', day: 'numeric' })} and ${day(sunday(s), { month: 'short', day: 'numeric' })}</option>`).join('') + '<option value="">All weekends</option>';
+    const next = set.filter(s => sunday(s) >= todayCA()).pop();
+    $('weekend').value = keep && set.includes(keep) ? keep : next || set[0] || '';
+  }
+
+  const inWeekend = () => orders.filter(o => !$('weekend').value || saturday(o.pickupDate) === $('weekend').value);
+
+  function draw() {
+    const group = inWeekend(), ok = group.filter(live), waiting = ok.filter(o => !o.pickedUpAt);
+    $('summary').innerHTML = `<b>${plural(ok.length, 'order')}</b>, ${money(ok.reduce((s, o) => s + o.total - o.refunded, 0))}. <b>${waiting.length}</b> not picked up yet.`;
+    const emails = [...new Set(waiting.map(o => o.email))];
+    $('remind').hidden = !emails.length;
+    $('remind').href = 'mailto:?bcc=' + emails.map(encodeURIComponent).join(',') + '&subject=' + encodeURIComponent('Your Bayo Bowls pickup');
+
+    const q = $('find').value.trim().toLowerCase(), qd = q.replace(/\D/g, '');
+    const st = $('status').value;
+    const show = group.filter(o => (st === 'all' || (live(o) && (st === 'done') === !!o.pickedUpAt)) &&
+      (!q || (o.name + ' ' + o.email + ' ' + o.number).toLowerCase().includes(q) || (qd.length > 2 && o.phone.replace(/\D/g, '').includes(qd))));
+    const order = t => /^5/.test(t) ? 1 : 0;
+    const newestFirst = !$('weekend').value;
+    show.sort((a, b) => (newestFirst ? -1 : 1) * a.pickupDate.localeCompare(b.pickupDate) || order(a.time) - order(b.time) || a.name.localeCompare(b.name));
+    let html = '', head = '';
+    for (const o of show) {
+      const h = o.pickupDate + o.time;
+      if (h !== head) {
+        head = h; const n = show.filter(x => x.pickupDate + x.time === h && live(x)).length;
+        html += `<div class="slot"><h2>${esc(day(o.pickupDate, { weekday: 'long', month: 'long', day: 'numeric' }))}, ${esc(o.time)}</h2><span>${plural(n, 'order')}</span></div>`;
+      }
+      html += card(o);
+    }
+    $('list').innerHTML = html || `<p class="empty">${orders.length ? 'No orders match.' : 'No orders yet. New ones show up here as soon as someone pays.'}</p>`;
+    drawCustomers();
+  }
+
+  function card(o) {
+    const first = esc(o.name);
+    return `<article class="order" data-id="${esc(o.id)}">
+      <div><div class="name">${first}</div><div class="meta">Order ${esc(o.number)}, ${shortStamp(o.created * 1000)}</div>
+        <div class="contact"><a href="tel:${esc(digits(o.phone))}">${esc(o.phone)}</a><a href="sms:${esc(digits(o.phone))}">Text</a><a href="mailto:${encodeURIComponent(o.email)}?subject=${encodeURIComponent('Your Bayo Bowls order ' + o.number)}">Email</a></div></div>
+      <div><ul class="items">${o.items.map(i => `<li><b>${i.q} x</b> ${esc(i.n)}${i.p ? `<div>${i.p.map(esc).join('<br>')}</div>` : ''}</li>`).join('')}</ul>
+        <b>${money(o.total)}</b>${o.refunded ? ` <span class="warn">${live(o) ? money(o.refunded) + ' refunded' : 'Refunded'}</span>` : ''}</div>
+      <div class="act">${!live(o) ? '' : o.pickedUpAt
+        ? `<div class="got">Picked up<br><small>${shortStamp(o.pickedUpAt)}</small></div><button class="link" data-do="undo">Undo</button>`
+        : `<button class="btn main" data-do="pickup">Mark picked up</button>`}
+        ${o.emailSentAt || !live(o) ? '' : `<span class="warn">Thank-you email not sent</span><button class="link" data-do="email">Send it now</button>`}</div>
+    </article>`;
+  }
+
+  $('list').addEventListener('click', async e => {
+    const btn = e.target.closest('[data-do]'); if (!btn) return;
+    const o = orders.find(x => x.id === btn.closest('.order').dataset.id), what = btn.dataset.do;
+    btn.disabled = true;
+    try {
+      if (what === 'email') { o.emailSentAt = (await api({ action: 'email', id: o.id })).emailSentAt; toast('Thank-you email sent to ' + o.email); }
+      else { o.pickedUpAt = (await api({ action: 'pickup', id: o.id, pickedUp: what === 'pickup' })).pickedUpAt; toast(o.name + (o.pickedUpAt ? ' picked up' : ' is back to not picked up')); }
+      draw();
+    } catch (err) {
+      btn.disabled = false;
+      if (err.message === 'signin') return load();
+      toast(err.message === 'email-setup' ? 'Emails are off. Add your Gmail app password in Netlify first.' : 'That did not save. Please try again.');
+    }
+  });
+
+  function customers() {
+    const by = {};
+    [...orders].sort((a, b) => a.created - b.created).forEach(o => {
+      const k = o.email.toLowerCase(), c = by[k] || (by[k] = { email: o.email, orders: 0, spent: 0 });
+      c.name = o.name; c.phone = o.phone; c.last = o.created;
+      c.promos = o.promos || !!c.promos;
+      if (live(o)) { c.orders++; c.spent += o.total - o.refunded; }
+    });
+    const q = $('findc').value.trim().toLowerCase(), qd = q.replace(/\D/g, '');
+    return Object.values(by).sort((a, b) => b.last - a.last).filter(c => ($('who').value === 'all' || c.promos) &&
+      (!q || (c.name + ' ' + c.email).toLowerCase().includes(q) || (qd.length > 2 && c.phone.replace(/\D/g, '').includes(qd))));
+  }
+  function drawCustomers() {
+    const list = customers();
+    $('csummary').innerHTML = `<b>${plural(list.length, 'customer')}</b>`;
+    $('copy').disabled = $('csv').disabled = !list.length;
+    $('clist').innerHTML = list.length ? `<table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Promo emails</th><th>Last order</th><th class="num">Orders</th><th class="num">Spent</th></tr></thead><tbody>${list.map(c =>
+      `<tr><td><b>${esc(c.name)}</b></td><td><a href="mailto:${encodeURIComponent(c.email)}">${esc(c.email)}</a></td><td><a href="tel:${esc(digits(c.phone))}">${esc(c.phone)}</a></td><td data-l="Promo emails">${c.promos ? 'Yes' : 'No'}</td><td data-l="Last order">${new Date(c.last * 1000).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', year: 'numeric' })}</td><td class="num" data-l="Orders">${c.orders}</td><td class="num" data-l="Spent">${money(c.spent)}</td></tr>`).join('')}</tbody></table>`
+      : `<p class="empty">${orders.length ? 'No customers match.' : 'Your customers show up here after their first order.'}</p>`;
+  }
+
+  $('copy').onclick = async () => {
+    const list = customers().map(c => c.email);
+    try { await navigator.clipboard.writeText(list.join(', ')); toast(plural(list.length, 'email') + ' copied. Paste them into BCC so customers don\'t see each other.'); }
+    catch (e) { toast('Could not copy. Use Download list instead.'); }
+  };
+  $('csv').onclick = () => {
+    // A leading apostrophe stops a spreadsheet from running text that starts like a formula
+    const cell = v => { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+    const rows = [['Name', 'Email', 'Phone', 'Promo emails', 'Orders', 'Spent', 'Last order']].concat(customers().map(c =>
+      [c.name, c.email, c.phone, c.promos ? 'Yes' : 'No', c.orders, (c.spent / 100).toFixed(2), new Date(c.last * 1000).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' })]));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
+    a.download = 'bayo-bowls-customers-' + todayCA() + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+
+  function tab(name) {
+    ['orders', 'customers'].forEach(t => { $(t).hidden = t !== name; $('t-' + t).setAttribute('aria-selected', String(t === name)); });
+  }
+  $('t-orders').onclick = () => tab('orders'); $('t-customers').onclick = () => tab('customers');
+  $('weekend').onchange = $('status').onchange = $('find').oninput = draw;
+  $('who').onchange = $('findc').oninput = drawCustomers;
+  $('signin').querySelector('form').onsubmit = async e => {
+    e.preventDefault(); const b = e.target.querySelector('button'); b.disabled = true; $('signin-msg').textContent = '';
+    try { await api({ action: 'signin', password: $('pw').value }); $('pw').value = ''; await load(); }
+    catch (err) { $('signin-msg').textContent = err.message === 'wrong' ? 'That password is not right.' : err.message === 'setup' ? 'The dashboard password is not set up in Netlify yet.' : 'Could not sign in. Please try again.'; }
+    b.disabled = false;
+  };
+  $('signout').onclick = async () => { try { await api({ action: 'signout' }); } catch (e) {} orders = []; $('list').innerHTML = $('clist').innerHTML = ''; load(); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('app').hidden) load(); });
+  setInterval(() => { if (!document.hidden && !$('app').hidden) load(); }, 60000);
+  tab('orders'); load();
+</script>
+</body>
+</html>
