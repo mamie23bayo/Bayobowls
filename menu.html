@@ -79,7 +79,7 @@
         <a href="contact.html">Contact</a>
         </nav>
         <button type="button" onclick="openCart()" class="bb-cart" aria-label="View cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="cart-count-badge" style="display:none;position:absolute;top:0;right:0;background:#d9651a;color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;font-weight:700;"></span></button>
-        <a href="#menu" class="bb-btn bb-btn-sm">Order<span class="bb-now"> Now</span></a>
+        <a href="menu.html#menu" class="bb-btn bb-btn-sm">Order<span class="bb-now"> Now</span></a>
       </div>
     </div>
     <nav id="mobile-menu" class="bb-mobile" aria-label="Mobile">
@@ -124,8 +124,9 @@
         <div class="divider mb-5"></div>
         <h2 class="display text-[32px] md:text-[42px] text-[#212121]" id="menu-title">This Week's Menu</h2>
         <p class="text-[13px] text-[#8b8b8b] mt-3 max-w-md mx-auto leading-relaxed" id="menu-intro">
-          Order individual meals or choose a meal plan, then pick up Saturday or Sunday in Livermore. Want delivery? <a href="https://shef.com/order/shef/aji-b" target="_blank" rel="noopener" style="color:#17390f;font-weight:600;text-decoration:underline;">Order on Shef</a>.
+          Order individual meals or choose a meal plan, then pick up Saturday or Sunday in Livermore.
         </p>
+        <p id="menu-dates" class="bb-pickup" style="max-width:480px;margin-left:auto;margin-right:auto;"></p>
       </div>
 
       <!-- Tabs: this week / everything -->
@@ -475,6 +476,15 @@
     </div>
   </section>
 
+  <!-- Delivery through Shef -->
+  <section class="py-10 md:py-14 px-4" style="background:#fbeedd;">
+    <div class="max-w-xl mx-auto text-center">
+      <h2 class="display text-[26px] text-[#212121] mb-3" style="text-transform:none;">Want Delivery?</h2>
+      <p class="text-[13px] text-[#555] leading-relaxed mb-6">Our website is pickup only right now. For delivery, order from us on Shef.</p>
+      <a href="https://shef.com/order/shef/aji-b" target="_blank" rel="noopener" class="btn btn-green">Order on Shef</a>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer style="background:#dfe8cf;" class="py-12 md:py-14 px-4 md:px-8">
     <div class="max-w-6xl mx-auto">
@@ -636,7 +646,7 @@
                 <label class="bb-choice"><input type="radio" name="order_type" value="Pickup" onchange="setOrderType()" /><span>Pickup<small>Livermore</small></span></label>
               </div>
               <div id="pickup-info" class="bb-pickup" hidden>
-                <strong>Saturdays, 2 to 4 PM<br>Sundays, 2 to 4 PM and 5 to 6 PM</strong><br>Amuse Kitchen<br>61 Rickenbacker Circle, Livermore, CA 94551<br>
+                <strong>Saturdays, 2 to 4 PM<br>Sundays, 5 to 6 PM</strong><br>Amuse Kitchen<br>61 Rickenbacker Circle, Livermore, CA 94551<br>
                 <a href="https://www.google.com/maps/search/?api=1&amp;query=61+Rickenbacker+Circle+Livermore+CA+94551" target="_blank" rel="noopener">Get Directions</a>
               </div>
             </fieldset>
@@ -765,17 +775,6 @@
     function isThisWeek(id) { return weekIds[id] === true; }
     function mainsThisWeek() { return document.querySelectorAll('[data-grid="mains"] .this-week').length; }
 
-    // Next pickup and delivery dates, in California time. Orders close Wednesday at midnight.
-    function weekDates() {
-      var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
-      var on = function(n) {
-        return new Date(now.getFullYear(), now.getMonth(), now.getDate() + n)
-          .toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
-      };
-      var toWed = (3 - now.getDay() + 7) % 7;
-      return 'Order by ' + on(toWed) + ' at midnight. Pickup ' + on(toWed + 3) + ' or ' + on(toWed + 4) + '.' + (DELIVERY_ON ? ' Delivery ' + on(toWed + 5) + ' or ' + on(toWed + 6) + '.' : '');
-    }
-
     var WEEK_INTRO = document.getElementById('menu-intro').innerHTML;
     function showMenu(view, remember) {
       var all = view === 'all';
@@ -789,8 +788,8 @@
       document.getElementById('menu-label').textContent = all ? 'Everything We Make on Rotation' : 'Preorders Close Wednesday at Midnight';
       document.getElementById('menu-intro').innerHTML = all
         ? "Our menu changes every week. To order, go to This Week's Menu."
-        : (typeof SHOW_DATES !== 'undefined' && SHOW_DATES === true) ? weekDates()
         : WEEK_INTRO;
+      document.getElementById('menu-dates').hidden = all;
       ['mains', 'sides', 'drinks'].forEach(function(k) {
         var any = all || document.querySelector('[data-grid="' + k + '"] .this-week');
         document.querySelector('[data-section="' + k + '"]').hidden = !any;
@@ -849,8 +848,9 @@
         if (!ok) gone.push(item.name);
         return ok;
       });
-      var p = saved.plan;
-      if (p && p.meals && p.sides && p.meals.concat(p.sides).every(function(d) { return isThisWeek(d.id); })) {
+      // A half-finished plan only comes back on its own plan page, never on the regular Order Now page
+      var p = saved.plan, asked = PLANS[new URLSearchParams(location.search).get('plan')];
+      if (p && asked && p.id === asked.id && p.meals && p.sides && p.meals.concat(p.sides).every(function(d) { return isThisWeek(d.id); })) {
         planMode = p;
         updatePlanBar();
       }
@@ -867,9 +867,15 @@
       var plan = PLANS[new URLSearchParams(location.search).get('plan')];
       if (plan) {
         if (!planMode || planMode.id !== plan.id) startPlanMode(plan.id, plan.name, plan.price, plan.meals, plan.sides);
-        history.replaceState(null, '', location.pathname + (new URLSearchParams(location.search).has('preview') ? '?preview' : '') + location.hash);
       }
     });
+    // Once a plan is finished or cancelled, the page goes back to regular ordering
+    function leavePlanPage() {
+      planMode = null;
+      var q = new URLSearchParams(location.search);
+      if (q.has('plan')) history.replaceState(null, '', location.pathname + (q.has('preview') ? '?preview' : '') + location.hash);
+      updatePlanBar();
+    }
     // Keep the cart the same if the menu is open in two tabs
     window.addEventListener('storage', function(e) { if (e.key === CART_KEY && !planMode) loadCart(); });
 
@@ -882,7 +888,6 @@
 
     function startPlanMode(id, name, price, mealLimit, sideLimit) {
       showMenu('week');
-      if (planMode) cancelPlan();
       planMode = { id: id, name: name, price: parseFloat(price), mealLimit: mealLimit, sideLimit: sideLimit || 0, meals: [], sides: [] };
       updatePlanBar();
       document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
@@ -983,13 +988,12 @@
         id: planMode.id + '-' + Date.now(), name: planMode.name, price: planMode.price, qty: 1, img: img,
         planMeals: meals, dishIds: planMode.meals.concat(planMode.sides).map(function(d) { return d.id; })
       });
-      planMode = null;
-      updatePlanBar();
+      leavePlanPage();
       updateCartUI();
       openCart();
     }
 
-    function cancelPlan() { planMode = null; updatePlanBar(); }
+    function cancelPlan() { leavePlanPage(); }
 
     function addToCart(id, name, price, img) {
       if (!isThisWeek(id)) return;
@@ -1115,7 +1119,7 @@
     function getTotal() { return Math.round((getSubtotal() + (getDeliveryFee() || 0)) * 100) / 100; }
 
     // Days customers can choose
-    var ORDER_DAYS = { Delivery: ['Monday', 'Tuesday'], Pickup: ['Saturday, 2 to 4 PM', 'Sunday, 2 to 4 PM', 'Sunday, 5 to 6 PM'] };
+    var ORDER_DAYS = { Delivery: ['Monday', 'Tuesday'], Pickup: ['Saturday, 2 to 4 PM', 'Sunday, 5 to 6 PM'] };
     // The date of the next pickup for a time slot, e.g. "Saturday, January 9". Orders close Wednesday at midnight.
     function pickupDay(slot) {
       var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
@@ -1124,6 +1128,11 @@
       var first = new Date(2027, 0, 9 + sunday);
       return (next < first ? first : next).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
     }
+    // The exact dates at the top of the menu. They move to the next weekend by themselves after Wednesday.
+    (function() {
+      var slots = ORDER_DAYS.Pickup.map(function(d) { return pickupDay(d) + d.slice(d.indexOf(',')); });
+      document.getElementById('menu-dates').innerHTML = '<strong>Order now and pick up:</strong><br>' + slots.join('<br>');
+    })();
     var daysShownFor = 'Delivery';
     function updateDayOptions(type) {
       if (daysShownFor === type) return;

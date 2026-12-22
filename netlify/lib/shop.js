@@ -7,7 +7,7 @@ const SOURCE = 'bayobowls-website';
 const FIRST_PICKUP = '2027-01-09';       // no pickup date is ever earlier than this Saturday
 const SLOTS = {                          // must match ORDER_DAYS in menu.html
   'Saturday, 2 to 4 PM': { afterWednesday: 3, time: '2 to 4 PM' },
-  'Sunday, 2 to 4 PM':   { afterWednesday: 4, time: '2 to 4 PM' },
+  'Sunday, 2 to 4 PM':   { afterWednesday: 4, time: '2 to 4 PM', closed: true },  // no longer offered; kept so older orders still show their time
   'Sunday, 5 to 6 PM':   { afterWednesday: 4, time: '5 to 6 PM' }
 };
 
@@ -61,7 +61,7 @@ async function priceCart(cart) {
 // ----- Pickup dates: orders close Wednesday at midnight, California time -----
 function pickupDate(slot, now = new Date()) {
   const s = SLOTS[slot];
-  if (!s) return null;
+  if (!s || s.closed) return null;
   const today = new Date(now.toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' }) + 'T12:00:00Z');
   const first = new Date(FIRST_PICKUP + 'T12:00:00Z');
   const d = new Date(today);

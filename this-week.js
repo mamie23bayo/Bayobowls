@@ -36,7 +36,3 @@ SIDES
 [x] Green Beans
 
 `;
-
-/* Show the exact pickup and delivery dates at the top of the menu?
-   Leave this as false until you start taking orders, then change it to true. */
-var SHOW_DATES = false;
