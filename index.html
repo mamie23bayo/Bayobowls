@@ -3,38 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bayo Bowls — Fresh. Vibrant. Delivered.</title>
+  <title>Bayo Bowls — Bold Flavors. Fresh Meals.</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="favicon.svg" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Open Sans', sans-serif; color: #212121; background: #fff; -webkit-font-smoothing: antialiased; }
-    .display { font-family: 'Cormorant Garamond', serif; font-weight: 300; letter-spacing: -0.02em; }
+    .display { font-family: 'Source Serif 4', serif; font-weight: 300; letter-spacing: -0.02em; }
     .label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; color: #8b8b8b; }
     .nav-link { font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; color: #212121; font-weight: 400; transition: color 0.2s; }
-    .nav-link:hover { color: #29925a; }
+    .nav-link:hover { color: #17390f; }
     .btn { display: inline-block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; padding: 13px 28px; border-radius: 0; transition: all 0.25s; cursor: pointer; text-align: center; border: none; font-family: 'Open Sans', sans-serif; }
     .btn-dark { background: #212121; color: #fff; }
-    .btn-dark:hover { background: #29925a; }
-    .btn-green { background: #29925a; color: #fff; }
-    .btn-green:hover { background: #1f7347; }
+    .btn-dark:hover { background: #17390f; }
+    .btn-green { background: #17390f; color: #fff; }
+    .btn-green:hover { background: #17390f; }
     .btn-outline { border: 1px solid #212121; color: #212121; background: transparent; }
     .btn-outline:hover { background: #212121; color: #fff; }
     .btn-outline-white { border: 1px solid rgba(255,255,255,0.6); color: #fff; background: transparent; }
     .btn-outline-white:hover { background: #fff; color: #212121; }
-    .divider { width: 40px; height: 2px; background: #29925a; margin: 0 auto; }
-    .divider-left { width: 40px; height: 2px; background: #29925a; flex-shrink: 0; }
+    .divider { width: 40px; height: 2px; background: #17390f; margin: 0 auto; }
+    .divider-left { width: 40px; height: 2px; background: #17390f; flex-shrink: 0; }
     .dish-card img { transition: transform 0.5s ease; }
     .dish-card:hover img { transform: scale(1.04); }
-    .stars { color: #29925a; letter-spacing: 2px; font-size: 13px; }
+    .stars { color: #17390f; letter-spacing: 2px; font-size: 13px; }
     .plan-card { border: 1px solid #e5e5e5; transition: box-shadow 0.25s; }
     .plan-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.08); }
-    .plan-card.featured { border-color: #29925a; }
+    .plan-card.featured { border-color: #17390f; }
     .ingr { font-size: 10px; color: #8b8b8b; font-family: 'Open Sans', sans-serif; line-height: 1.6; margin-bottom: 12px; }
     .ingr-label { font-size: 8px; font-weight: 700; color: #555; text-transform: uppercase; letter-spacing: 1.5px; margin-right: 3px; }
-    #cart-plan-notice { display:none; background:#f0faf4; border:1px solid #bee8b1; padding:10px 14px; margin:12px 0 0; font-size:11px; color:#1f7347; font-family:'Open Sans',sans-serif; line-height:1.5; }
+    #cart-plan-notice { display:none; background:#f3f6ea; border:1px solid #dfe8cf; padding:10px 14px; margin:12px 0 0; font-size:11px; color:#17390f; font-family:'Open Sans',sans-serif; line-height:1.5; }
 
     /* Mobile nav */
     #mobile-menu { display: none; }
@@ -53,71 +53,54 @@
 
     /* Form inputs */
     .form-input { border: 1px solid #e5e5e5; padding: 12px 14px; font-size: 13px; width: 100%; outline: none; font-family: 'Open Sans', sans-serif; transition: border-color 0.2s; color: #212121; background: #fff; }
-    .form-input:focus { border-color: #29925a; }
+    .form-input:focus { border-color: #17390f; }
     .form-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; color: #8b8b8b; display: block; margin-bottom: 6px; }
     .form-input.error { border-color: #e53e3e; }
 
     /* Contact section inputs */
     .contact-input { border: 1px solid #e5e5e5; padding: 14px 16px; font-size: 13px; width: 100%; outline: none; font-family: 'Open Sans', sans-serif; transition: border-color 0.2s; color: #212121; background: #fff; resize: none; }
-    .contact-input:focus { border-color: #29925a; }
+    .contact-input:focus { border-color: #17390f; }
   </style>
+  <link rel="stylesheet" href="theme.css" />
 </head>
 <body>
 
   <!-- Announcement Bar -->
-  <div style="background:#29925a;" class="text-center py-3 px-4">
+  <div style="background:#17390f;" class="text-center py-3 px-4">
     <p class="uppercase font-semibold text-white" style="font-size:12px; letter-spacing:2px; line-height:1.6;">
-      Coming soon &nbsp;·&nbsp; We're not taking orders on the website just yet &nbsp;·&nbsp; Follow along for our launch!
+      We launch Monday, January 4! &nbsp;·&nbsp; Ordering opens that day &nbsp;·&nbsp; First pickups January 9 and 10
     </p>
   </div>
 
   <!-- Header -->
-  <header class="bg-white border-b border-gray-100 sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 md:px-8 py-4 md:py-5 flex items-center justify-between relative">
-
-      <!-- Desktop left nav -->
-      <nav class="hidden md:flex items-center gap-8">
-        <a href="menu.html" class="nav-link">This Week's Menu</a>
-        <a href="#plan" class="nav-link">Meal Plan</a>
-        <a href="how-it-works.html" class="nav-link">How It Works</a>
+  <header class="bb-header">
+    <div class="bb-bar">
+      <nav class="bb-nav bb-left" aria-label="Main">
+        <a href="menu.html">This Week's Menu</a>
+        <a href="menu.html#all">All Our Dishes</a>
+        <a href="#plan">Meal Plans</a>
       </nav>
-
-      <!-- Logo -->
-      <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div class="text-center pointer-events-auto">
-          <div class="display text-[22px] md:text-[28px] tracking-[4px] md:tracking-[6px] uppercase text-[#212121]">Bayo Bowls</div>
-          <div class="label hidden md:block" style="letter-spacing:4px; font-size:8px; margin-top:2px;">Fresh · Vibrant · Delivered</div>
-        </div>
-      </div>
-
-      <!-- Desktop right nav -->
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#reviews" class="nav-link">Reviews</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-        <a href="menu.html" class="btn btn-dark" style="padding:10px 22px;">Order Now</a>
-      </nav>
-
-      <!-- Mobile: order + hamburger -->
-      <div class="flex md:hidden items-center gap-3">
-        <a href="menu.html" class="btn btn-dark" style="padding:8px 16px; font-size:9px; letter-spacing:1.5px;">Order</a>
-        <button id="hamburger" onclick="toggleMenu()" class="flex flex-col gap-1.5 p-1" aria-label="Menu">
-          <span class="block w-5 h-px bg-[#212121]"></span>
-          <span class="block w-5 h-px bg-[#212121]"></span>
-          <span class="block w-5 h-px bg-[#212121]"></span>
-        </button>
+      <button type="button" class="bb-burger" onclick="toggleMenu()" aria-label="Menu" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+      <a href="index.html" class="bb-logo"><img src="bayo-bowls-logo.png" alt="Bayo Bowls" width="1320" height="258" /></a>
+      <div class="bb-right">
+        <nav class="bb-nav" aria-label="More">
+        <a href="how-it-works.html">How It Works</a>
+        <a href="#about">About</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+        <a href="menu.html" class="bb-btn bb-btn-sm">Order<span class="bb-now"> Now</span></a>
       </div>
     </div>
-
-    <!-- Mobile dropdown menu -->
-    <div id="mobile-menu" class="flex-col bg-white border-t border-gray-100 px-6 py-4 gap-4 md:hidden">
-      <a href="menu.html" onclick="toggleMenu()" class="nav-link py-2 border-b border-gray-50 block">This Week's Menu</a>
-      <a href="#plan" onclick="toggleMenu()" class="nav-link py-2 border-b border-gray-50 block">Meal Plan</a>
-      <a href="how-it-works.html" onclick="toggleMenu()" class="nav-link py-2 border-b border-gray-50 block">How It Works</a>
-      <a href="#about" onclick="toggleMenu()" class="nav-link py-2 border-b border-gray-50 block">About Us</a>
-      <a href="#reviews" onclick="toggleMenu()" class="nav-link py-2 border-b border-gray-50 block">Reviews</a>
-      <a href="contact.html" class="nav-link py-2 block" style="color:#29925a;">Contact Us</a>
-    </div>
+    <nav id="mobile-menu" class="bb-mobile" aria-label="Mobile">
+      <a href="menu.html" onclick="toggleMenu()">This Week's Menu</a>
+      <a href="menu.html#all" onclick="toggleMenu()">All Our Dishes</a>
+      <a href="#plan" onclick="toggleMenu()">Meal Plans</a>
+      <a href="how-it-works.html" onclick="toggleMenu()">How It Works</a>
+      <a href="#about" onclick="toggleMenu()">About</a>
+      <a href="contact.html" onclick="toggleMenu()">Contact</a>
+      <a href="#reviews" onclick="toggleMenu()">Reviews</a>
+      <a href="delivery.html" onclick="toggleMenu()">Pickup Info</a>
+    </nav>
   </header>
 
   <script>
@@ -127,58 +110,39 @@
   </script>
 
   <!-- Hero -->
-  <section class="relative overflow-hidden" style="height:85vh; min-height:520px;">
-    <img
-      src="https://cdn.t.shef.com/unsafe/1600x900/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/bfd5048b-d43c-4258-af15-6c17eaa57f70_4067270b-60d4-4531-bc94-f413a173c6fe.jpg"
-      alt="Jollof Rice With Beef"
-      class="absolute inset-0 w-full h-full object-cover"
-    />
-    <div class="absolute inset-0" style="background:linear-gradient(to right, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0.1) 100%);"></div>
-    <div class="relative h-full flex items-center px-6 md:px-16 max-w-7xl mx-auto">
-      <div class="max-w-xl w-full">
-        <div class="label text-white opacity-70 mb-4">Handcrafted, Fresh, Delivered</div>
-        <h1 class="display text-white leading-[1.05] mb-5" style="font-size:clamp(38px, 7vw, 68px);">
-          Bold Flavors.<br>Real Ingredients.<br>Your Door.
-        </h1>
-        <p class="text-white text-[13px] leading-relaxed opacity-80 mb-7 max-w-sm">
-          West African tradition meets healthy American cooking. Individual meals to order — or save with a weekly plan.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-3">
-          <a href="menu.html" class="btn btn-green">Order a Meal</a>
-          <a href="#plan" class="btn btn-outline-white">View Meal Plan</a>
-        </div>
-      </div>
+  <section class="bb-hero">
+    <div class="bb-hero-photo"><img src="hero-jollof.jpg" alt="Jollof rice with chicken in tomato sauce" width="1900" height="975" /></div>
+    <div class="bb-hero-text">
+      <h1>Bold Flavors.<br>Fresh Meals.</h1>
+      <svg class="bb-swoosh" viewBox="0 0 250 16" aria-hidden="true"><path d="M2 11C60 3 160 1 248 6 170 6 80 9 6 15 2 15 0 12 2 11Z" fill="#f3cc06"/></svg>
+      <p>West African classics and global favorites, freshly prepared for your week.</p>
+      <a href="menu.html" class="bb-btn">View This Week's Menu <svg width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h25M18 2l9 8-9 8"/></svg></a>
     </div>
   </section>
 
-  <!-- Stats Bar -->
-  <div style="background:#212121;" class="py-6 md:py-8 px-4">
-    <div class="max-w-3xl mx-auto grid grid-cols-3 gap-0 text-center">
-      <div class="border-r border-white border-opacity-10 px-2">
-        <div class="display text-white text-[28px] md:text-[36px]">1K+</div>
-        <div class="label text-white opacity-50 mt-1" style="font-size:8px; letter-spacing:2px;">Happy Customers</div>
-      </div>
-      <div class="border-r border-white border-opacity-10 px-2">
-        <div class="display text-white text-[28px] md:text-[36px]">4.9k+</div>
-        <div class="label text-white opacity-50 mt-1" style="font-size:8px; letter-spacing:2px;">Meals Prepared</div>
-      </div>
-      <div class="px-2">
-        <div class="display text-white text-[28px] md:text-[36px]">Top</div>
-        <div class="label text-white opacity-50 mt-1" style="font-size:8px; letter-spacing:2px;">Certified Chef</div>
-      </div>
-    </div>
-  </div>
+  <!-- Dish cards -->
+  <section class="bb-dishes" aria-label="Popular dishes">
+      <a href="menu.html#peanut-stew" class="bb-dish"><img src="card-domoda.jpg" alt="" width="1000" height="887" /><span>Peanut Butter Stew<br>(Domoda)</span></a>
+      <a href="menu.html#lemon-garlic" class="bb-dish"><img src="card-lemon-garlic-chicken.jpg" alt="" width="1000" height="887" /><span>Lemon Garlic<br>Chicken</span></a>
+      <a href="menu.html#yassa-chicken" class="bb-dish"><img src="card-chicken-yassa.jpg" alt="" width="1000" height="887" /><span>Chicken Yassa</span></a>
+      <a href="menu.html#spinach-rice" class="bb-dish"><img src="card-spinach-fried-rice.jpg" alt="" width="1000" height="887" /><span>Spinach<br>Fried Rice</span></a>
+  </section>
 
+  <!-- Halal + service area -->
+  <section class="bb-strip">
+    <div><span class="bb-ico" style="color:#17390f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C4 10 9 5 20 4c0 11-5 16-13 13"/><path d="M4 21C7 15 10 12 15 9"/></svg></span>100% Halal Menu</div>
+    <div><span class="bb-ico" style="color:#d9651a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 21.5s7-6.6 7-11.8a7 7 0 10-14 0c0 5.200 7 11.800 7 11.800z"/><circle cx="12" cy="9.700" r="2.500"/></svg></span><span>Serving the Tri-Valley <i>·</i> <b>Pickup in Livermore</b></span></div>
+  </section>
 
-    <!-- Meal Plan -->
-  <section id="plan" class="py-14 md:py-24 px-4 md:px-8" style="background:#f9f9f7;">
+<!-- Meal Plan -->
+  <section id="plan" class="py-14 md:py-24 px-4 md:px-8" style="background:#fbeedd;">
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-10 md:mb-16">
         <div class="label mb-4">Save More, Stress Less</div>
         <div class="divider mb-5"></div>
-        <h2 class="display text-[32px] md:text-[42px] text-[#212121]">The Weekly Meal Plan</h2>
+        <h2 class="display text-[32px] md:text-[42px] text-[#212121]">Meal Plans</h2>
         <p class="text-[13px] text-[#8b8b8b] mt-3 max-w-lg mx-auto leading-relaxed">
-          Meals on autopilot — fresh, rotating, delivered every week.
+          Pick your meals and sides, and order once. No subscription.
         </p>
       </div>
 
@@ -187,37 +151,33 @@
         <!-- Plan 1 -->
         <div class="plan-card p-8 md:p-10 bg-white">
           <div class="label mb-3">Starter</div>
-          <h3 class="display text-[26px] md:text-[30px] text-[#212121] mb-1" style="text-transform:none;">3 Meals / Week</h3>
+          <h3 class="display text-[26px] md:text-[30px] text-[#212121] mb-1" style="text-transform:none;">3 Meals + 2 Sides</h3>
           <div class="flex items-baseline gap-1 my-5">
             <span class="display text-[48px] md:text-[52px] text-[#212121]">$60</span>
-            <span class="text-[13px] text-[#8b8b8b]">/ week</span>
           </div>
-          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-6">Three handcrafted meals weekly. Perfect for individuals or light weeks.</p>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-6">Three handcrafted meals plus two sides. Perfect for individuals or light weeks.</p>
           <ul class="space-y-3 mb-8">
-            <li class="flex items-start gap-3"><span class="text-[#29925a]">→</span><span class="text-[12px] text-[#555]">3 fresh meals per week</span></li>
-            <li class="flex items-start gap-3"><span class="text-[#29925a]">→</span><span class="text-[12px] text-[#555]">Weekly rotating menu</span></li>
-            <li class="flex items-start gap-3"><span class="text-[#29925a]">→</span><span class="text-[12px] text-[#555]">Free delivery (orders $60+)</span></li>
+            <li class="flex items-start gap-3"><span class="text-[#17390f]">→</span><span class="text-[12px] text-[#555]">3 fresh meals + 2 sides</span></li>
+            <li class="flex items-start gap-3"><span class="text-[#17390f]">→</span><span class="text-[12px] text-[#555]">Choose from this week's menu</span></li>
+            <li class="flex items-start gap-3"><span class="text-[#17390f]">→</span><span class="text-[12px] text-[#555]">Free pickup in Livermore</span></li>
           </ul>
-          <a href="menu.html?plan=starter" class="btn btn-outline w-full block">Choose 3-Meal Plan — $60</a>
+          <a href="menu.html?plan=starter" class="btn btn-outline w-full block">Choose 3 Meals + 2 Sides — $60</a>
         </div>
 
         <!-- Plan 2 -->
         <div class="plan-card featured p-8 md:p-10 bg-white relative">
-          <div style="position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#29925a;color:#fff;font-size:9px;letter-spacing:2px;padding:4px 16px;text-transform:uppercase;font-weight:600;white-space:nowrap;font-family:'Open Sans',sans-serif;">Most Popular</div>
-          <div class="label mb-3" style="color:#29925a;">Best Value</div>
-          <h3 class="display text-[26px] md:text-[30px] text-[#212121] mb-1" style="text-transform:none;">5 Meals / Week</h3>
+          <div class="label mb-3" style="color:#17390f;">Best Value</div>
+          <h3 class="display text-[26px] md:text-[30px] text-[#212121] mb-1" style="text-transform:none;">5 Meals + 3 Sides</h3>
           <div class="flex items-baseline gap-1 my-5">
             <span class="display text-[48px] md:text-[52px] text-[#212121]">$90</span>
-            <span class="text-[13px] text-[#8b8b8b]">/ week</span>
           </div>
-          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-6">Five handcrafted meals weekly. Ideal for busy weeks when cooking isn't an option.</p>
+          <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-6">Five handcrafted meals plus three sides. Ideal for busy weeks when cooking isn't an option.</p>
           <ul class="space-y-3 mb-8">
-            <li class="flex items-start gap-3"><span class="text-[#29925a]">→</span><span class="text-[12px] text-[#555]">5 fresh meals per week</span></li>
-            <li class="flex items-start gap-3"><span class="text-[#29925a]">→</span><span class="text-[12px] text-[#555]">Weekly rotating menu</span></li>
-            <li class="flex items-start gap-3"><span class="text-[#29925a]">→</span><span class="text-[12px] text-[#555]">Free delivery (orders $60+)</span></li>
-            <li class="flex items-start gap-3"><span class="text-[#29925a]">→</span><span class="text-[12px] text-[#555]">Priority scheduling</span></li>
+            <li class="flex items-start gap-3"><span class="text-[#17390f]">→</span><span class="text-[12px] text-[#555]">5 fresh meals + 3 sides</span></li>
+            <li class="flex items-start gap-3"><span class="text-[#17390f]">→</span><span class="text-[12px] text-[#555]">Choose from this week's menu</span></li>
+            <li class="flex items-start gap-3"><span class="text-[#17390f]">→</span><span class="text-[12px] text-[#555]">Free pickup in Livermore</span></li>
           </ul>
-          <a href="menu.html?plan=best" class="btn btn-green w-full block">Choose 5-Meal Plan — $90</a>
+          <a href="menu.html?plan=best" class="btn btn-green w-full block">Choose 5 Meals + 3 Sides — $90</a>
         </div>
       </div>
     </div>
@@ -226,58 +186,64 @@
   <!-- About Us -->
   <section id="about" class="py-14 md:py-24 px-4 md:px-8 bg-white">
     <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 items-center">
-      <div class="relative">
+      <div>
         <img
-          src="https://cdn.t.shef.com/unsafe/600x700/center/middle/https://shef-general.s3.us-west-1.amazonaws.com/uploads/59b2da62-e808-4579-94f0-7b27a9fcc639_f9827ba4-520b-4f38-930f-5ae6a266f8ed.jpg"
-          alt="Shef Sarjo"
-          class="w-full object-cover"
-          style="height:clamp(320px,50vw,520px);"
+          src="sarjo-portrait.jpg"
+          alt="Sarjo, founder of Bayo Bowls, in a Bayo Bowls apron"
+          style="display:block; width:100%; max-width:460px; aspect-ratio:1/1; margin:0 auto; object-fit:cover; border-radius:50%; border:8px solid #dfe8cf;"
         />
-        <div style="background:#bee8b1; position:absolute; bottom:-16px; right:-16px; width:100px; height:100px; z-index:-1;"></div>
       </div>
       <div>
         <div class="label mb-4">About Us</div>
         <div class="divider-left mb-5"></div>
-        <h2 class="display text-[36px] md:text-[48px] leading-tight text-[#212121] mb-5" style="text-transform:none;">Two Worlds.<br>One Kitchen.</h2>
+        <h2 class="display text-[36px] md:text-[48px] leading-tight text-[#212121] mb-5" style="text-transform:none;">Meet Chef Mamie Sarjo</h2>
         <p class="text-[13px] md:text-[13.5px] text-[#555] leading-[1.9] mb-4">
-          I'm Sarjo, a proud Gambian native with years of experience cooking traditional West African dishes and working in restaurants. Food has always been my way of bringing people together through bold flavors, comfort, and culture.
+          Hi, I'm Sarjo! I was born in The Gambia, and the flavors I grew up eating are at the heart of everything I cook. I love introducing people to West African cuisine and watching them fall in love with it too.
+        </p>
+        <p class="text-[13px] md:text-[13.5px] text-[#555] leading-[1.9] mb-4">
+          I cooked in a restaurant in Minnesota for years, helped open a restaurant, and since 2023 I've been cooking for thousands of customers on Shef, where I'm a Top Shef. Now I'm bringing Bayo Bowls home to the Tri-Valley, fresh from our Livermore kitchen, with local pickup.
+        </p>
+        <p class="text-[13px] md:text-[13.5px] text-[#555] leading-[1.9] mb-4">
+          West African food is where I come from, but I love cuisines from everywhere, so my menu brings together flavors from different places. My dishes are hearty and packed with protein, everything is 100% halal, and it's all made fresh in small batches.
         </p>
         <p class="text-[13px] md:text-[13.5px] text-[#555] leading-[1.9] mb-7">
-          At Bayo Bowls, I create hearty, flavorful meals that feel like home, the kind of food that tastes like it was made in your own kitchen with care and intention. From rich Jollof rice and comforting peanut stew to vibrant veggie bowls and lemon garlic chicken, every dish is made with real ingredients, deep flavor, and a homemade touch. No shortcuts. Just soulful food made to nourish, comfort, and satisfy.
+          Thank you for letting me cook for you. I hope it tastes like home!
         </p>
         <div class="flex flex-wrap gap-6 mb-7 pb-7 border-b border-gray-100">
           <div>
-            <div class="text-[10px] uppercase tracking-widest text-[#8b8b8b] mb-1">Roots</div>
-            <div class="text-[12px] font-semibold">Gambian · Senegalese · West African</div>
-          </div>
-          <div class="w-px bg-gray-200 hidden sm:block"></div>
-          <div>
             <div class="text-[10px] uppercase tracking-widest text-[#8b8b8b] mb-1">Style</div>
-            <div class="text-[12px] font-semibold">West African · Healthy American</div>
+            <div class="text-[12px] font-semibold">West African · Global Favorites</div>
           </div>
         </div>
         <a href="menu.html" class="btn btn-dark w-full sm:w-auto block sm:inline-block">View This Week's Menu</a>
       </div>
     </div>
+    <ul class="bb-trust" aria-label="Why customers trust Bayo Bowls">
+      <li><span class="bb-star" aria-hidden="true">★</span> Over 1,600 reviews</li>
+      <li>8,200+ meals prepared</li>
+      <li>Top Shef</li>
+      <li>Certified food safety</li>
+      <li>100% halal</li>
+    </ul>
   </section>
 
   <!-- Accent line -->
-  <div style="background:#bee8b1; height:4px;"></div>
+  <div style="background:#dfe8cf; height:4px;"></div>
 
   <!-- Reviews -->
-  <section id="reviews" class="py-14 md:py-24 px-4 md:px-8" style="background:#f9f9f7;">
+  <section id="reviews" class="py-14 md:py-24 px-4 md:px-8" style="background:#fbeedd;">
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-10 md:mb-16">
         <div class="label mb-4">What People Are Saying</div>
         <div class="divider mb-5"></div>
-        <h2 class="display text-[32px] md:text-[42px] text-[#212121]">Over 1,000 Happy Customers</h2>
+        <h2 class="display text-[32px] md:text-[42px] text-[#212121]">Over 1,600 Reviews</h2>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
         <div class="p-6 md:p-8 bg-white" style="border:1px solid #e5e5e5;">
           <div class="stars mb-4">★★★★★</div>
           <p class="text-[13px] text-[#555] leading-relaxed mb-5 italic">"Great flavor! I had never tried a dish like this. Will be ordering again! Good balance of protein and delicious grain."</p>
           <div class="flex items-center gap-3">
-            <div style="width:36px;height:36px;background:#bee8b1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;">D</div>
+            <div style="width:36px;height:36px;background:#dfe8cf;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;">D</div>
             <div>
               <div class="text-[12px] font-semibold">Debbie N.</div>
               <div class="label" style="font-size:9px;">Verified · Mar 28</div>
@@ -288,7 +254,7 @@
           <div class="stars mb-4">★★★★★</div>
           <p class="text-[13px] text-[#555] leading-relaxed mb-5 italic">"The Jollof Rice is absolutely incredible — rich, flavorful, and filling. You can taste the authenticity in every bite."</p>
           <div class="flex items-center gap-3">
-            <div style="width:36px;height:36px;background:#bee8b1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;">N</div>
+            <div style="width:36px;height:36px;background:#dfe8cf;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;">N</div>
             <div>
               <div class="text-[12px] font-semibold">Noony B.</div>
               <div class="label" style="font-size:9px;">Verified Customer</div>
@@ -299,7 +265,7 @@
           <div class="stars mb-4">★★★★★</div>
           <p class="text-[13px] text-[#555] leading-relaxed mb-5 italic">"The peanut stew is hands down the best thing I've ordered for delivery. Warm, hearty, and completely unique. 10/10."</p>
           <div class="flex items-center gap-3">
-            <div style="width:36px;height:36px;background:#bee8b1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;">L</div>
+            <div style="width:36px;height:36px;background:#dfe8cf;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;">L</div>
             <div>
               <div class="text-[12px] font-semibold">Linda F.</div>
               <div class="label" style="font-size:9px;">Verified · Apr 07</div>
@@ -311,7 +277,7 @@
       <!-- Leave a Review -->
       <div style="background:#fff; border:1px solid #e5e5e5; max-width:640px; margin:0 auto; padding:36px 40px;">
         <div id="review-form-view">
-          <div class="label mb-2" style="color:#29925a;">Share Your Experience</div>
+          <div class="label mb-2" style="color:#17390f;">Share Your Experience</div>
           <h3 class="display text-[26px] text-[#212121] mb-1" style="text-transform:none;">Leave a Review</h3>
           <p class="text-[12px] text-[#8b8b8b] mb-6 leading-relaxed">Ordered from Bayo Bowls? We'd love to hear what you thought.</p>
 
@@ -354,7 +320,7 @@
         </div>
 
         <div id="review-success" style="display:none; text-align:center; padding:16px 0;">
-          <div style="width:52px;height:52px;background:#bee8b1;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:22px;color:#29925a;">✓</div>
+          <div style="width:52px;height:52px;background:#dfe8cf;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:22px;color:#17390f;">✓</div>
           <h3 class="display text-[24px] text-[#212121] mb-2">Thank You!</h3>
           <p class="text-[12px] text-[#8b8b8b] leading-relaxed">Your review has been submitted. We appreciate you taking the time to share your experience.</p>
         </div>
@@ -369,7 +335,7 @@
       selectedRating = val;
       document.getElementById('rating-input').value = val;
       document.querySelectorAll('.star-btn').forEach(function(s) {
-        s.style.color = parseInt(s.dataset.val) <= val ? '#f0c040' : '#e5e5e5';
+        s.style.color = parseInt(s.dataset.val) <= val ? '#f3cc06' : '#e5e5e5';
       });
       document.getElementById('rating-error').style.display = 'none';
     }
@@ -403,7 +369,7 @@
   </script>
 
   <!-- CTA Banner -->
-  <section class="relative overflow-hidden" style="background:#212121;">
+  <section class="relative overflow-hidden" style="background:#17390f;">
     <div class="max-w-5xl mx-auto px-6 md:px-8 py-16 md:py-20 text-center relative z-10">
       <div class="label text-white opacity-50 mb-5">Ready to Eat Well?</div>
       <h2 class="display text-white text-[36px] md:text-[48px] mb-5">Order Today. Eat Happy.</h2>
@@ -415,50 +381,51 @@
         <a href="#plan" class="btn btn-outline-white" style="padding:14px 32px; font-size:10px;">View Meal Plans</a>
       </div>
     </div>
-    <div style="position:absolute;top:-40px;right:-40px;width:300px;height:300px;background:#bee8b1;opacity:0.04;border-radius:50%;"></div>
-    <div style="position:absolute;bottom:-60px;left:-40px;width:400px;height:400px;background:#29925a;opacity:0.05;border-radius:50%;"></div>
+    <div style="position:absolute;top:-40px;right:-40px;width:300px;height:300px;background:#dfe8cf;opacity:0.04;border-radius:50%;"></div>
+    <div style="position:absolute;bottom:-60px;left:-40px;width:400px;height:400px;background:#17390f;opacity:0.05;border-radius:50%;"></div>
   </section>
 
   <!-- Footer -->
-  <footer style="background:#bee8b1;" class="py-12 md:py-14 px-4 md:px-8">
+  <footer style="background:#dfe8cf;" class="py-12 md:py-14 px-4 md:px-8">
     <div class="max-w-6xl mx-auto">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-10 mb-10">
         <div class="col-span-2 md:col-span-1">
           <div class="display text-[20px] md:text-[22px] tracking-[4px] uppercase text-[#212121] mb-3">Bayo Bowls</div>
-          <p class="text-[11px] text-[#555] leading-relaxed mb-4">West African tradition meets healthy American cooking. Made fresh, delivered to you.</p>
+          <p class="text-[11px] text-[#555] leading-relaxed mb-4">West African tradition meets global favorites. Made fresh for pickup in Livermore.</p>
           <p class="text-[11px] text-[#555] mt-1">📞 (925) 307-4390</p>
           <div class="flex gap-4">
-            <a href="https://www.instagram.com/bayobowls" target="_blank" class="text-[10px] uppercase tracking-widest text-[#555] hover:text-[#29925a]">IG</a>
-            <a href="https://www.facebook.com/bayobowls" target="_blank" class="text-[10px] uppercase tracking-widest text-[#555] hover:text-[#29925a]">FB</a>
-            <a href="https://www.tiktok.com/@bayobowls" target="_blank" class="text-[10px] uppercase tracking-widest text-[#555] hover:text-[#29925a]">TK</a>
+            <a href="https://www.instagram.com/bayobowls" target="_blank" class="text-[10px] uppercase tracking-widest text-[#555] hover:text-[#17390f]">IG</a>
+            <a href="https://www.facebook.com/bayobowls" target="_blank" class="text-[10px] uppercase tracking-widest text-[#555] hover:text-[#17390f]">FB</a>
+            <a href="https://www.tiktok.com/@bayobowls" target="_blank" class="text-[10px] uppercase tracking-widest text-[#555] hover:text-[#17390f]">TK</a>
           </div>
         </div>
         <div>
           <div class="label mb-4" style="font-size:9px;">Order</div>
           <ul class="space-y-2">
-            <li><a href="menu.html" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">This Week's Menu</a></li>
-            <li><a href="#plan" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Meal Plans</a></li>
+            <li><a href="menu.html" class="text-[11px] text-[#555] hover:text-[#17390f] uppercase tracking-wide">This Week's Menu</a></li>
+            <li><a href="menu.html#all" class="text-[11px] text-[#555] hover:text-[#17390f] uppercase tracking-wide">All Our Dishes</a></li>
+            <li><a href="#plan" class="text-[11px] text-[#555] hover:text-[#17390f] uppercase tracking-wide">Meal Plans</a></li>
           </ul>
         </div>
         <div>
           <div class="label mb-4" style="font-size:9px;">Company</div>
           <ul class="space-y-2">
-            <li><a href="#about" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">About Us</a></li>
-            <li><a href="#reviews" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Reviews</a></li>
-            <li><a href="#contact" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Catering</a></li>
-            <li><a href="#contact" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Contact</a></li>
+            <li><a href="#about" class="text-[11px] text-[#555] hover:text-[#17390f] uppercase tracking-wide">About Us</a></li>
+            <li><a href="#reviews" class="text-[11px] text-[#555] hover:text-[#17390f] uppercase tracking-wide">Reviews</a></li>
+            <li><a href="contact.html" class="text-[11px] text-[#555] hover:text-[#17390f] uppercase tracking-wide">Catering</a></li>
+            <li><a href="contact.html" class="text-[11px] text-[#555] hover:text-[#17390f] uppercase tracking-wide">Contact</a></li>
           </ul>
         </div>
         <div>
           <div class="label mb-4" style="font-size:9px;">Help</div>
           <ul class="space-y-2">
-            <li><a href="how-it-works.html" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">How It Works</a></li>
-            <li><a href="delivery.html" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Delivery Info</a></li>
-            <li><a href="https://shef.com/order/shef/aji-b" target="_blank" rel="noopener" class="text-[11px] text-[#555] hover:text-[#29925a] uppercase tracking-wide">Also on Shef.com</a></li>
+            <li><a href="how-it-works.html" class="text-[11px] text-[#555] hover:text-[#17390f] uppercase tracking-wide">How It Works</a></li>
+            <li><a href="delivery.html" class="text-[11px] text-[#555] hover:text-[#17390f] uppercase tracking-wide">Pickup Info</a></li>
+            <li><a href="https://shef.com/order/shef/aji-b" target="_blank" rel="noopener" class="text-[11px] text-[#555] hover:text-[#17390f] uppercase tracking-wide">Also on Shef.com</a></li>
           </ul>
         </div>
       </div>
-      <div class="border-t border-[#29925a] border-opacity-20 pt-5 text-center">
+      <div class="border-t border-[#17390f] border-opacity-20 pt-5 text-center">
         <p class="text-[10px] uppercase tracking-widest text-[#8b8b8b]">© 2026 Bayo Bowls. All rights reserved.</p>
       </div>
     </div>
