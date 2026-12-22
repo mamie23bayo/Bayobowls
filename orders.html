@@ -61,12 +61,17 @@
   #signin form { display:grid; gap:14px; margin-top:20px; }
   main { padding-bottom:80px; }
   #toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--green); color:#fff; padding:14px 22px; border-radius:12px; font-weight:500; max-width:calc(100vw - 32px); text-align:center; }
+  #totals:not(:empty) { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px 8px; margin-top:18px; }
+  #totals th, #totals td { padding:10px 0 10px 14px; } #totals th:first-child, #totals td:first-child { padding-left:0; }
+  #totals tr:last-child td { border-bottom:0; } #totals td:last-child { font-weight:700; font-size:19px; }
   @media (max-width:760px) {
     .order { grid-template-columns:minmax(0,1fr); gap:10px; }
     .act { width:100%; } .act .btn, .got { min-height:52px; }
     .count .btn, .pair { width:100%; }
     table,tbody,tr,td { display:block; } thead { display:none; }
     tr { padding:16px 0; border-bottom:1px solid var(--line); } td { padding:3px 0; border:0; } td.num { text-align:left; }
+    #totals table { display:table; } #totals thead { display:table-header-group; } #totals tbody { display:table-row-group; }
+    #totals tr { display:table-row; } #totals th, #totals td { display:table-cell; border-bottom:1px solid var(--line); padding:10px 0 10px 12px; } #totals td.num { text-align:right; }
     td[data-l]::before { content:attr(data-l) ': '; color:var(--soft); }
   }
 </style>
@@ -102,6 +107,7 @@
       <input type="search" id="find" placeholder="Search name, phone or order" aria-label="Search orders">
     </div>
     <div class="count"><p id="summary" aria-live="polite"></p><a class="btn" id="remind">Email everyone not picked up</a></div>
+    <div id="totals"></div>
     <div id="list"></div>
   </section>
 
@@ -169,9 +175,23 @@
 
   const inWeekend = () => orders.filter(o => !$('weekend').value || saturday(o.pickupDate) === $('weekend').value);
 
+  // How many of each dish to make, counting the dishes inside meal plans. Refunded orders are left out.
+  function drawTotals(list) {
+    const t = {}, one = !!$('weekend').value;
+    list.forEach(o => {
+      const d = new Date(o.pickupDate + 'T12:00:00Z').getUTCDay() === 0 ? 'sun' : 'sat';
+      const add = (name, n) => { const r = t[name] || (t[name] = { sat: 0, sun: 0 }); r[d] += n; };
+      o.items.forEach(i => i.p ? i.p.forEach(x => { const m = x.match(/^(\d+) x (.+)$/); add(m ? m[2] : x, (m ? Number(m[1]) : 1) * i.q); }) : add(i.n, i.q));
+    });
+    const rows = Object.entries(t).sort((a, b) => (b[1].sat + b[1].sun) - (a[1].sat + a[1].sun) || a[0].localeCompare(b[0]));
+    $('totals').innerHTML = rows.length ? `<h2>Total of each dish</h2><table><thead><tr><th>Dish</th>${one ? '<th class="num">Sat</th><th class="num">Sun</th>' : ''}<th class="num">Total</th></tr></thead><tbody>${rows.map(([n, r]) =>
+      `<tr><td>${esc(n)}</td>${one ? `<td class="num">${r.sat}</td><td class="num">${r.sun}</td>` : ''}<td class="num">${r.sat + r.sun}</td></tr>`).join('')}</tbody></table>` : '';
+  }
+
   function draw() {
     const group = inWeekend(), ok = group.filter(live), waiting = ok.filter(o => !o.pickedUpAt);
     $('summary').innerHTML = `<b>${plural(ok.length, 'order')}</b>, ${money(ok.reduce((s, o) => s + o.total - o.refunded, 0))}. <b>${waiting.length}</b> not picked up yet.`;
+    drawTotals(ok);
     const emails = [...new Set(waiting.map(o => o.email))];
     $('remind').hidden = !emails.length;
     $('remind').href = 'mailto:?bcc=' + emails.map(encodeURIComponent).join(',') + '&subject=' + encodeURIComponent('Your Bayo Bowls pickup');
@@ -273,7 +293,7 @@
     catch (err) { $('signin-msg').textContent = err.message === 'wrong' ? 'That password is not right.' : err.message === 'setup' ? 'The dashboard password is not set up in Netlify yet.' : 'Could not sign in. Please try again.'; }
     b.disabled = false;
   };
-  $('signout').onclick = async () => { try { await api({ action: 'signout' }); } catch (e) {} orders = []; $('list').innerHTML = $('clist').innerHTML = ''; load(); };
+  $('signout').onclick = async () => { try { await api({ action: 'signout' }); } catch (e) {} orders = []; $('totals').innerHTML = $('list').innerHTML = $('clist').innerHTML = ''; load(); };
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('app').hidden) load(); });
   setInterval(() => { if (!document.hidden && !$('app').hidden) load(); }, 60000);
   tab('orders'); load();
