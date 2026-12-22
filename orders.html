@@ -106,7 +106,7 @@
       </select>
       <input type="search" id="find" placeholder="Search name, phone or order" aria-label="Search orders">
     </div>
-    <div class="count"><p id="summary" aria-live="polite"></p><a class="btn" id="remind">Email everyone not picked up</a></div>
+    <div class="count"><p id="summary" aria-live="polite"></p><a class="btn" id="remind" target="_blank" rel="noopener">Email everyone not picked up</a></div>
     <div id="totals"></div>
     <div id="list"></div>
   </section>
@@ -138,6 +138,8 @@
   const todayCA = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
   const live = o => o.refunded < o.total;          // fully refunded orders don't count
   const digits = p => p.replace(/[^\d+]/g, '');
+  // Opens a new Gmail message from the Bayo Bowls account
+  const gmail = f => 'https://mail.google.com/mail/?authuser=bayobowls@gmail.com&view=cm&fs=1' + Object.entries(f).map(([k, v]) => '&' + k + '=' + encodeURIComponent(v)).join('');
   let orders = [];
 
   async function api(body) {
@@ -194,7 +196,7 @@
     drawTotals(ok);
     const emails = [...new Set(waiting.map(o => o.email))];
     $('remind').hidden = !emails.length;
-    $('remind').href = 'mailto:?bcc=' + emails.map(encodeURIComponent).join(',') + '&subject=' + encodeURIComponent('Your Bayo Bowls pickup');
+    $('remind').href = gmail({ bcc: emails.join(','), su: 'Your Bayo Bowls pickup' });
 
     const q = $('find').value.trim().toLowerCase(), qd = q.replace(/\D/g, '');
     const st = $('status').value;
@@ -220,7 +222,7 @@
     const first = esc(o.name);
     return `<article class="order" data-id="${esc(o.id)}">
       <div><div class="name">${first}</div><div class="meta">Order ${esc(o.number)}, ${shortStamp(o.created * 1000)}</div>
-        <div class="contact"><a href="tel:${esc(digits(o.phone))}">${esc(o.phone)}</a><a href="sms:${esc(digits(o.phone))}">Text</a><a href="mailto:${encodeURIComponent(o.email)}?subject=${encodeURIComponent('Your Bayo Bowls order ' + o.number)}">Email</a></div></div>
+        <div class="contact"><a href="tel:${esc(digits(o.phone))}">${esc(o.phone)}</a><a href="sms:${esc(digits(o.phone))}">Text</a><a href="${esc(gmail({ to: o.email, su: 'Your Bayo Bowls order ' + o.number }))}" target="_blank" rel="noopener">Email</a></div></div>
       <div><ul class="items">${o.items.map(i => `<li><b>${i.q} x</b> ${esc(i.n)}${i.p ? `<div>${i.p.map(esc).join('<br>')}</div>` : ''}</li>`).join('')}</ul>
         <b>${money(o.total)}</b>${o.refunded ? ` <span class="warn">${live(o) ? money(o.refunded) + ' refunded' : 'Refunded'}</span>` : ''}</div>
       <div class="act">${!live(o) ? '' : o.pickedUpAt
@@ -262,7 +264,7 @@
     $('csummary').innerHTML = `<b>${plural(list.length, 'customer')}</b>`;
     $('copy').disabled = $('csv').disabled = !list.length;
     $('clist').innerHTML = list.length ? `<table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Promo emails</th><th>Last order</th><th class="num">Orders</th><th class="num">Spent</th></tr></thead><tbody>${list.map(c =>
-      `<tr><td><b>${esc(c.name)}</b></td><td><a href="mailto:${encodeURIComponent(c.email)}">${esc(c.email)}</a></td><td><a href="tel:${esc(digits(c.phone))}">${esc(c.phone)}</a></td><td data-l="Promo emails">${c.promos ? 'Yes' : 'No'}</td><td data-l="Last order">${new Date(c.last * 1000).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', year: 'numeric' })}</td><td class="num" data-l="Orders">${c.orders}</td><td class="num" data-l="Spent">${money(c.spent)}</td></tr>`).join('')}</tbody></table>`
+      `<tr><td><b>${esc(c.name)}</b></td><td><a href="${esc(gmail({ to: c.email }))}" target="_blank" rel="noopener">${esc(c.email)}</a></td><td><a href="tel:${esc(digits(c.phone))}">${esc(c.phone)}</a></td><td data-l="Promo emails">${c.promos ? 'Yes' : 'No'}</td><td data-l="Last order">${new Date(c.last * 1000).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', year: 'numeric' })}</td><td class="num" data-l="Orders">${c.orders}</td><td class="num" data-l="Spent">${money(c.spent)}</td></tr>`).join('')}</tbody></table>`
       : `<p class="empty">${orders.length ? 'No customers match.' : 'Your customers show up here after their first order.'}</p>`;
   }
 
