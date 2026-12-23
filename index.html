@@ -68,7 +68,7 @@
   <!-- Announcement Bar -->
   <div style="background:#17390f;" class="text-center py-3 px-4">
     <p class="uppercase font-semibold text-white" style="font-size:12px; letter-spacing:2px; line-height:1.6;">
-      We launch Monday, January 4! &nbsp;·&nbsp; Preorder now &nbsp;·&nbsp; First pickups January 9 and 10
+      We launch Monday, January 4! &nbsp;·&nbsp; Preorder now &nbsp;·&nbsp; First pickups January 9 and 10 in Livermore
     </p>
   </div>
 
@@ -120,6 +120,30 @@
     </div>
   </section>
 
+  <!-- Email sign-up -->
+  <section class="bb-signup" aria-labelledby="signup-title">
+    <div class="bb-signup-in">
+      <div>
+        <h2 id="signup-title">We open January 4!</h2>
+        <p>Be the first to know when orders open, and get our weekly menu. Can't wait? You can preorder now for pickup January 9 or 10.</p>
+      </div>
+      <div>
+        <form name="signup" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="signup" />
+          <input type="hidden" name="subject" value="New email sign-up from bayobowls.com" />
+          <input type="hidden" name="page" value="Home" />
+          <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+          <div class="bb-signup-row">
+            <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required />
+            <button type="submit" class="bb-btn">Sign Me Up</button>
+          </div>
+          <p class="bb-signup-note" role="alert"></p>
+        </form>
+        <p class="bb-signup-done" role="status" hidden>You're on the list! We'll email you when we open.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- Dish cards -->
   <section class="bb-dishes" aria-label="Popular dishes">
       <a href="menu.html#peanut-stew" class="bb-dish"><img src="card-domoda.jpg" alt="" width="1000" height="887" /><span>Peanut Butter Stew<br>(Domoda)</span></a>
@@ -153,7 +177,7 @@
           <div class="label mb-3">Starter</div>
           <h3 class="display text-[26px] md:text-[30px] text-[#212121] mb-1" style="text-transform:none;">3 Meals + 2 Sides</h3>
           <div class="flex items-baseline gap-1 my-5">
-            <span class="display text-[48px] md:text-[52px] text-[#212121]">$60</span>
+            <span class="display text-[48px] md:text-[52px] text-[#212121]">$50</span>
           </div>
           <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-6">Three handcrafted meals plus two sides. Perfect for individuals or light weeks.</p>
           <ul class="space-y-3 mb-8">
@@ -161,7 +185,7 @@
             <li class="flex items-start gap-3"><span class="text-[#17390f]">→</span><span class="text-[12px] text-[#555]">Choose from this week's menu</span></li>
             <li class="flex items-start gap-3"><span class="text-[#17390f]">→</span><span class="text-[12px] text-[#555]">Free pickup in Livermore</span></li>
           </ul>
-          <a href="menu.html?plan=starter" class="btn btn-outline w-full block">Choose 3 Meals + 2 Sides — $60</a>
+          <a href="menu.html?plan=starter" class="btn btn-outline w-full block">Choose 3 Meals + 2 Sides — $50</a>
         </div>
 
         <!-- Plan 2 -->
@@ -169,7 +193,7 @@
           <div class="label mb-3" style="color:#17390f;">Best Value</div>
           <h3 class="display text-[26px] md:text-[30px] text-[#212121] mb-1" style="text-transform:none;">5 Meals + 3 Sides</h3>
           <div class="flex items-baseline gap-1 my-5">
-            <span class="display text-[48px] md:text-[52px] text-[#212121]">$90</span>
+            <span class="display text-[48px] md:text-[52px] text-[#212121]">$80</span>
           </div>
           <p class="text-[12px] text-[#8b8b8b] leading-relaxed mb-6">Five handcrafted meals plus three sides. Ideal for busy weeks when cooking isn't an option.</p>
           <ul class="space-y-3 mb-8">
@@ -177,7 +201,7 @@
             <li class="flex items-start gap-3"><span class="text-[#17390f]">→</span><span class="text-[12px] text-[#555]">Choose from this week's menu</span></li>
             <li class="flex items-start gap-3"><span class="text-[#17390f]">→</span><span class="text-[12px] text-[#555]">Free pickup in Livermore</span></li>
           </ul>
-          <a href="menu.html?plan=best" class="btn btn-green w-full block">Choose 5 Meals + 3 Sides — $90</a>
+          <a href="menu.html?plan=best" class="btn btn-green w-full block">Choose 5 Meals + 3 Sides — $80</a>
         </div>
       </div>
     </div>
@@ -281,8 +305,10 @@
           <h3 class="display text-[26px] text-[#212121] mb-1" style="text-transform:none;">Leave a Review</h3>
           <p class="text-[12px] text-[#8b8b8b] mb-6 leading-relaxed">Ordered from Bayo Bowls? We'd love to hear what you thought.</p>
 
-          <form id="review-form" onsubmit="submitReview(event)" novalidate>
-            <input type="hidden" name="_subject" value="New Customer Review — Bayo Bowls" />
+          <form id="review-form" name="review" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="submitReview(event)" novalidate>
+            <input type="hidden" name="form-name" value="review" />
+            <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+            <input type="hidden" name="subject" value="New Customer Review — Bayo Bowls" />
 
             <div class="space-y-4">
               <div class="grid grid-cols-2 gap-3">
@@ -352,9 +378,11 @@
         valid = false;
       }
       if (!valid) return;
-      var data = new FormData(form);
-      fetch('https://formsubmit.co/ajax/mamie23bayo@gmail.com', {
-        method: 'POST', body: data, headers: { 'Accept': 'application/json' }
+      // Netlify Forms: reviews are saved in Netlify and emailed to Bayo Bowls
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString()
       }).then(function(r) {
         if (r.ok) {
           document.getElementById('review-form-view').style.display = 'none';
@@ -437,5 +465,6 @@
     }
   </script>
 
+  <script src="signup.js"></script>
 </body>
 </html>

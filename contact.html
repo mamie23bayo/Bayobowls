@@ -35,7 +35,7 @@
   <!-- Announcement Bar -->
   <div style="background:#17390f;" class="text-center py-3 px-4">
     <p class="uppercase font-semibold text-white" style="font-size:12px; letter-spacing:2px; line-height:1.6;">
-      We launch Monday, January 4! &nbsp;·&nbsp; Preorder now &nbsp;·&nbsp; First pickups January 9 and 10
+      We launch Monday, January 4! &nbsp;·&nbsp; Preorder now &nbsp;·&nbsp; First pickups January 9 and 10 in Livermore
     </p>
   </div>
 
@@ -167,23 +167,26 @@
           <div class="divider-left mb-6"></div>
           <h2 class="display text-[30px] md:text-[38px] text-[#212121] mb-8" style="text-transform:none;">Get in Touch</h2>
 
-          <form onsubmit="submitContact(event)" novalidate>
+          <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="submitContact(event)" novalidate>
+            <input type="hidden" name="form-name" value="contact" />
+            <input type="hidden" name="subject" value="New message from bayobowls.com" />
+            <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
             <div class="space-y-5">
               <div>
                 <label class="label mb-2 block" style="font-size:9px;">Your Name</label>
-                <input type="text" id="c-name" class="contact-input" placeholder="Full name" required />
+                <input type="text" id="c-name" name="name" class="contact-input" placeholder="Full name" required />
               </div>
               <div>
                 <label class="label mb-2 block" style="font-size:9px;">Email Address</label>
-                <input type="email" id="c-email" class="contact-input" placeholder="you@example.com" required />
+                <input type="email" id="c-email" name="email" class="contact-input" placeholder="you@example.com" required />
               </div>
               <div>
                 <label class="label mb-2 block" style="font-size:9px;">Phone Number</label>
-                <input type="tel" id="c-phone" class="contact-input" placeholder="(555) 000-0000" />
+                <input type="tel" id="c-phone" name="phone" class="contact-input" placeholder="(555) 000-0000" />
               </div>
               <div>
                 <label class="label mb-2 block" style="font-size:9px;">Message</label>
-                <textarea id="c-message" class="contact-input" rows="6" placeholder="Tell us about your event, question, or anything else — date, number of guests, dietary needs..." required></textarea>
+                <textarea id="c-message" name="message" class="contact-input" rows="6" placeholder="Tell us about your event, question, or anything else — date, number of guests, dietary needs..." required></textarea>
               </div>
               <button type="submit" class="btn btn-dark w-full" style="padding:15px; font-size:10px; letter-spacing:2px;">Send Message</button>
             </div>
@@ -263,16 +266,11 @@
       });
       if (!valid) return;
 
-      const data = new FormData();
-      data.append('name', name.value);
-      data.append('email', email.value);
-      if (phone.value.trim()) data.append('phone', phone.value);
-      data.append('message', message.value);
-
-      fetch('https://formsubmit.co/ajax/6794ac5f3741fc831e4ba24576a94078', {
+      // Netlify Forms: messages are saved in Netlify and emailed to Bayo Bowls
+      fetch('/', {
         method: 'POST',
-        body: data,
-        headers: { 'Accept': 'application/json' }
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(e.target)).toString()
       })
       .then(res => {
         if (res.ok) {

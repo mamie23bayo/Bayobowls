@@ -13,26 +13,40 @@
 var THIS_WEEK = `
 
 MAIN DISHES
-[ ] Jollof Rice With Beef
+[x] Jollof Rice With Beef
 [x] Jollof Rice With Bone-In Chicken
-[x] Peanut Butter Stew (Domoda) With Bone-In Chicken
+[x] Peanut Butter Stew (Domoda) With Chicken
 [x] Lemon Garlic Chicken With Veggies & Rice
 [ ] Shawarma Chicken
 [x] Honey Glazed Chicken & Veggies
 [ ] Fried Spinach Stew With Beef
 [x] Spinach Fried Rice
-[ ] Hearty Autumn Chicken Pasta
+[x] Hearty Autumn Chicken Pasta
 [ ] Fresh Garden Salmon Bowl
 [ ] Egusi Stew
-[x] Chicken Yassa
+[ ] Chicken Yassa
+[x] Salmon & Shrimp With Dense Bean Salad
+[ ] Attiéké With Fish & Plantains
+[ ] Peanut Butter Stew (Domoda) With Beef
+[ ] Chicken Stew
+[ ] Beef Stew
+[ ] Beans & Plantains
+[ ] Creamy Tortellini With Sausage & Meatballs
 
 SIDES
 [ ] Salmon Empanadas
 [x] Beef Empanadas
 [x] White Rice
 [x] Brown Rice
-[ ] Mediterranean Salad
+[x] Fresh Garden Salad
 [x] Plantains
 [x] Green Beans
+[x] Baked Sweet Potatoes
+[ ] Puff Puff
+[ ] Fufu
+
+DRINKS
+[x] Baobab Drink
+[x] Bissap (Hibiscus) Drink
 
 `;

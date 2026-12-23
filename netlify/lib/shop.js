@@ -103,7 +103,9 @@ function toOrder(pi) {
     time: (SLOTS[m.pickup_slot] || {}).time || '',
     items: unpackItems(m),
     pickedUpAt: m.picked_up_at || '',
-    emailSentAt: m.email_sent_at || ''
+    emailSentAt: m.email_sent_at || '',
+    alertedAt: m.owner_alerted_at || '',
+    refundEmailed: Number(m.refund_emailed_cents) || 0   // how much of the refund the customer has been told about
   };
 }
 
